@@ -1016,8 +1016,8 @@
   <!-- Full-Viewport HDR Post-Processed Three.js WebGL2 Canvas -->
   <canvas id="webglStage"></canvas>
 
-  <!-- Zero-Metadata Seamless Ambient Score -->
-  <audio id="ambientAudio" src="assets/ambient_monoliths.mp3" loop preload="auto"></audio>
+  <!-- Zero-Metadata Full-Length Suno V6 Playlist (Auto-Advances Across 5 Tracks) -->
+  <audio id="ambientAudio" src="assets/suno_opal_shallows.mp3" preload="auto"></audio>
 
   <!-- ============================================================
        PRE-SITE SINGULARITY CHAMBER (DEFAULT AUDIO ON)
@@ -1040,11 +1040,11 @@
       <div class="prologue-switches">
         <button type="button" class="p-switch armed" id="prologueSoundBtn" aria-pressed="true">
           <span class="sq-led" aria-hidden="true"></span>
-          <span id="prologueSoundLabel">Ambient Audio // On (Default)</span>
+          <span id="prologueSoundLabel">Sound // On (Default)</span>
         </button>
 
         <button type="button" class="p-switch armed" id="prologueScoreBtn">
-          <span id="prologueScoreLabel">Score // Cosmic Monoliths</span>
+          <span id="prologueScoreLabel">Track 01/05 // Opal Shallows</span>
         </button>
       </div>
     </div>
@@ -1093,7 +1093,7 @@
 
     <div class="header-controls">
       <button type="button" class="hud-blade desktop-track-btn" id="switchScoreTop">
-        <span id="scoreNameTop">Score // Monoliths</span>
+        <span id="scoreNameTop">Track // Opal Shallows</span>
       </button>
 
       <button type="button" class="hud-blade active" id="soundToggleTop">
@@ -1158,7 +1158,7 @@
           </a>
 
           <button type="button" class="hud-blade" id="switchScoreHero">
-            <span>Switch Ambient Score</span>
+            <span>Next Track (5 Original Releases)</span>
           </button>
         </div>
       </div>
@@ -1277,7 +1277,7 @@
           Serene ambient ocean pads, percussive eucalyptus didgeridoo, carved wooden kalimba, and deep sine sub-bass reflected across nocturnal 8K stages—alongside wordless animated shorts <em>The Last Ember</em>, <em>Clockwork Requiem</em>, and <em>The Drop</em>.
         </p>
         <button type="button" class="hud-blade" id="switchScoreCinema">
-          <span>Switch Ambient Score (Monoliths / Lagoon)</span>
+          <span>Skip to Next Tidal Pulse Track</span>
         </button>
       </div>
     </section>
@@ -1425,8 +1425,11 @@
       // 1. DEFAULT-ON AMBIENT SCORE + 128-BIN WEB AUDIO FFT + UI CHIMES
       // =====================================================================
       var TRACKS = [
-        { src: 'assets/ambient_monoliths.mp3', shortName: 'Monoliths', fullName: 'Cosmic Monoliths' },
-        { src: 'assets/ambient_lagoon.mp3', shortName: 'Lagoon', fullName: 'Abyssal Lagoon' }
+        { src: 'assets/suno_opal_shallows.mp3', shortName: 'Opal Shallows', fullName: '01/05 // Opal Shallows' },
+        { src: 'assets/suno_cosmic_puddle.mp3', shortName: 'Cosmic Puddle', fullName: '02/05 // Cosmic Puddle' },
+        { src: 'assets/suno_cosmic_funco.mp3', shortName: 'Cosmic Funco', fullName: '03/05 // Cosmic Funco' },
+        { src: 'assets/suno_velvet_lagoon.mp3', shortName: 'Velvet Lagoon', fullName: '04/05 // Velvet Lagoon' },
+        { src: 'assets/suno_electric_riptide.mp3', shortName: 'Electric Riptide', fullName: '05/05 // Electric Riptide' }
       ];
       var trackIdx = 0;
       var soundArmed = true;
@@ -1495,14 +1498,14 @@
           prologueSoundBtn.setAttribute('aria-pressed', soundArmed ? 'true' : 'false');
         }
         if (prologueSoundLbl) {
-          prologueSoundLbl.textContent = soundArmed ? 'Ambient Audio // On (Default)' : 'Ambient Audio // Muted';
+          prologueSoundLbl.textContent = soundArmed ? 'Sound // On (Default)' : 'Sound // Muted';
         }
         if (prologueScoreLbl) {
-          prologueScoreLbl.textContent = 'Score // ' + TRACKS[trackIdx].fullName;
+          prologueScoreLbl.textContent = 'Track ' + TRACKS[trackIdx].fullName;
         }
         if (soundToggleTop) soundToggleTop.classList.toggle('active', soundPlaying);
         if (soundLabelTop) soundLabelTop.textContent = soundPlaying ? 'Audio On' : 'Audio Muted';
-        if (scoreNameTop) scoreNameTop.textContent = 'Score // ' + TRACKS[trackIdx].shortName;
+        if (scoreNameTop) scoreNameTop.textContent = 'Track // ' + TRACKS[trackIdx].shortName;
       }
 
       function fadeAudioTo(targetVol, ms) {
@@ -1567,6 +1570,7 @@
       }
 
       if (prologueScoreBtn) prologueScoreBtn.addEventListener('click', switchTrack);
+      if (audioEl) audioEl.addEventListener('ended', switchTrack);
       ['switchScoreTop', 'switchScoreHero', 'switchScoreCinema'].forEach(function (id) {
         var b = document.getElementById(id);
         if (b) b.addEventListener('click', switchTrack);
@@ -2454,13 +2458,17 @@
           for (var b2 = 7; b2 <= 28; b2++) sM += fftBytes[b2];
           for (var b3 = 29; b3 <= 72; b3++) sH += fftBytes[b3];
 
-          fftBass += ((sL / (6 * 255)) * 1.35 - fftBass) * 0.075;
-          fftMid += ((sM / (22 * 255)) * 1.45 - fftMid) * 0.070;
-          fftHigh += ((sH / (44 * 255)) * 1.65 - fftHigh) * 0.065;
+          var rawB = (sL / (6 * 255)) * 1.38;
+          var rawM = (sM / (22 * 255)) * 1.48;
+          var rawH = (sH / (44 * 255)) * 1.65;
+          // Fast musical beat-attack (0.22) + creamy smooth gravity release (0.062)
+          fftBass += (rawB - fftBass) * (rawB > fftBass ? 0.22 : 0.062);
+          fftMid += (rawM - fftMid) * (rawM > fftMid ? 0.18 : 0.060);
+          fftHigh += (rawH - fftHigh) * (rawH > fftHigh ? 0.18 : 0.058);
 
           for (var k = 0; k < LUT_BINS; k++) {
-            var rawBin = Math.min(1.0, (fftBytes[k + 1] / 255) * 1.25);
-            lutSmoothFloat[k] += (rawBin - lutSmoothFloat[k]) * 0.075;
+            var rawBin = Math.min(1.0, (fftBytes[k + 1] / 255) * 1.28);
+            lutSmoothFloat[k] += (rawBin - lutSmoothFloat[k]) * (rawBin > lutSmoothFloat[k] ? 0.18 : 0.062);
             var byteV = Math.min(255, Math.max(0, Math.round(lutSmoothFloat[k] * 255)));
             lutData[k * 4] = byteV;
             lutData[k * 4 + 1] = byteV;
