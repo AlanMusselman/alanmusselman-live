@@ -1,5 +1,5 @@
-const CACHE_NAME = 'alanmusselman-v1';
-const PRECACHE_URLS = ['/', '/index.html', '/favicon.svg', '/manifest.json'];
+const CACHE_NAME = 'alanmusselman-3d-v2';
+const PRECACHE_URLS = ['/', '/index.html', '/favicon.svg', '/manifest.json', '/vendor/three.min.js'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -16,9 +16,13 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-First for HTML/navigation and live assets; fallback to cache only offline
+// Strict Network-First for HTML/navigation and static assets; skip range/media streams
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.headers.has('range')) return;
+
+  const url = new URL(event.request.url);
+  if (url.pathname.endsWith('.mp3') || url.pathname.endsWith('.zip')) return;
 
   const isNavigation =
     event.request.mode === 'navigate' ||
@@ -28,8 +32,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
           return response;
         })
         .catch(() => caches.match(event.request).then((res) => res || caches.match('/index.html')))
@@ -40,8 +46,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        if (response && response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
         return response;
       })
       .catch(() => caches.match(event.request))

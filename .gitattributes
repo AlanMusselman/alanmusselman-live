@@ -5,3 +5,5 @@
 *.jpeg binary
 *.webp binary
 *.ico binary
+*.mp3 binary
+*.zip binary

@@ -1,11 +1,11 @@
 {
   "name": "Alan Musselman",
   "short_name": "Alan Musselman",
-  "description": "Alan Musselman — Coming Soon",
+  "description": "Hyperion UE 5.8 3D Audio-Reactive Engine, Speculative Worlds & Autonomous Flight",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07080B",
-  "theme_color": "#07080B",
+  "background_color": "#010204",
+  "theme_color": "#010204",
   "icons": [
     {
       "src": "/favicon.svg",
