@@ -3058,13 +3058,13 @@
         renderer.setRenderTarget(null);
         renderer.clear();
         renderer.render(postScene, postCam);
-
-        if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js').catch(function () {});
-        });
+        requestAnimationFrame(renderLoop);
       }
-      requestAnimationFrame(renderLoop);
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
       }
 
       requestAnimationFrame(renderLoop);
