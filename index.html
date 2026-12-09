@@ -103,6 +103,14 @@
       align-items: center;
       justify-content: space-between;
       padding: max(28px, env(safe-area-inset-top)) 28px max(36px, env(safe-area-inset-bottom));
+      background: linear-gradient(
+        180deg,
+        rgba(1, 2, 5, 0.18) 0%,
+        rgba(1, 2, 5, 0.04) 34%,
+        rgba(1, 2, 5, 0.64) 60%,
+        rgba(1, 2, 5, 0.93) 84%,
+        rgba(1, 2, 5, 0.97) 100%
+      );
       pointer-events: auto;
       transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
     }
@@ -272,7 +280,8 @@
     }
 
     /* ============================================================
-       4.6-SECOND SUPERNOVA SLINGSHOT OVERTURE
+       11.2-SECOND 3-ACT RANDOMIZED 3D INTRO OVERTURE (LOWER-THIRD CINEMA SCRIM)
+       Docked cleanly below the 3D swirling sculpture for 100% tack-sharp reading
        ============================================================ */
     .overture-veil {
       position: fixed;
@@ -281,13 +290,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       text-align: center;
-      padding: 28px;
+      padding: 28px 24px max(64px, calc(env(safe-area-inset-bottom) + 54px));
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 52%,
+        rgba(1, 2, 6, 0.76) 74%,
+        rgba(1, 2, 6, 0.95) 100%
+      );
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
     }
 
     .overture-veil.active {
@@ -295,30 +311,66 @@
       visibility: visible;
     }
 
+    .ov-stage-card {
+      position: relative;
+      max-width: 780px;
+      width: 100%;
+      padding: 14px 20px 6px;
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+
+    .ov-stage-card.beat-fade {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+
+    .ov-kicker {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px #000, 0 0 24px rgba(1, 2, 6, 0.98);
+    }
+
     .ov-line-1 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(1.6rem, 3.8vw, 3.3rem);
-      letter-spacing: 0.32em;
+      font-size: clamp(1.35rem, 3.1vw, 2.65rem);
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--ivory);
-      text-shadow: 0 0 50px rgba(56, 189, 248, 0.55), 0 14px 50px #000;
+      text-shadow: 0 2px 8px #000, 0 10px 34px #000, 0 0 44px rgba(1, 2, 6, 0.98);
     }
 
     .ov-divider {
-      width: 240px;
+      width: min(340px, 78vw);
       height: 1px;
-      margin: 22px auto;
-      background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), transparent);
+      margin: 16px auto;
+      background: rgba(247, 243, 235, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ov-progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      box-shadow: 0 0 12px var(--gold);
     }
 
     .ov-line-2 {
       font-family: var(--serif);
       font-style: italic;
-      font-size: clamp(1.08rem, 2vw, 1.6rem);
-      letter-spacing: 0.16em;
+      font-size: clamp(1.0rem, 1.75vw, 1.42rem);
+      letter-spacing: 0.14em;
       color: var(--gold);
-      text-shadow: 0 8px 30px #000;
+      text-shadow: 0 2px 8px #000, 0 8px 28px #000;
     }
 
     .skip-ov-btn {
@@ -636,6 +688,7 @@
       position: relative;
       z-index: 10;
       pointer-events: none;
+      overflow-x: clip;
     }
 
     .interactive-zone {
@@ -646,14 +699,43 @@
     .mist-whisper {
       position: relative;
       max-width: 530px;
-      text-shadow: 0 10px 40px #000, 0 2px 12px #000;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98), 0 10px 36px rgba(0, 0, 0, 0.96), 0 0 48px rgba(1, 2, 6, 0.95);
     }
 
     .mist-whisper::before {
       content: "";
       position: absolute;
-      inset: -48px -58px;
-      background: radial-gradient(ellipse at 45% 50%, rgba(1, 2, 4, 0.8) 0%, rgba(1, 2, 4, 0.46) 54%, transparent 80%);
+      inset: -56px -68px;
+      background: radial-gradient(ellipse at 48% 50%, rgba(1, 2, 6, 0.92) 0%, rgba(1, 2, 6, 0.74) 56%, rgba(1, 2, 6, 0.28) 74%, transparent 88%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    #arrivalCrown,
+    .arrival-foot,
+    .yt-vault-corridor,
+    .flight-streams,
+    .closing-monolith {
+      position: relative;
+    }
+
+    #arrivalCrown::before,
+    .arrival-foot::before,
+    .closing-monolith::before {
+      content: "";
+      position: absolute;
+      inset: -44px -64px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(1, 2, 6, 0.90) 0%, rgba(1, 2, 6, 0.68) 58%, transparent 86%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .yt-vault-corridor::before,
+    .flight-streams::before {
+      content: "";
+      position: absolute;
+      inset: 20px 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(1, 2, 6, 0.88) 0%, rgba(1, 2, 6, 0.70) 68%, transparent 96%);
       z-index: -1;
       pointer-events: none;
     }
@@ -1528,7 +1610,15 @@
         letter-spacing: 0.16em;
       }
       .mist-whisper { max-width: 100%; width: 100%; }
-      .mist-whisper::before { inset: -20px -12px; }
+      .mist-whisper::before,
+      #arrivalCrown::before,
+      .arrival-foot::before,
+      .closing-monolith::before { inset: -22px -12px; }
+      .overture-veil { padding: 20px 16px max(68px, calc(env(safe-area-inset-bottom) + 56px)); }
+      .ov-kicker { font-size: 0.56rem; letter-spacing: 0.22em; }
+      .ov-line-1 { font-size: clamp(1.2rem, 5.8vw, 1.75rem); letter-spacing: 0.16em; }
+      .ov-line-2 { font-size: 0.96rem; letter-spacing: 0.08em; }
+      .skip-ov-btn { bottom: max(18px, env(safe-area-inset-bottom)); right: 20px; font-size: 0.62rem; }
       .chapter-title { font-size: clamp(1.75rem, 7.4vw, 2.35rem); }
       .chapter-prose { font-size: 0.95rem; line-height: 1.72; }
       .floating-cli { padding: 14px 14px; margin: 18px 0 22px; max-width: 100%; }
@@ -1599,6 +1689,11 @@
       </button>
 
       <div class="prologue-switches">
+        <button type="button" class="p-switch armed" id="prologueIntroBtn" title="Randomized on every load — click to preview another intro">
+          <span class="sq-led" aria-hidden="true"></span>
+          <span id="prologueIntroLabel">Intro 01/05 // Chronos Singularity</span>
+        </button>
+
         <button type="button" class="p-switch" id="prologueSoundBtn" aria-pressed="false">
           <span class="sq-led" aria-hidden="true"></span>
           <span id="prologueSoundLabel">Sound // Off</span>
@@ -1613,13 +1708,16 @@
     <div class="prologue-bottom-bar">Move Cursor to Bend Singularity &bull; Click or Press Enter to Launch</div>
   </div>
 
-  <!-- 4.5s Relativistic Slingshot Overture -->
+  <!-- 11.2s Randomized 3-Act Cinema Intro Flythrough (Lower-Third Scrim) -->
   <div class="overture-veil" id="overtureVeil" aria-hidden="true">
-    <p class="ov-line-1">Where Sound Sculpts Light</p>
-    <div class="ov-divider"></div>
-    <p class="ov-line-2">and physics becomes story</p>
+    <div class="ov-stage-card" id="ovStageCard">
+      <span class="ov-kicker" id="ovKicker">SEQUENCE 01 // GRAVITATIONAL LENS</span>
+      <p class="ov-line-1" id="ovLine1">Where Sound Bends Light</p>
+      <div class="ov-divider"><div class="ov-progress-fill" id="ovProgressFill"></div></div>
+      <p class="ov-line-2" id="ovLine2">orbiting the relativistic event horizon</p>
+    </div>
   </div>
-  <button type="button" class="skip-ov-btn" id="skipOvBtn">Skip Overture</button>
+  <button type="button" class="skip-ov-btn" id="skipOvBtn">Skip Intro</button>
 
   <!-- ============================================================
        LIVE 3D FLIGHT DECK & WORLD UI
@@ -2596,18 +2694,170 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
       }
 
       // =====================================================================
-      // 2. SINGULARITY PROLOGUE -> 4.5S SLINGSHOT OVERTURE -> 3D SPLINE FLIGHT
+      // 2. 5 RANDOMIZED 11.2S 3-ACT 3D INTRO ANIMATIONS -> CLEAR SPLINE FLIGHT
       // =====================================================================
+      var INTRO_PRESETS = [
+        {
+          id: 0,
+          code: '01/05',
+          name: 'Chronos Singularity',
+          tag: 'Interactive 3D Event-Horizon Chamber',
+          palette: 0.0,
+          dur: 11.2,
+          // Waypoints relative to sculpture at (0, 2.2, -3.0); P0 & P5 dynamically locked to start/end!
+          camPts: [
+            [19.5, 8.2, 21.0],
+            [-15.5, -2.6, 11.5],
+            [7.2, 4.4, 2.2],
+            [1.6, 1.5, 9.5]
+          ],
+          lookPts: [
+            [0.0, 2.2, -3.0],
+            [0.4, 2.0, -3.0],
+            [-0.5, 1.8, -6.5],
+            [0.0, 0.9, -16.0]
+          ],
+          rollAmp: 0.24,
+          acts: [
+            ['SEQUENCE 01 // GRAVITATIONAL LENS', 'Where Sound Bends Light', 'orbiting the relativistic photon ring'],
+            ['ACT II // PERIHELION SKIM', '558 Ray-Traced Worlds', 'driven locally by four neural audio stems'],
+            ['ACT III // HORIZON SLINGSHOT', 'Breaching the Singularity', 'entering the unobstructed spectrogram canyon']
+          ]
+        },
+        {
+          id: 1,
+          code: '02/05',
+          name: 'Tesseract Hypercube',
+          tag: '4D Folding Quantum Monolith',
+          palette: 1.0,
+          dur: 11.2,
+          camPts: [
+            [-2.5, -12.5, 24.0],
+            [-17.5, 8.8, 13.0],
+            [11.0, 5.2, 5.0],
+            [0.0, 2.1, 8.0]
+          ],
+          lookPts: [
+            [0.0, 2.2, -3.0],
+            [0.0, 2.2, -3.0],
+            [0.0, 2.1, -5.0],
+            [0.0, 0.8, -15.0]
+          ],
+          rollAmp: -0.32,
+          acts: [
+            ['SEQUENCE 02 // 4D TESSERACT VAULT', 'Folding Space From Frequency', 'five nested orthogonal quantum hypercubes'],
+            ['ACT II // VERTEX ALIGNMENT', 'Zero Rounded Corners', 'pure architectural math & hard-edge light'],
+            ['ACT III // APERTURE LOCKED', 'Threading the Monolith', 'emerging into clear 6-DOF airspace']
+          ]
+        },
+        {
+          id: 2,
+          code: '03/05',
+          name: 'Bio-Acoustic Helix',
+          tag: 'Twin Counter-Spiraling Harmonic Strands',
+          palette: 2.0,
+          dur: 11.4,
+          camPts: [
+            [22.0, 3.0, 22.0],
+            [9.5, 11.0, 12.0],
+            [-12.0, -2.4, 6.0],
+            [-2.4, 2.0, 9.5]
+          ],
+          lookPts: [
+            [0.0, 2.2, -3.0],
+            [0.0, 2.2, -4.0],
+            [0.0, 1.8, -7.5],
+            [0.0, 0.8, -16.0]
+          ],
+          rollAmp: 0.28,
+          acts: [
+            ['SEQUENCE 03 // BIO-ACOUSTIC HELIX', 'Living Light & Speculative Worlds', 'twin counter-rotating crystalline strands'],
+            ['ACT II // HELICAL CORKSCREW', 'Six Novels & 315 Releases', 'where hard physics becomes story'],
+            ['ACT III // SYNAPTIC IGNITION', 'Uncoiling the Spectrum', 'gliding into the open horizon']
+          ]
+        },
+        {
+          id: 3,
+          code: '04/05',
+          name: 'Celestial Astrolabe',
+          tag: 'Six-Axis Dyson Armillary Engine',
+          palette: 3.0,
+          dur: 11.2,
+          camPts: [
+            [3.5, 19.5, 19.0],
+            [18.5, 4.2, 10.5],
+            [-13.5, 0.6, 5.5],
+            [-1.5, 1.4, 10.0]
+          ],
+          lookPts: [
+            [0.0, 2.2, -3.0],
+            [0.0, 2.2, -3.0],
+            [0.0, 1.7, -6.0],
+            [0.0, 0.8, -15.5]
+          ],
+          rollAmp: -0.22,
+          acts: [
+            ['SEQUENCE 04 // CELESTIAL ASTROLABE', 'Clockwork Across Star Systems', 'descending from the polar laser zenith'],
+            ['ACT II // GIMBAL PRECESSION', 'Real-Time 60fps Choreography', 'six interlocking polygonal Dyson rings'],
+            ['ACT III // EQUATORIAL CATAPULT', 'Horizon Vector Acquired', 'descending to the flight corridor']
+          ]
+        },
+        {
+          id: 4,
+          code: '05/05',
+          name: 'Monolith Accelerator',
+          tag: 'Seven-Gate Railgun Stargate Corridor',
+          palette: 4.0,
+          dur: 11.0,
+          camPts: [
+            [0.0, -3.0, 31.0],
+            [-7.2, 1.2, 18.5],
+            [7.2, 3.4, 8.5],
+            [-1.6, 1.5, 11.0]
+          ],
+          lookPts: [
+            [0.0, 2.2, -5.0],
+            [1.2, 2.2, -4.0],
+            [-1.0, 2.0, -8.0],
+            [0.0, 0.8, -16.5]
+          ],
+          rollAmp: 0.30,
+          acts: [
+            ['SEQUENCE 05 // MONOLITH ACCELERATOR', 'Autonomous Flight & Velocity', 'skimming the wireframe trench floor'],
+            ['ACT II // SUPERSONIC SLALOM', '128-Bin GPU Vertex Waves', 'banking through seven pulsing railgun gates'],
+            ['ACT III // FULL AFTERBURNER', 'Accelerator Sequence Complete', 'entering Alan Musselman studio']
+          ]
+        }
+      ];
+
+      // Randomize intro on every page load (guaranteed different from previous load!)
+      var prevIntroIdx = -1;
+      try { prevIntroIdx = parseInt(sessionStorage.getItem('am_prev_intro') || '-1', 10); } catch (e) {}
+      var introCandidates = [0, 1, 2, 3, 4].filter(function (i) { return i !== prevIntroIdx; });
+      var activeIntroIdx = introCandidates[Math.floor(Math.random() * introCandidates.length)];
+      try { sessionStorage.setItem('am_prev_intro', String(activeIntroIdx)); } catch (e) {}
+
       var expState = 'PROLOGUE';
       var ovStart = 0;
-      var OV_DUR = 4.45;
+      var OV_DUR = INTRO_PRESETS[activeIntroIdx].dur;
       var supernovaShock = 0;
+      var activeOvCamCurve = null;
+      var activeOvLookCurve = null;
+      var currentActIdx = -1;
 
       var prologueGate = document.getElementById('prologueGate');
       var overtureVeil = document.getElementById('overtureVeil');
+      var ovStageCard = document.getElementById('ovStageCard');
+      var ovKickerEl = document.getElementById('ovKicker');
+      var ovLine1El = document.getElementById('ovLine1');
+      var ovLine2El = document.getElementById('ovLine2');
+      var ovProgressFill = document.getElementById('ovProgressFill');
       var skipOvBtn = document.getElementById('skipOvBtn');
       var igniteBtn = document.getElementById('igniteBtn');
       var prologueTelemetry = document.getElementById('prologueTelemetry');
+      var prologueIntroBtn = document.getElementById('prologueIntroBtn');
+      var prologueIntroLbl = document.getElementById('prologueIntroLabel');
+      var singularityTagEl = document.querySelector('.singularity-tag');
 
       function enterWorldComplete() {
         if (expState === 'WORLD') return;
@@ -2619,11 +2869,65 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         window.scrollTo(0, 0);
       }
 
+      function setOvertureActBeat(actIdx) {
+        if (actIdx === currentActIdx) return;
+        currentActIdx = actIdx;
+        var preset = INTRO_PRESETS[activeIntroIdx];
+        var beat = preset.acts[Math.max(0, Math.min(2, actIdx))];
+        if (!beat) return;
+        if (ovStageCard) {
+          ovStageCard.classList.add('beat-fade');
+          setTimeout(function () {
+            if (ovKickerEl) ovKickerEl.textContent = beat[0];
+            if (ovLine1El) ovLine1El.textContent = beat[1];
+            if (ovLine2El) ovLine2El.textContent = beat[2];
+            ovStageCard.classList.remove('beat-fade');
+          }, 170);
+        }
+      }
+
+      var applyIntroRigVisibility = function () {};
+
+      function syncIntroPresetUI() {
+        var preset = INTRO_PRESETS[activeIntroIdx];
+        OV_DUR = preset.dur;
+        if (prologueIntroLbl) {
+          prologueIntroLbl.textContent = 'Intro ' + preset.code + ' // ' + preset.name;
+        }
+        if (singularityTagEl) {
+          singularityTagEl.textContent = preset.tag;
+        }
+        if (prologueTelemetry && expState === 'PROLOGUE') {
+          prologueTelemetry.textContent = 'SEQ ' + preset.code + ' // ' + preset.name.toUpperCase();
+        }
+        applyIntroRigVisibility();
+      }
+
+      if (prologueIntroBtn) {
+        prologueIntroBtn.addEventListener('click', function () {
+          activeIntroIdx = (activeIntroIdx + 1) % INTRO_PRESETS.length;
+          try { sessionStorage.setItem('am_prev_intro', String(activeIntroIdx)); } catch (e) {}
+          supernovaShock = 0.65;
+          syncIntroPresetUI();
+        });
+      }
+
       function igniteSingularity() {
         if (expState !== 'PROLOGUE') return;
         expState = 'OVERTURE';
         ovStart = performance.now() * 0.001;
-        supernovaShock = 1.35;
+        var preset = INTRO_PRESETS[activeIntroIdx];
+        OV_DUR = preset.dur;
+        supernovaShock = 1.25;
+        activeOvCamCurve = null; // built cleanly on first OVERTURE frame from exact camera pose
+        activeOvLookCurve = null;
+        currentActIdx = 0;
+
+        var beat0 = preset.acts[0];
+        if (ovKickerEl) ovKickerEl.textContent = beat0[0];
+        if (ovLine1El) ovLine1El.textContent = beat0[1];
+        if (ovLine2El) ovLine2El.textContent = beat0[2];
+        if (ovProgressFill) ovProgressFill.style.width = '0%';
 
         if (prologueGate) prologueGate.classList.add('dissolved');
         if (overtureVeil) overtureVeil.classList.add('active');
@@ -2686,7 +2990,7 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
           if (mOverlay) mOverlay.classList.remove('open');
           if (expState === 'OVERTURE') enterWorldComplete();
         } else if ((e.key === 'Enter' || e.key === ' ') && expState === 'PROLOGUE') {
-          if (document.activeElement !== prologueSoundBtn && document.activeElement !== prologueScoreBtn) {
+          if (document.activeElement !== prologueSoundBtn && document.activeElement !== prologueScoreBtn && document.activeElement !== prologueIntroBtn) {
             e.preventDefault();
             igniteSingularity();
           }
@@ -2909,10 +3213,14 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
       scene.add(keyCyanLight);
 
       // =====================================================================
-      // 5. SINGULARITY CORE + SWIRLING PLASMA ACCRETION DISK + GYRO RINGS
+      // 5. FIVE RANDOMIZED 3D INTRO SCULPTURES (LIFTED ABOVE TEXT + CLEAN DISSOLVE)
+      //    Rig 0: Chronos Singularity   | Rig 1: 4D Tesseract Hypercube
+      //    Rig 2: Bio-Acoustic Helix    | Rig 3: Celestial Dyson Astrolabe
+      //    Rig 4: 7-Gate Monolith Railgun
       // =====================================================================
       var singularityGroup = new THREE.Group();
-      singularityGroup.position.set(0, 0.5, -3.0);
+      // Lifted to y = 2.2 so Prologue & Lower-Third Overture titles have 100% clear dark sky below!
+      singularityGroup.position.set(0, 2.2, -3.0);
       scene.add(singularityGroup);
 
       var coreUniforms = {
@@ -2921,72 +3229,91 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         uMid: { value: 0 },
         uHigh: { value: 0 },
         uShock: { value: 0 },
+        uAlpha: { value: 1.0 },
+        uPalette: { value: INTRO_PRESETS[activeIntroIdx].palette },
         uCursor: { value: new THREE.Vector2(0, 0) }
       };
 
-      // Liquid-Metal Iridescent HDR Cymatic Core (Emits > 1.0 HDR values for Anamorphic Bloom!)
-      var coreMesh = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(2.45, 48),
-        new THREE.ShaderMaterial({
-          uniforms: coreUniforms,
-          vertexShader: [
-            'uniform float uTime;',
-            'uniform float uBass;',
-            'uniform float uMid;',
-            'uniform float uHigh;',
-            'uniform float uShock;',
-            'uniform vec2 uCursor;',
-            'varying vec3 vNormal;',
-            'varying vec3 vWorldPos;',
-            'varying float vEnergy;',
-            'void main() {',
-            '  vec3 p = position;',
-            '  float cPull = max(0.0, dot(normalize(p.xy + 0.001), uCursor)) * 0.28;',
-            '  float w1 = sin(p.x * 3.4 + uTime * 1.9) * cos(p.y * 3.6 - uTime * 1.5) * sin(p.z * 3.2 + uTime * 1.7);',
-            '  float w2 = sin(length(p.xy) * 8.5 - uTime * 4.8) * (0.18 + uHigh * 0.72 + uShock * 0.95);',
-            '  float w3 = cos(p.y * 11.0 + uTime * 3.4) * sin(p.z * 9.5) * (0.12 + uMid * 0.48);',
-            '  float disp = w1 * (0.34 + uBass * 0.68 + uShock * 0.55) + w2 * 0.24 + w3 * 0.16 + cPull;',
-            '  vEnergy = disp;',
-            '  vec3 np = p + normal * disp;',
-            '  vNormal = normalize(normalMatrix * normal);',
-            '  vec4 wp = modelMatrix * vec4(np, 1.0);',
-            '  vWorldPos = wp.xyz;',
-            '  gl_Position = projectionMatrix * viewMatrix * wp;',
-            '}'
-          ].join('\n'),
-          fragmentShader: [
-            'uniform float uTime;',
-            'uniform float uBass;',
-            'uniform float uMid;',
-            'uniform float uShock;',
-            'varying vec3 vNormal;',
-            'varying vec3 vWorldPos;',
-            'varying float vEnergy;',
-            'void main() {',
-            '  vec3 V = normalize(cameraPosition - vWorldPos);',
-            '  vec3 N = normalize(vNormal);',
-            '  float fresnel = pow(1.0 - max(dot(V, N), 0.0), 2.4);',
-            '  vec3 R = reflect(-V, N);',
-            '  // Procedural HDR studio reflection environment on liquid chrome',
-            '  float specStripe = pow(max(0.0, sin(R.y * 6.0 + R.x * 3.0 + uTime * 0.8)), 8.0);',
-            '  vec3 obsidian = vec3(0.015, 0.02, 0.045);',
-            '  vec3 goldHDR = vec3(1.85, 1.18, 0.42);',
-            '  vec3 cyanHDR = vec3(0.38, 1.55, 2.15);',
-            '  vec3 violetHDR = vec3(1.35, 0.48, 1.95);',
-            '  float band = smoothstep(-0.28, 0.46, vEnergy);',
-            '  vec3 plasma = mix(cyanHDR, goldHDR, band);',
-            '  plasma = mix(plasma, violetHDR, clamp(uMid * 0.65 * (0.5 + 0.5 * sin(vWorldPos.y * 3.0 - uTime * 2.2)), 0.0, 1.0));',
-            '  vec3 col = mix(obsidian, plasma, clamp(fresnel * 1.15 + band * 0.34, 0.0, 1.0));',
-            '  col += goldHDR * specStripe * (0.55 + uBass * 0.85);',
-            '  col += vec3(1.9, 1.45, 0.85) * pow(fresnel, 4.0) * (0.8 + uBass * 1.1 + uShock * 1.8);',
-            '  gl_FragColor = vec4(col, 1.0);',
-            '}'
-          ].join('\n')
-        })
-      );
-      singularityGroup.add(coreMesh);
+      var CORE_VS = [
+        'uniform float uTime;',
+        'uniform float uBass;',
+        'uniform float uMid;',
+        'uniform float uHigh;',
+        'uniform float uShock;',
+        'uniform vec2 uCursor;',
+        'varying vec3 vNormal;',
+        'varying vec3 vWorldPos;',
+        'varying float vEnergy;',
+        'void main() {',
+        '  vec3 p = position;',
+        '  float cPull = max(0.0, dot(normalize(p.xy + 0.001), uCursor)) * 0.26;',
+        '  float w1 = sin(p.x * 3.4 + uTime * 1.9) * cos(p.y * 3.6 - uTime * 1.5) * sin(p.z * 3.2 + uTime * 1.7);',
+        '  float w2 = sin(length(p.xy) * 8.5 - uTime * 4.8) * (0.16 + uHigh * 0.65 + uShock * 0.85);',
+        '  float w3 = cos(p.y * 11.0 + uTime * 3.4) * sin(p.z * 9.5) * (0.11 + uMid * 0.44);',
+        '  float disp = w1 * (0.30 + uBass * 0.62 + uShock * 0.48) + w2 * 0.22 + w3 * 0.14 + cPull;',
+        '  vEnergy = disp;',
+        '  vec3 np = p + normal * disp;',
+        '  vNormal = normalize(normalMatrix * normal);',
+        '  vec4 wp = modelMatrix * vec4(np, 1.0);',
+        '  vWorldPos = wp.xyz;',
+        '  gl_Position = projectionMatrix * viewMatrix * wp;',
+        '}'
+      ].join('\n');
 
-      // Relativistic Swirling Plasma Accretion Disk Shader (Tilted Orbital Halo!)
+      var CORE_FS = [
+        'uniform float uTime;',
+        'uniform float uBass;',
+        'uniform float uMid;',
+        'uniform float uShock;',
+        'uniform float uAlpha;',
+        'uniform float uPalette;',
+        'varying vec3 vNormal;',
+        'varying vec3 vWorldPos;',
+        'varying float vEnergy;',
+        'void main() {',
+        '  vec3 V = normalize(cameraPosition - vWorldPos);',
+        '  vec3 N = normalize(vNormal);',
+        '  float fresnel = pow(1.0 - max(dot(V, N), 0.0), 2.4);',
+        '  vec3 R = reflect(-V, N);',
+        '  float specStripe = pow(max(0.0, sin(R.y * 6.0 + R.x * 3.0 + uTime * 0.8)), 8.0);',
+        '  vec3 obsidian = vec3(0.015, 0.02, 0.045);',
+        '  vec3 cA = vec3(1.80, 1.15, 0.40);',
+        '  vec3 cB = vec3(0.36, 1.50, 2.10);',
+        '  if (uPalette > 0.5 && uPalette < 1.5) { cA = vec3(1.55, 0.52, 2.05); cB = vec3(1.95, 1.48, 0.62); }',
+        '  else if (uPalette >= 1.5 && uPalette < 2.5) { cA = vec3(0.26, 1.85, 1.42); cB = vec3(1.85, 1.24, 0.44); }',
+        '  else if (uPalette >= 2.5 && uPalette < 3.5) { cA = vec3(2.05, 1.28, 0.34); cB = vec3(0.52, 1.65, 2.20); }',
+        '  else if (uPalette >= 3.5) { cA = vec3(1.95, 0.58, 0.36); cB = vec3(0.34, 1.62, 2.15); }',
+        '  float band = smoothstep(-0.28, 0.46, vEnergy);',
+        '  vec3 plasma = mix(cB, cA, band);',
+        '  vec3 col = mix(obsidian, plasma, clamp(fresnel * 1.12 + band * 0.32, 0.0, 1.0));',
+        '  col += cA * specStripe * (0.50 + uBass * 0.75);',
+        '  col += vec3(1.75, 1.38, 0.82) * pow(fresnel, 4.0) * (0.72 + uBass * 0.95 + uShock * 1.4);',
+        '  gl_FragColor = vec4(col * uAlpha, uAlpha);',
+        '}'
+      ].join('\n');
+
+      var coreMatShared = new THREE.ShaderMaterial({
+        uniforms: coreUniforms,
+        transparent: true,
+        vertexShader: CORE_VS,
+        fragmentShader: CORE_FS
+      });
+
+      var introRigs = [];
+      var dynamicFadeMats = [];
+
+      function makeEdgeMat(hex, baseOp) {
+        var m = new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: baseOp });
+        m.userData = { baseOp: baseOp };
+        dynamicFadeMats.push(m);
+        return m;
+      }
+
+      // ---------------- RIG 0: CHRONOS SINGULARITY ----------------
+      var rig0 = new THREE.Group();
+      var coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(2.3, 40), coreMatShared);
+      rig0.add(coreMesh);
+
       var diskMat = new THREE.ShaderMaterial({
         uniforms: coreUniforms,
         transparent: true,
@@ -2995,10 +3322,8 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         blending: THREE.AdditiveBlending,
         vertexShader: [
           'varying vec2 vUv;',
-          'varying vec3 vPos;',
           'void main() {',
           '  vUv = uv;',
-          '  vPos = position;',
           '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
           '}'
         ].join('\n'),
@@ -3007,6 +3332,7 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
           'uniform float uBass;',
           'uniform float uMid;',
           'uniform float uShock;',
+          'uniform float uAlpha;',
           'varying vec2 vUv;',
           'void main() {',
           '  vec2 p = (vUv - 0.5) * 2.0;',
@@ -3016,35 +3342,156 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
           '  float spiral1 = sin(a * 6.0 - r * 18.0 + uTime * 3.2);',
           '  float spiral2 = cos(a * 11.0 - r * 26.0 - uTime * 2.4);',
           '  float plasma = 0.55 + 0.45 * (spiral1 * 0.6 + spiral2 * 0.4);',
-          '  vec3 gold = vec3(1.9, 1.15, 0.38);',
-          '  vec3 cyan = vec3(0.32, 1.45, 2.1);',
+          '  vec3 gold = vec3(1.8, 1.12, 0.36);',
+          '  vec3 cyan = vec3(0.32, 1.42, 2.05);',
           '  vec3 col = mix(gold, cyan, smoothstep(0.42, 0.88, r) + 0.25 * sin(a * 3.0 + uTime));',
-          '  float intensity = ringMask * plasma * (0.72 + uBass * 1.15 + uMid * 0.45 + uShock * 1.5);',
-          '  // Hot inner photon ring!',
-          '  float photon = exp(-abs(r - 0.43) * 38.0) * (1.4 + uBass * 1.2 + uShock * 2.0);',
-          '  gl_FragColor = vec4(col * intensity + vec3(2.2, 1.7, 0.95) * photon * ringMask, clamp(intensity + photon, 0.0, 1.0));',
+          '  float intensity = ringMask * plasma * (0.68 + uBass * 1.05 + uMid * 0.42 + uShock * 1.3);',
+          '  float photon = exp(-abs(r - 0.43) * 38.0) * (1.25 + uBass * 1.1 + uShock * 1.7);',
+          '  gl_FragColor = vec4((col * intensity + vec3(2.0, 1.55, 0.9) * photon * ringMask) * uAlpha, clamp(intensity + photon, 0.0, 1.0) * uAlpha);',
           '}'
         ].join('\n')
       });
-      var accretionDisk = new THREE.Mesh(new THREE.PlaneGeometry(14.5, 14.5), diskMat);
+      var accretionDisk = new THREE.Mesh(new THREE.PlaneGeometry(14.2, 14.2), diskMat);
       accretionDisk.rotation.x = 1.22;
       accretionDisk.rotation.y = -0.24;
-      singularityGroup.add(accretionDisk);
+      rig0.add(accretionDisk);
 
-      // Sharp 90-DegreeHDR Gyroscopic Stargate Frames Around Singularity
       var gyroFrames = [];
-      [5.2, 6.4, 7.8].forEach(function (sz, idx) {
-        var eGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(sz, sz, 0.08));
-        var eMat = new THREE.LineBasicMaterial({
-          color: idx % 2 === 0 ? 0xffc670 : 0x4cc9f0,
-          transparent: true,
-          opacity: 0.72 - idx * 0.14
-        });
-        var seg = new THREE.LineSegments(eGeo, eMat);
+      [5.1, 6.4, 7.8].forEach(function (sz, idx) {
+        var seg = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(sz, sz, 0.08)),
+          makeEdgeMat(idx % 2 === 0 ? 0xffc670 : 0x4cc9f0, 0.68 - idx * 0.13)
+        );
         seg.rotation.z = idx * (Math.PI / 8);
-        singularityGroup.add(seg);
+        rig0.add(seg);
         gyroFrames.push(seg);
       });
+      singularityGroup.add(rig0);
+      introRigs.push(rig0);
+
+      // ---------------- RIG 1: 4D TESSERACT HYPERCUBE ----------------
+      var rig1 = new THREE.Group();
+      var tessCore = new THREE.Mesh(new THREE.OctahedronGeometry(1.85, 0), coreMatShared);
+      rig1.add(tessCore);
+      var tessCubes = [];
+      [2.7, 4.1, 5.7, 7.5, 9.6].forEach(function (sz, idx) {
+        var col = idx % 3 === 0 ? 0xf5b256 : (idx % 3 === 1 ? 0x38bdf8 : 0xe879f9);
+        var cubeSeg = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(sz, sz, sz)),
+          makeEdgeMat(col, 0.78 - idx * 0.11)
+        );
+        rig1.add(cubeSeg);
+        tessCubes.push(cubeSeg);
+      });
+      // 8 4D diagonal hypercube struts linking inner & outer vertices
+      var strutVerts = [];
+      [-1, 1].forEach(function (sx) {
+        [-1, 1].forEach(function (sy) {
+          [-1, 1].forEach(function (sz) {
+            strutVerts.push(sx * 1.35, sy * 1.35, sz * 1.35, sx * 4.8, sy * 4.8, sz * 4.8);
+          });
+        });
+      });
+      var strutGeo = new THREE.BufferGeometry();
+      strutGeo.setAttribute('position', new THREE.Float32BufferAttribute(strutVerts, 3));
+      var tessStruts = new THREE.LineSegments(strutGeo, makeEdgeMat(0xf5b256, 0.48));
+      rig1.add(tessStruts);
+      singularityGroup.add(rig1);
+      introRigs.push(rig1);
+
+      // ---------------- RIG 2: BIO-ACOUSTIC DOUBLE HELIX ----------------
+      var rig2 = new THREE.Group();
+      var helixCore = new THREE.Mesh(new THREE.OctahedronGeometry(1.65, 1), coreMatShared);
+      rig2.add(helixCore);
+      var helixSubGroup = new THREE.Group();
+      var strandAVerts = [], strandBVerts = [], rungVerts = [];
+      var HELIX_STEPS = 44;
+      for (var hs = 0; hs < HELIX_STEPS; hs++) {
+        var hu0 = hs / (HELIX_STEPS - 1);
+        var ha0 = hu0 * Math.PI * 4.5;
+        var hz0 = (hu0 - 0.5) * 18.0;
+        var hr = 4.1 + Math.sin(hu0 * Math.PI) * 1.1;
+        var ax0 = Math.cos(ha0) * hr, ay0 = Math.sin(ha0) * hr;
+        var bx0 = Math.cos(ha0 + Math.PI) * hr, by0 = Math.sin(ha0 + Math.PI) * hr;
+        if (hs < HELIX_STEPS - 1) {
+          var hu1 = (hs + 1) / (HELIX_STEPS - 1);
+          var ha1 = hu1 * Math.PI * 4.5;
+          var hz1 = (hu1 - 0.5) * 18.0;
+          var hr1 = 4.1 + Math.sin(hu1 * Math.PI) * 1.1;
+          strandAVerts.push(ax0, ay0, hz0, Math.cos(ha1) * hr1, Math.sin(ha1) * hr1, hz1);
+          strandBVerts.push(bx0, by0, hz0, Math.cos(ha1 + Math.PI) * hr1, Math.sin(ha1 + Math.PI) * hr1, hz1);
+        }
+        if (hs % 2 === 0) {
+          rungVerts.push(ax0, ay0, hz0, bx0, by0, hz0);
+        }
+      }
+      var sAGeo = new THREE.BufferGeometry();
+      sAGeo.setAttribute('position', new THREE.Float32BufferAttribute(strandAVerts, 3));
+      var sBGeo = new THREE.BufferGeometry();
+      sBGeo.setAttribute('position', new THREE.Float32BufferAttribute(strandBVerts, 3));
+      var rGeo = new THREE.BufferGeometry();
+      rGeo.setAttribute('position', new THREE.Float32BufferAttribute(rungVerts, 3));
+      helixSubGroup.add(new THREE.LineSegments(sAGeo, makeEdgeMat(0x38bdf8, 0.85)));
+      helixSubGroup.add(new THREE.LineSegments(sBGeo, makeEdgeMat(0xf5b256, 0.85)));
+      helixSubGroup.add(new THREE.LineSegments(rGeo, makeEdgeMat(0xe879f9, 0.48)));
+      helixSubGroup.rotation.y = 0.42;
+      helixSubGroup.rotation.x = 0.18;
+      rig2.add(helixSubGroup);
+      singularityGroup.add(rig2);
+      introRigs.push(rig2);
+
+      // ---------------- RIG 3: CELESTIAL DYSON ASTROLABE ----------------
+      var rig3 = new THREE.Group();
+      var astroCore = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 24), coreMatShared);
+      rig3.add(astroCore);
+      var astroGimbals = [];
+      [3.3, 4.4, 5.6, 6.9, 8.3, 9.8].forEach(function (rad, idx) {
+        // Sharp 12-sided architectural gimbal ring (zero smooth rounded circles!)
+        var cylEdges = new THREE.EdgesGeometry(new THREE.CylinderGeometry(rad, rad, 0.16 + (idx % 2) * 0.14, 12, 1, true));
+        var gSeg = new THREE.LineSegments(
+          cylEdges,
+          makeEdgeMat(idx % 2 === 0 ? 0xf5b256 : 0x38bdf8, 0.78 - idx * 0.08)
+        );
+        gSeg.rotation.x = 0.35 * idx;
+        gSeg.rotation.z = 0.52 * idx;
+        rig3.add(gSeg);
+        astroGimbals.push(gSeg);
+      });
+      var spireGeo = new THREE.BufferGeometry();
+      spireGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, -11.5, 0, 0, 11.5, 0, -10.5, 0, 0, 10.5, 0, 0], 3));
+      rig3.add(new THREE.LineSegments(spireGeo, makeEdgeMat(0xf7f3eb, 0.42)));
+      singularityGroup.add(rig3);
+      introRigs.push(rig3);
+
+      // ---------------- RIG 4: 7-GATE MONOLITH ACCELERATOR ----------------
+      var rig4 = new THREE.Group();
+      var accelCore = new THREE.Mesh(new THREE.OctahedronGeometry(1.5, 0), coreMatShared);
+      accelCore.position.set(0, 0, -9.0);
+      rig4.add(accelCore);
+      var accelGates = [];
+      for (var gi = 0; gi < 7; gi++) {
+        var gz = 14.0 - gi * 3.8;
+        var gw = 11.2 - gi * 0.75;
+        var gh = 6.8 - gi * 0.42;
+        var gWrap = new THREE.Group();
+        gWrap.position.set(Math.sin(gi * 1.15) * 1.8, Math.cos(gi * 0.9) * 0.65, gz);
+        var gMatA = makeEdgeMat(gi % 2 === 0 ? 0xf5b256 : 0x38bdf8, 0.80);
+        var gMatB = makeEdgeMat(0xe879f9, 0.42);
+        gWrap.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(gw, gh, 0.14)), gMatA));
+        gWrap.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(gw - 0.7, gh - 0.7, 0.06)), gMatB));
+        rig4.add(gWrap);
+        accelGates.push({ group: gWrap, matA: gMatA, idx: gi });
+      }
+      singularityGroup.add(rig4);
+      introRigs.push(rig4);
+
+      applyIntroRigVisibility = function () {
+        coreUniforms.uPalette.value = INTRO_PRESETS[activeIntroIdx].palette;
+        for (var ri = 0; ri < introRigs.length; ri++) {
+          introRigs[ri].visible = (ri === activeIntroIdx);
+        }
+      };
+      syncIntroPresetUI();
 
       // =====================================================================
       // 6. SEAMLESS GPU `T_AudioLUT` 3D SPECTROGRAM CANYON (ZERO POP / ZERO SEAM)
@@ -3146,8 +3593,8 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         var pt = flightCurve.getPointAt(Math.min(0.98, Math.abs(zPos - 15) / 249));
         gateGroup.position.set(pt.x, pt.y, zPos);
 
-        var w = 13.5, h = 8.2;
-        var outerMat = new THREE.LineBasicMaterial({ color: idx % 2 === 0 ? 0xf5b256 : 0x38bdf8, transparent: true, opacity: 0.46 });
+        var w = 19.0, h = 11.2;
+        var outerMat = new THREE.LineBasicMaterial({ color: idx % 2 === 0 ? 0xf5b256 : 0x38bdf8, transparent: true, opacity: 0.30 });
         var innerMat = new THREE.LineBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.26 });
         gateGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, 0.18)), outerMat));
         gateGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w - 0.9, h - 0.9, 0.08)), innerMat));
@@ -3174,7 +3621,7 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         var uSpline = Math.random();
         var centerPt = flightCurve.getPointAt(uSpline);
         var ang = Math.random() * Math.PI * 2;
-        var rad = 2.8 + Math.pow(Math.random(), 0.65) * 30.0;
+        var rad = 6.8 + Math.pow(Math.random(), 0.65) * 28.0;
         pPos[i * 3] = centerPt.x + Math.cos(ang) * rad;
         pPos[i * 3 + 1] = centerPt.y + Math.sin(ang) * rad * 0.68;
         pPos[i * 3 + 2] = 40.0 - uSpline * 290.0 + (Math.random() - 0.5) * 14.0;
@@ -3305,7 +3752,7 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
 
         if (prologueTelemetry && expState === 'PROLOGUE') {
-          prologueTelemetry.textContent = 'SINGULARITY // ' + pointerNDC.x.toFixed(2) + ' : ' + pointerNDC.y.toFixed(2);
+          prologueTelemetry.textContent = 'SEQ ' + INTRO_PRESETS[activeIntroIdx].code + ' // ' + pointerNDC.x.toFixed(2) + ' : ' + pointerNDC.y.toFixed(2);
         }
 
         if (isDragging) {
@@ -3325,7 +3772,7 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         pointerNDC.x = (tc.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
         pointerNDC.y = -(tc.clientY / Math.max(1, window.innerHeight)) * 2 + 1;
         if (prologueTelemetry && expState === 'PROLOGUE') {
-          prologueTelemetry.textContent = 'SINGULARITY // ' + pointerNDC.x.toFixed(2) + ' : ' + pointerNDC.y.toFixed(2);
+          prologueTelemetry.textContent = 'SEQ ' + INTRO_PRESETS[activeIntroIdx].code + ' // ' + pointerNDC.x.toFixed(2) + ' : ' + pointerNDC.y.toFixed(2);
         }
       }, { passive: true });
 
@@ -3393,7 +3840,8 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
       }
 
       var lookTarget = new THREE.Vector3();
-      var ovStartLook = new THREE.Vector3(0, 0.4, -3.0);
+      // Aim slightly below sculpture (y=2.2 vs look y=0.75) so 3D sculpture floats cleanly in upper sky above Prologue text!
+      var ovStartLook = new THREE.Vector3(0, 0.75, -3.0);
       var ovEndPos = new THREE.Vector3();
       var ovEndLook = new THREE.Vector3();
       var ovStartPos = new THREE.Vector3();
@@ -3483,47 +3931,89 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         var aheadPt0 = flightCurve.getPointAt(0.035);
         var tan0 = flightCurve.getTangentAt(0);
 
+        var introVis = 0.0;
+
         if (expState === 'PROLOGUE') {
+          introVis = 1.0;
+          // Gentle bespoke idle drift per randomized intro in the Prologue chamber
+          var idleOrbitX = Math.sin(t * 0.28 + activeIntroIdx * 1.1) * (isNarrow ? 1.4 : 3.2);
+          var idleOrbitY = Math.cos(t * 0.34 + activeIntroIdx * 0.7) * 0.45;
           camera.position.set(
-            smoothNX * proSwayX,
-            1.3 + smoothNY * proSwayY + Math.sin(t * 0.42) * 0.22,
-            prologueZ + Math.cos(t * 0.38) * 0.5
+            idleOrbitX + smoothNX * proSwayX,
+            1.45 + idleOrbitY + smoothNY * proSwayY,
+            prologueZ + Math.cos(t * 0.36) * 0.65
           );
           camera.lookAt(ovStartLook);
-          targetFov = 36;
+          targetFov = 38;
           targetRoll = -smoothNX * 0.025;
         } else if (expState === 'OVERTURE') {
+          var preset = INTRO_PRESETS[activeIntroIdx];
           var el = Math.max(0, t - ovStart);
           var u = Math.min(1, el / OV_DUR);
-          var ez = easeInOutCubic(u);
+          // Smooth S-curve velocity profile across all 3 acts (gentle liftoff -> thrilling mid-flight -> silky docking)
+          var uSmooth = u * u * (3 - 2 * u);
 
-          ovStartPos.set(
-            smoothNX * proSwayX,
-            1.3 + smoothNY * proSwayY + Math.sin(ovStart * 0.42) * 0.22,
-            prologueZ + Math.cos(ovStart * 0.38) * 0.5
-          );
-          ovEndPos.set(
-            camPt0.x + smoothNX * (isNarrow ? 0.5 : 1.5),
-            camPt0.y + smoothNY * (isNarrow ? 0.4 : 0.95),
-            camPt0.z + (isNarrow ? 3.2 : 0)
-          );
-          ovEndLook.set(
-            aheadPt0.x + smoothNX * 0.8,
-            aheadPt0.y + smoothNY * 0.6,
-            aheadPt0.z - 6.0
-          );
+          if (!activeOvCamCurve || !activeOvLookCurve) {
+            var xScale = isNarrow ? 0.58 : 1.0;
+            var yScale = isNarrow ? 0.68 : 1.0;
+            var zBack = isNarrow ? 4.5 : 0.0;
 
-          camera.position.lerpVectors(ovStartPos, ovEndPos, ez);
-          lookTarget.lerpVectors(ovStartLook, ovEndLook, ez);
+            ovStartPos.copy(camera.position);
+            ovEndPos.set(
+              camPt0.x,
+              camPt0.y,
+              camPt0.z + (isNarrow ? 3.2 : 0)
+            );
+            ovEndLook.set(
+              aheadPt0.x,
+              aheadPt0.y,
+              aheadPt0.z - 6.0
+            );
+
+            var cPts = [ovStartPos.clone()];
+            for (var cp = 0; cp < preset.camPts.length; cp++) {
+              var rawC = preset.camPts[cp];
+              cPts.push(new THREE.Vector3(rawC[0] * xScale, rawC[1] * yScale, rawC[2] + zBack));
+            }
+            cPts.push(ovEndPos.clone());
+            activeOvCamCurve = new THREE.CatmullRomCurve3(cPts, false, 'catmullrom', 0.5);
+
+            var lPts = [ovStartLook.clone()];
+            for (var lp = 0; lp < preset.lookPts.length; lp++) {
+              var rawL = preset.lookPts[lp];
+              lPts.push(new THREE.Vector3(rawL[0] * xScale, rawL[1], rawL[2]));
+            }
+            lPts.push(ovEndLook.clone());
+            activeOvLookCurve = new THREE.CatmullRomCurve3(lPts, false, 'catmullrom', 0.5);
+          }
+
+          activeOvCamCurve.getPointAt(uSmooth, camera.position);
+          camera.position.x += smoothNX * (isNarrow ? 0.45 : 1.1) * (1 - uSmooth * 0.5);
+          camera.position.y += smoothNY * (isNarrow ? 0.35 : 0.75) * (1 - uSmooth * 0.5);
+
+          activeOvLookCurve.getPointAt(uSmooth, lookTarget);
           camera.lookAt(lookTarget);
 
-          targetRoll = (-tan0.x * 0.26 - smoothNX * 0.038) * ez;
-          targetFov = 36 + 12 * ez + Math.sin(u * Math.PI) * 15.0;
-          rawWarp = Math.sin(u * Math.PI) * 0.95;
+          // Update 3-Act narrative subtitle beats & laser progress fill
+          if (ovProgressFill) ovProgressFill.style.width = (u * 100).toFixed(1) + '%';
+          var wantAct = u < 0.34 ? 0 : (u < 0.68 ? 1 : 2);
+          setOvertureActBeat(wantAct);
 
-          if (u > 0.74 && overtureVeil) overtureVeil.classList.remove('active');
+          // Bespoke banking roll & FOV surge peaking during Act III horizon slingshot
+          var bankWave = Math.sin(u * Math.PI * 2.0) * preset.rollAmp * (1.0 - uSmooth * 0.65);
+          targetRoll = bankWave + (-tan0.x * 0.26 - smoothNX * 0.038) * uSmooth;
+          targetFov = 38 + 10 * uSmooth + Math.pow(Math.sin(u * Math.PI), 1.4) * 14.0;
+          rawWarp = Math.pow(Math.sin(u * Math.PI), 1.6) * 0.85;
+
+          // Dissolve the 3D swirling intro sculpture smoothly in Act III (u: 0.76 -> 0.98)
+          // so the main website reading corridor is 100% unobstructed when WORLD begins!
+          introVis = 1.0 - smoothstepJS(0.76, 0.98, u);
+
+          if (u > 0.90 && overtureVeil) overtureVeil.classList.remove('active');
           if (u >= 1.0) enterWorldComplete();
         } else {
+          // WORLD STATE: 100% clear center sightline — zero swirling 3D sphere behind scroll text!
+          introVis = 0.0;
           smoothProgress += (scrollProgress - smoothProgress) * 0.058;
           var scrollSpeed = Math.abs(smoothProgress - lastProgress) * 62.0;
           lastProgress = smoothProgress;
@@ -3576,30 +4066,70 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         keyGoldLight.position.set(camera.position.x + 6.5, camera.position.y + 3.5, camera.position.z - 6.0);
         keyCyanLight.position.set(camera.position.x - 6.5, camera.position.y - 2.5, camera.position.z - 8.0);
 
-        // 3. Smooth Singularity, Stargate & Peripheral Fly-Past Dissolves (Zero Peripheral Frustum Pop!)
+        // 3. Animate Active Randomized 3D Intro Sculpture & Dissolve Cleanly Before World Text
         var singDz = camera.position.z - singularityGroup.position.z;
-        var singVis = smoothstepJS(3.2, 11.0, singDz);
-        singularityGroup.visible = singVis > 0.005;
-        singularityGroup.scale.setScalar(0.85 + 0.15 * singVis);
+        var nearSafe = smoothstepJS(1.8, 7.5, singDz);
+        var singVis = introVis * (activeIntroIdx === 4 ? 1.0 : nearSafe);
+        singularityGroup.visible = singVis > 0.004;
 
-        coreUniforms.uTime.value = t;
-        coreUniforms.uBass.value = bass;
-        coreUniforms.uMid.value = mid;
-        coreUniforms.uHigh.value = high;
-        coreUniforms.uShock.value = supernovaShock;
-        coreUniforms.uCursor.value.set(smoothNX, smoothNY);
+        if (singularityGroup.visible) {
+          singularityGroup.scale.setScalar(0.92 + 0.08 * singVis);
+          coreUniforms.uTime.value = t;
+          coreUniforms.uBass.value = bass;
+          coreUniforms.uMid.value = mid;
+          coreUniforms.uHigh.value = high;
+          coreUniforms.uShock.value = supernovaShock;
+          coreUniforms.uAlpha.value = singVis;
+          coreUniforms.uCursor.value.set(smoothNX, smoothNY);
 
-        coreMesh.rotation.y = t * 0.20 + smoothNX * 0.35;
-        coreMesh.rotation.x = t * 0.12 - smoothNY * 0.25;
-        accretionDisk.rotation.z = -t * 0.22;
+          for (var mi = 0; mi < dynamicFadeMats.length; mi++) {
+            var dm = dynamicFadeMats[mi];
+            dm.opacity = dm.userData.baseOp * singVis;
+          }
 
-        gyroFrames.forEach(function (g, idx) {
-          var dir = idx % 2 === 0 ? 1 : -1;
-          g.rotation.z += dt * 0.22 * dir * (1 + high * 0.8 + supernovaShock * 1.8);
-          g.rotation.x = Math.sin(t * 0.42 + idx) * 0.30;
-          g.rotation.y = Math.cos(t * 0.36 + idx) * 0.30;
-          g.material.opacity = (0.68 - idx * 0.14) * singVis;
-        });
+          if (activeIntroIdx === 0) {
+            coreMesh.rotation.y = t * 0.22 + smoothNX * 0.35;
+            coreMesh.rotation.x = t * 0.13 - smoothNY * 0.25;
+            accretionDisk.rotation.z = -t * 0.24;
+            gyroFrames.forEach(function (g, idx) {
+              var dir = idx % 2 === 0 ? 1 : -1;
+              g.rotation.z += dt * 0.24 * dir * (1 + high * 0.8 + supernovaShock * 1.6);
+              g.rotation.x = Math.sin(t * 0.42 + idx) * 0.30;
+              g.rotation.y = Math.cos(t * 0.36 + idx) * 0.30;
+            });
+          } else if (activeIntroIdx === 1) {
+            tessCore.rotation.y = -t * 0.45;
+            tessCore.rotation.x = t * 0.32;
+            tessCubes.forEach(function (cb, idx) {
+              var dir2 = idx % 2 === 0 ? 1 : -1;
+              cb.rotation.x = Math.sin(t * 0.35 + idx * 0.7) * 0.45 * dir2;
+              cb.rotation.y = t * (0.18 + idx * 0.05) * dir2;
+              cb.rotation.z = Math.cos(t * 0.28 + idx) * 0.35;
+            });
+            tessStruts.rotation.y = t * 0.22;
+            tessStruts.rotation.z = Math.sin(t * 0.3) * 0.24;
+          } else if (activeIntroIdx === 2) {
+            helixCore.rotation.y = t * 0.5;
+            helixSubGroup.rotation.z = t * 0.48;
+            helixSubGroup.rotation.y = 0.38 + Math.sin(t * 0.32) * 0.22 + smoothNX * 0.25;
+          } else if (activeIntroIdx === 3) {
+            astroCore.rotation.y = t * 0.30;
+            astroGimbals.forEach(function (ag, idx) {
+              var sp = (idx % 2 === 0 ? 1 : -1) * (0.20 + idx * 0.045);
+              ag.rotation.y += dt * sp * (1 + bass * 0.7);
+              ag.rotation.x = 0.35 * idx + Math.sin(t * 0.38 + idx) * 0.32;
+            });
+          } else if (activeIntroIdx === 4) {
+            accelCore.rotation.y = t * 0.65;
+            accelCore.rotation.z = t * 0.40;
+            for (var agi = 0; agi < accelGates.length; agi++) {
+              var gItem = accelGates[agi];
+              var pulse = 0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * 3.4 - gItem.idx * 0.65), 2.0);
+              gItem.matA.opacity = 0.88 * pulse * singVis;
+              gItem.group.rotation.z = Math.sin(t * 0.4 + gItem.idx * 0.5) * 0.08;
+            }
+          }
+        }
 
         portalGates.forEach(function (gate, idx) {
           gate.rotation.z = Math.sin(t * 0.32 + idx) * 0.05;
@@ -3607,8 +4137,8 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
           // Dissolve gently 11m -> 3.5m before reaching camera so side bars never pop off screen!
           var gFade = smoothstepJS(3.5, 11.5, gDz) * (1.0 - smoothstepJS(90.0, 145.0, gDz));
           gate.visible = gFade > 0.005;
-          gate.userData.outerMat.opacity = 0.46 * gFade;
-          gate.userData.innerMat.opacity = 0.26 * gFade;
+          gate.userData.outerMat.opacity = 0.28 * gFade;
+          gate.userData.innerMat.opacity = 0.16 * gFade;
         });
 
         canyonUniforms.uFlowPhase.value = flowPhase;
