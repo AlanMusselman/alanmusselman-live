@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alan Musselman — Coming Soon</title>
+  <meta name="description" content="Alan Musselman — Official website coming soon." />
+  <meta name="theme-color" content="#07080B" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Alan Musselman — Coming Soon" />
+  <meta property="og:description" content="A new digital home is currently in development." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alanmusselman.com/" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <style>
+    :root {
+      --bg-obsidian: #07080B;
+      --bg-card: rgba(14, 17, 23, 0.78);
+      --ivory: #F4EFE6;
+      --champagne: #EBE2D2;
+      --muted: #939AA8;
+      --gold: #F5B256;
+      --gold-soft: rgba(245, 178, 86, 0.22);
+      --gold-faint: rgba(245, 178, 86, 0.08);
+      --line: rgba(244, 239, 230, 0.09);
+      --serif: Georgia, "Times New Roman", Times, serif;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Subtle ambient radial luminance & fine architectural grid */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(640px 420px at 50% 44%, rgba(245, 178, 86, 0.075), transparent 72%),
+        radial-gradient(900px 600px at 50% 100%, rgba(245, 178, 86, 0.035), transparent 75%),
+        linear-gradient(180deg, #07080B 0%, #090B10 50%, #06070A 100%);
+    }
+
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(244, 239, 230, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 239, 230, 0.022) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 68% 58% at 50% 48%, #000 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 58% at 50% 48%, #000 20%, transparent 80%);
+    }
+
+    /* Top Navigation Bar */
+    .site-header {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 30;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ivory);
+    }
+
+    .brand-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(245, 178, 86, 0.05);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .brand-link:hover .brand-monogram {
+      border-color: var(--gold);
+      background: rgba(245, 178, 86, 0.11);
+    }
+
+    .brand-wordmark {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn[aria-pressed="true"] {
+      color: var(--ivory);
+      border-color: var(--gold-soft);
+      background: var(--gold-faint);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ivory);
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .mobile-menu-toggle:hover {
+      border-color: var(--gold-soft);
+      background: var(--gold-faint);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 84px;
+      left: 16px;
+      right: 16px;
+      background: rgba(12, 14, 20, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 16px;
+      z-index: 40;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer .nav-btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 12px 14px;
+      border-radius: 10px;
+    }
+
+    /* Main Hero Stage */
+    .hero-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px 64px;
+      max-width: 880px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(245, 178, 86, 0.06);
+      margin-bottom: 34px;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      box-shadow: 0 0 10px rgba(245, 178, 86, 0.85);
+      animation: pulseGold 2.6s ease-in-out infinite;
+    }
+
+    .status-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(2.15rem, 5.4vw, 4.1rem);
+      line-height: 1.14;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+      margin-right: -0.18em; /* optically center tracked text */
+      animation: fadeUp 0.9s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .gold-rule {
+      width: min(420px, 76vw);
+      height: 2px;
+      margin: 28px auto;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(245, 178, 86, 0.45) 18%,
+        #F5B256 50%,
+        rgba(245, 178, 86, 0.45) 82%,
+        transparent 100%
+      );
+      border-radius: 2px;
+      transform-origin: center;
+      animation: expandRule 1s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.86rem, 1.6vw, 1.05rem);
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-right: -0.34em;
+      margin-bottom: 20px;
+      animation: fadeUp 0.9s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--muted);
+      font-weight: 400;
+      animation: fadeUp 0.9s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Expandable Status Card */
+    .status-panel {
+      margin-top: 36px;
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 20px 24px;
+      text-align: left;
+      display: none;
+      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .status-panel.visible {
+      display: block;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.84rem;
+      gap: 12px;
+    }
+
+    .status-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .status-row:first-child {
+      padding-top: 0;
+    }
+
+    .status-key {
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .status-val {
+      color: var(--ivory);
+      font-weight: 500;
+    }
+
+    .status-val-gold {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 28px 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-domain {
+      color: var(--champagne);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes expandRule {
+      from {
+        opacity: 0;
+        transform: scaleX(0.2);
+      }
+      to {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.88);
+      }
+    }
+
+    /* Responsive Mobile Layout <= 768px */
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 20px 18px;
+      }
+
+      .brand-wordmark {
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-main {
+        padding: 28px 18px 48px;
+      }
+
+      .hero-title {
+        letter-spacing: 0.12em;
+        margin-right: -0.12em;
+      }
+
+      .hero-subtitle {
+        letter-spacing: 0.24em;
+        margin-right: -0.24em;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 18px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="/" class="brand-link" aria-label="Alan Musselman Home">
+      <span class="brand-monogram" aria-hidden="true">AM</span>
+      <span class="brand-wordmark">Alan Musselman</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-btn" id="statusBtnDesktop" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        Site Status
+      </button>
+    </nav>
+
+    <button
+      type="button"
+      class="mobile-menu-toggle"
+      id="mobileMenuToggle"
+      aria-label="Toggle Menu"
+      aria-expanded="false"
+      aria-controls="mobileDrawer"
+    >
+      <svg id="iconMenu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+      <svg id="iconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="display:none;">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="6" y1="18" x2="18" y2="6"></line>
+      </svg>
+    </button>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+      <button type="button" class="nav-btn" id="statusBtnMobile" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        Site Status
+      </button>
+    </nav>
+  </header>
+
+  <main class="hero-main">
+    <div class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="status-label">New Release In Progress</span>
+    </div>
+
+    <h1 class="hero-title">Alan Musselman</h1>
+    <div class="gold-rule" role="presentation"></div>
+    <p class="hero-subtitle">Coming Soon</p>
+    <p class="hero-copy">
+      A new digital home is currently being crafted. Please check back soon.
+    </p>
+
+    <section class="status-panel" id="statusPanel" aria-live="polite">
+      <div class="status-row">
+        <span class="status-key">Domain</span>
+        <span class="status-val">alanmusselman.com</span>
+      </div>
+      <div class="status-row">
+        <span class="status-key">Stage</span>
+        <span class="status-val-gold">Design &amp; Architecture</span>
+      </div>
+      <div class="status-row">
+        <span class="status-key">Availability</span>
+        <span class="status-val">Launching Soon</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; <span id="year">2026</span> Alan Musselman. All rights reserved.</span>
+    <span class="footer-domain">alanmusselman.com</span>
+  </footer>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      var statusPanel = document.getElementById('statusPanel');
+      var btnDesktop = document.getElementById('statusBtnDesktop');
+      var btnMobile = document.getElementById('statusBtnMobile');
+      var menuToggle = document.getElementById('mobileMenuToggle');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+      var iconMenu = document.getElementById('iconMenu');
+      var iconClose = document.getElementById('iconClose');
+
+      function setMenuOpen(open) {
+        if (!menuToggle || !mobileDrawer) return;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileDrawer.classList.toggle('open', open);
+        if (iconMenu && iconClose) {
+          iconMenu.style.display = open ? 'none' : 'block';
+          iconClose.style.display = open ? 'block' : 'none';
+        }
+      }
+
+      function toggleStatusPanel() {
+        if (!statusPanel) return;
+        var next = !statusPanel.classList.contains('visible');
+        statusPanel.classList.toggle('visible', next);
+        if (btnDesktop) btnDesktop.setAttribute('aria-pressed', next ? 'true' : 'false');
+        if (btnMobile) btnMobile.setAttribute('aria-pressed', next ? 'true' : 'false');
+        setMenuOpen(false);
+      }
+
+      if (btnDesktop) btnDesktop.addEventListener('click', toggleStatusPanel);
+      if (btnMobile) btnMobile.addEventListener('click', toggleStatusPanel);
+
+      if (menuToggle) {
+        menuToggle.addEventListener('click', function () {
+          var isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+          setMenuOpen(!isOpen);
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          setMenuOpen(false);
+        }
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

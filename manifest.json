@@ -1,0 +1,17 @@
+{
+  "name": "Alan Musselman",
+  "short_name": "Alan Musselman",
+  "description": "Alan Musselman — Coming Soon",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07080B",
+  "theme_color": "#07080B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
