@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ALAN MUSSELMAN // HYPERION 3D WEBGL EXPERIENCE</title>
   <meta name="description" content="Full-throttle Three.js + HDR Anamorphic GLSL 3D flight experience featuring the free Hyperion Unreal Engine 5.8 Audio-Reactive VFX Engine, sci-fi novels, 8K cinema, and autonomous machines." />
   <meta name="theme-color" content="#010204" />
@@ -39,22 +39,35 @@
     html {
       background-color: var(--void);
       overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
       width: 100%;
+      max-width: 100%;
       overflow-x: hidden;
       background-color: var(--void);
       color: var(--ivory);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
       user-select: none;
+    }
+
+    button, a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mob-br {
+      display: none;
     }
 
     body.prologue-locked {
       overflow: hidden !important;
       height: 100vh;
+      height: 100dvh;
     }
 
     ::selection {
@@ -62,12 +75,14 @@
       color: #010204;
     }
 
-    /* Full-Screen HDR Post-Processed WebGL2 Canvas */
+    /* Full-Screen HDR Post-Processed WebGL2 Canvas (100lvh avoids mobile URL-bar jump) */
     #webglStage {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100vw;
       height: 100vh;
+      height: 100lvh;
       z-index: 1;
       display: block;
     }
@@ -77,13 +92,17 @@
        ============================================================ */
     .prologue-gate {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      height: 100dvh;
       z-index: 100;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 36px 40px 48px;
+      padding: max(28px, env(safe-area-inset-top)) 28px max(36px, env(safe-area-inset-bottom));
       pointer-events: auto;
       transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
     }
@@ -1157,20 +1176,102 @@
     }
 
     @media (max-width: 768px) {
-      .floating-header { padding: 20px 22px; }
-      .horizon-nav, .desktop-dl, .depth-rail, .desktop-track-btn, .cockpit-hint-text { display: none; }
-      .mobile-menu-btn { display: block; }
-      .prologue-gate { padding: 24px 20px 36px; }
-      .prologue-hud-top { font-size: 0.58rem; letter-spacing: 0.16em; }
-      .ignite-btn { padding: 17px 28px; letter-spacing: 0.22em; font-size: 0.72rem; }
-      .cockpit-footer-hud { left: 20px; right: 20px; justify-content: center; }
-      .scene-waypoint, .split-waypoint { min-height: auto; padding: 72px 22px; flex-direction: column; gap: 40px; }
-      .holo-constellation { width: 100%; max-width: 100%; }
-      .holo-slab.offset-sub, .holo-slab.offset-sub-left { width: 92%; margin-top: -18px; }
-      .orbit-corridor { gap: 11vh; padding: 40px 22px 90px; }
-      .book-orbit-row, .book-orbit-row.reverse { flex-direction: column; gap: 28px; text-align: center; }
+      .mob-br { display: inline; }
+      .floating-header {
+        padding: max(14px, env(safe-area-inset-top)) 16px 12px;
+        background: linear-gradient(180deg, rgba(1, 2, 4, 0.86) 0%, transparent 100%);
+      }
+      .sig-mark {
+        font-size: 0.66rem;
+        letter-spacing: 0.22em;
+      }
+      .horizon-nav, .desktop-dl, .depth-rail, .cockpit-hint-text { display: none; }
+      .header-controls { gap: 8px; }
+      .hud-blade {
+        padding: 9px 10px;
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+      }
+      .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; }
+      .prologue-gate {
+        padding: max(18px, env(safe-area-inset-top)) 18px max(26px, env(safe-area-inset-bottom));
+      }
+      .prologue-hud-top { font-size: 0.54rem; letter-spacing: 0.12em; }
+      .prologue-core-ui { margin-bottom: 1vh; width: 100%; }
+      .singularity-tag { font-size: 0.58rem; letter-spacing: 0.24em; }
+      .prologue-title {
+        font-size: clamp(1.85rem, 8.8vw, 2.6rem);
+        letter-spacing: 0.16em;
+        margin-right: -0.16em;
+        line-height: 1.18;
+      }
+      .prologue-subtitle {
+        font-size: 0.96rem;
+        margin-bottom: 24px;
+        padding: 0 8px;
+      }
+      .ignite-btn {
+        width: min(100%, 330px);
+        min-height: 52px;
+        padding: 16px 20px;
+        letter-spacing: 0.2em;
+        font-size: 0.72rem;
+      }
+      .prologue-switches { gap: 14px; margin-top: 20px; }
+      .p-switch { font-size: 0.61rem; letter-spacing: 0.15em; min-height: 38px; }
+      .prologue-bottom-bar { font-size: 0.54rem; letter-spacing: 0.16em; }
+      .cockpit-footer-hud {
+        left: 14px;
+        right: 14px;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        justify-content: center;
+      }
+      .warp-trigger {
+        width: 100%;
+        max-width: 340px;
+        min-height: 44px;
+        font-size: 0.6rem;
+        letter-spacing: 0.16em;
+        padding: 10px 14px;
+      }
+      .waypoint-arrival {
+        min-height: 94svh;
+        padding-top: 96px;
+        padding-bottom: 72px;
+      }
+      .crown-kicker { font-size: 0.58rem; letter-spacing: 0.2em; padding: 0 6px; }
+      .crown-display {
+        font-size: clamp(2.05rem, 9.6vw, 3.0rem);
+        letter-spacing: 0.15em;
+        line-height: 1.16;
+      }
+      .crown-italic { font-size: 0.98rem; margin-top: 12px; }
+      .arrival-foot p { font-size: 0.94rem; line-height: 1.7; }
+      .monolith-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 48px;
+        padding: 14px 18px;
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+      }
+      .mist-whisper { max-width: 100%; width: 100%; }
+      .mist-whisper::before { inset: -20px -12px; }
+      .chapter-title { font-size: clamp(1.75rem, 7.4vw, 2.35rem); }
+      .chapter-prose { font-size: 0.95rem; line-height: 1.72; }
+      .floating-cli { padding: 14px 14px; margin: 18px 0 22px; max-width: 100%; }
+      .floating-cli pre { font-size: 0.66rem; }
+      .scene-waypoint, .split-waypoint { min-height: auto; padding: 56px 18px; flex-direction: column; gap: 34px; }
+      .holo-constellation { width: 100%; max-width: 100%; padding: 0 4px; }
+      .holo-slab img { outline-offset: 3px; }
+      .holo-slab.offset-sub, .holo-slab.offset-sub-left { width: 94%; margin-top: -12px; }
+      .orbit-corridor { gap: 64px; padding: 36px 18px 72px; }
+      .book-orbit-row, .book-orbit-row.reverse { flex-direction: column; gap: 22px; text-align: center; }
+      .book-3d-rig { width: min(210px, 58vw); }
       .orbit-note, .orbit-note.align-right { text-align: center; margin-left: auto; margin-right: auto; }
-      .flight-row { flex-direction: column; gap: 12px; }
+      .flight-streams { padding: 64px 18px 96px; }
+      .flight-row { flex-direction: column; gap: 10px; padding: 32px 0; }
+      .closing-foot { padding-bottom: 96px; justify-content: center; text-align: center; }
     }
   </style>
 </head>
@@ -1179,7 +1280,7 @@
   <canvas id="webglStage"></canvas>
 
   <!-- Zero-Metadata Full-Length Suno V6 Playlist (Auto-Advances Across 5 Tracks) -->
-  <audio id="ambientAudio" src="assets/suno_cosmic_puddle.mp3" preload="auto"></audio>
+  <audio id="ambientAudio" src="assets/suno_cosmic_puddle.mp3" preload="auto" playsinline></audio>
 
   <!-- ============================================================
        PRE-SITE SINGULARITY CHAMBER (DEFAULT AUDIO ON)
@@ -1192,7 +1293,7 @@
 
     <div class="prologue-core-ui">
       <span class="singularity-tag">Interactive 3D Audiovisual Chamber</span>
-      <h1 class="prologue-title">Alan Musselman</h1>
+      <h1 class="prologue-title">Alan<br class="mob-br" /> Musselman</h1>
       <p class="prologue-subtitle">Ray-Traced Sound, Speculative Worlds &amp; Autonomous Machines</p>
 
       <button type="button" class="ignite-btn magnetic" id="igniteBtn">
@@ -1254,8 +1355,8 @@
     </nav>
 
     <div class="header-controls">
-      <button type="button" class="hud-blade desktop-track-btn" id="switchScoreTop">
-        <span id="scoreNameTop">Track // Cosmic Puddle</span>
+      <button type="button" class="hud-blade" id="switchScoreTop">
+        <span id="scoreNameTop">Next // Cosmic Puddle</span>
       </button>
 
       <button type="button" class="hud-blade active" id="soundToggleTop">
@@ -1301,7 +1402,7 @@
     <section class="scene-waypoint waypoint-arrival">
       <div id="arrivalCrown">
         <span class="crown-kicker">HDR Anamorphic WebGL2 &bull; Live GPU T_AudioLUT Spectrogram Canyon</span>
-        <h2 class="crown-display">Alan Musselman</h2>
+        <h2 class="crown-display">Alan<br class="mob-br" /> Musselman</h2>
         <span class="crown-italic">Ray-Traced Sound, Speculative Worlds &amp; Living Machines</span>
       </div>
 
@@ -1739,8 +1840,12 @@
       var soundLabelTop = document.getElementById('soundLabelTop');
       var scoreNameTop = document.getElementById('scoreNameTop');
 
+      var isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')
+        || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
       function ensureAudioGraph() {
-        if (fftConnected || !audioEl) return;
+        // On iOS Safari & Android, keep native <audio> direct (bypasses WebKit MediaElementSource silence bug)
+        if (isMobileDevice || fftConnected || !audioEl) return;
         try {
           var AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
@@ -1749,7 +1854,7 @@
           if (window.location.protocol !== 'file:') {
             var srcNode = audioCtx.createMediaElementSource(audioEl);
             analyser = audioCtx.createAnalyser();
-            analyser.fftSize = 256; // 128 frequency bins -> feeds GPU T_AudioLUT DataTexture!
+            analyser.fftSize = 256;
             analyser.smoothingTimeConstant = 0.80;
             srcNode.connect(analyser);
             analyser.connect(audioCtx.destination);
@@ -1794,8 +1899,8 @@
           prologueScoreLbl.textContent = 'Track ' + TRACKS[trackIdx].fullName;
         }
         if (soundToggleTop) soundToggleTop.classList.toggle('active', soundPlaying);
-        if (soundLabelTop) soundLabelTop.textContent = soundPlaying ? 'Audio On' : 'Audio Muted';
-        if (scoreNameTop) scoreNameTop.textContent = 'Track // ' + TRACKS[trackIdx].shortName;
+        if (soundLabelTop) soundLabelTop.textContent = soundPlaying ? 'Sound On' : 'Muted';
+        if (scoreNameTop) scoreNameTop.textContent = (window.innerWidth <= 768 ? 'Next' : 'Track // ' + TRACKS[trackIdx].shortName);
       }
 
       function fadeAudioTo(targetVol, ms) {
@@ -1814,7 +1919,9 @@
         if (!audioEl || !soundArmed) return;
         ensureAudioGraph();
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        audioEl.volume = typeof vol === 'number' ? vol : 0.80;
+        if (!isMobileDevice) {
+          try { audioEl.volume = typeof vol === 'number' ? vol : 0.80; } catch (e) {}
+        }
         var p = audioEl.play();
         if (p && p.then) {
           p.then(function () {
@@ -1826,7 +1933,9 @@
 
       // Attempt soft chamber autoplay immediately if permitted
       if (audioEl) {
-        audioEl.volume = 0.28;
+        if (!isMobileDevice) {
+          try { audioEl.volume = 0.28; } catch (e) {}
+        }
         var ap = audioEl.play();
         if (ap && ap.then) {
           ap.then(function () { soundPlaying = true; syncAudioButtons(); }).catch(function () {});
@@ -1919,16 +2028,16 @@
           if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
           playSpatialChime(220, 0.9);
           if (!soundPlaying) {
-            audioEl.volume = 0.14;
+            try { if (!isMobileDevice) audioEl.volume = 0.18; } catch (e) {}
             var p = audioEl.play();
             if (p && p.then) {
               p.then(function () {
                 soundPlaying = true;
-                fadeAudioTo(0.85, 1700);
+                if (!isMobileDevice) fadeAudioTo(0.85, 1600);
                 syncAudioButtons();
               }).catch(function () {});
             }
-          } else {
+          } else if (!isMobileDevice) {
             fadeAudioTo(0.85, 1400);
           }
         }
@@ -1948,11 +2057,22 @@
       }
 
       if (warpBoostBtn) {
+        if (isMobileDevice) {
+          warpBoostBtn.textContent = 'Hold Here // Hyper-Warp Drive';
+          warpBoostBtn.style.webkitUserSelect = 'none';
+          warpBoostBtn.style.userSelect = 'none';
+          warpBoostBtn.style.webkitTouchCallout = 'none';
+        }
         warpBoostBtn.addEventListener('mousedown', function () { setWarp(true); });
         warpBoostBtn.addEventListener('touchstart', function (e) { e.preventDefault(); setWarp(true); }, { passive: false });
       }
+      var proBottomBar = document.querySelector('.prologue-bottom-bar');
+      if (proBottomBar && isMobileDevice) {
+        proBottomBar.innerHTML = 'Glide Thumb to Bend Singularity &bull; Tap Ignite to Launch';
+      }
       window.addEventListener('mouseup', function () { if (warpHeld) setWarp(false); });
       window.addEventListener('touchend', function () { if (warpHeld) setWarp(false); });
+      window.addEventListener('touchcancel', function () { if (warpHeld) setWarp(false); });
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
@@ -1982,10 +2102,10 @@
       var canvas = document.getElementById('webglStage');
       var renderer = new THREE.WebGLRenderer({
         canvas: canvas,
-        antialias: false, // Handled by 4x MSAA HalfFloat HDR RenderTarget!
+        antialias: isMobileDevice,
         powerPreference: 'high-performance'
       });
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2);
       renderer.setPixelRatio(dpr);
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.autoClear = false;
@@ -1996,9 +2116,14 @@
 
       var camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 340);
 
-      // Build Custom Multi-Pass HDR Anamorphic Bloom + Chromatic Warp Pipeline
+      // Universal Mobile-Safe HDR Bloom Framebuffers (UnsignedByteType on mobile avoids iOS HalfFloat black-screen!)
       var isWebGL2 = renderer.capabilities.isWebGL2;
-      var rtType = isWebGL2 ? THREE.HalfFloatType : THREE.UnsignedByteType;
+      var canHalfFloat = !isMobileDevice && isWebGL2 && !!(
+        renderer.extensions.get('EXT_color_buffer_half_float') ||
+        renderer.extensions.get('EXT_color_buffer_float')
+      );
+      var rtType = canHalfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType;
+      var rtSamples = (!isMobileDevice && isWebGL2) ? 4 : 0;
 
       function createTargets(w, h) {
         var pw = Math.max(2, Math.floor(w * dpr));
@@ -2010,7 +2135,7 @@
           type: rtType,
           minFilter: THREE.LinearFilter,
           magFilter: THREE.LinearFilter,
-          samples: isWebGL2 ? 4 : 0
+          samples: rtSamples
         });
         var bloomA = new THREE.WebGLRenderTarget(bw, bh, {
           type: rtType,
@@ -2428,7 +2553,7 @@
       // =====================================================================
       // 8. 14,000-PARTICLE GPU CURL-VORTEX NEBULA & HYPERSPACE STREAKS
       // =====================================================================
-      var PARTICLE_COUNT = 14000;
+      var PARTICLE_COUNT = isMobileDevice ? 5500 : 14000;
       var pGeo = new THREE.BufferGeometry();
       var pPos = new Float32Array(PARTICLE_COUNT * 3);
       var pCol = new Float32Array(PARTICLE_COUNT * 3);
@@ -2586,6 +2711,18 @@
         }
       }, { passive: true });
 
+      // Passive Mobile Touch-Glide Parallax (drives 3D Singularity & Trippy Shadows smoothly under thumb!)
+      window.addEventListener('touchmove', function (e) {
+        if (!e.touches || !e.touches[0]) return;
+        var tc = e.touches[0];
+        hasPointer = true;
+        pointerNDC.x = (tc.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        pointerNDC.y = -(tc.clientY / Math.max(1, window.innerHeight)) * 2 + 1;
+        if (prologueTelemetry && expState === 'PROLOGUE') {
+          prologueTelemetry.textContent = 'SINGULARITY // ' + pointerNDC.x.toFixed(2) + ' : ' + pointerNDC.y.toFixed(2);
+        }
+      }, { passive: true });
+
       window.addEventListener('mouseup', function () {
         isDragging = false;
         dragYawTarget = 0;
@@ -2617,8 +2754,19 @@
       }
       window.addEventListener('scroll', syncScrollTarget, { passive: true });
 
+      var lastViewportW = window.innerWidth;
+      var lastViewportH = window.innerHeight;
+
       window.addEventListener('resize', function () {
         var w = window.innerWidth, h = window.innerHeight;
+        syncAudioButtons();
+        syncScrollTarget();
+        // Ignore minor mobile URL-bar height shifts (< 160px) during vertical touch scroll!
+        if (isMobileDevice && w === lastViewportW && Math.abs(h - lastViewportH) < 160) {
+          return;
+        }
+        lastViewportW = w;
+        lastViewportH = h;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
@@ -2626,8 +2774,7 @@
         rts = createTargets(w, h);
         blurHMat.uniforms.uTexel.value.set(1 / rts.bw, 1 / rts.bh);
         blurVMat.uniforms.uTexel.value.set(1 / rts.bw, 1 / rts.bh);
-        nebulaUniforms.uDpr.value = Math.min(window.devicePixelRatio || 1, 2);
-        syncScrollTarget();
+        nebulaUniforms.uDpr.value = Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2);
       });
 
       function easeInOutCubic(x) {
@@ -2688,18 +2835,24 @@
             lutData[k * 4 + 3] = 255;
           }
         } else {
-          var targetB = 0.28 + 0.24 * (0.5 + 0.5 * Math.sin(t * 1.15));
-          var targetM = 0.24 + 0.24 * (0.5 + 0.5 * Math.sin(t * 0.85 + 1.3));
-          var targetH = 0.18 + 0.18 * (0.5 + 0.5 * Math.cos(t * 1.45));
-          fftBass += (targetB - fftBass) * 0.06;
-          fftMid += (targetM - fftMid) * 0.06;
-          fftHigh += (targetH - fftHigh) * 0.06;
+          var beatKick = soundPlaying ? Math.pow(0.5 + 0.5 * Math.sin(t * 12.15), 4.0) * 0.42 : 0;
+          var beatSnare = soundPlaying ? Math.pow(0.5 + 0.5 * Math.sin(t * 6.075 - 1.57), 6.0) * 0.36 : 0;
+          var beatHat = soundPlaying ? Math.pow(0.5 + 0.5 * Math.sin(t * 24.3), 3.0) * 0.24 : 0;
+          var targetB = 0.26 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.15)) + beatKick;
+          var targetM = 0.22 + 0.22 * (0.5 + 0.5 * Math.sin(t * 0.85 + 1.3)) + beatSnare;
+          var targetH = 0.16 + 0.16 * (0.5 + 0.5 * Math.cos(t * 1.45)) + beatHat;
+          fftBass += (targetB - fftBass) * (targetB > fftBass ? 0.20 : 0.065);
+          fftMid += (targetM - fftMid) * (targetM > fftMid ? 0.18 : 0.062);
+          fftHigh += (targetH - fftHigh) * (targetH > fftHigh ? 0.18 : 0.060);
 
           for (var k2 = 0; k2 < LUT_BINS; k2++) {
-            var synthVal = 0.26 + 0.48 * Math.pow(0.5 + 0.5 * Math.sin(k2 * 0.14 - t * 1.2), 2.0);
-            lutSmoothFloat[k2] += (synthVal - lutSmoothFloat[k2]) * 0.075;
-            var bVal = Math.round(lutSmoothFloat[k2] * 210);
+            var bandPulse = k2 < 12 ? beatKick : (k2 < 34 ? beatSnare : beatHat);
+            var synthVal = Math.min(1.0, 0.24 + 0.44 * Math.pow(0.5 + 0.5 * Math.sin(k2 * 0.14 - t * (soundPlaying ? 2.6 : 1.2)), 2.0) + bandPulse);
+            lutSmoothFloat[k2] += (synthVal - lutSmoothFloat[k2]) * 0.095;
+            var bVal = Math.min(255, Math.round(lutSmoothFloat[k2] * 225));
             lutData[k2 * 4] = bVal;
+            lutData[k2 * 4 + 1] = bVal;
+            lutData[k2 * 4 + 2] = bVal;
             lutData[k2 * 4 + 3] = 255;
           }
         }
@@ -2712,10 +2865,13 @@
         // Continuous integrated flow phase (never jumps when bass changes!)
         flowPhase += dt * (1.05 + bass * 0.55);
 
-        // 2. C2-Continuous Camera Choreography (Zero Handoff Snap!)
+        // 2. C2-Continuous Camera Choreography (Zero Handoff Snap + Portrait Hor+ Framing!)
         var rawWarp = warpHeld ? 0.78 : 0;
         var targetFov = 48;
         var targetRoll = 0;
+        var prologueZ = camera.aspect < 1.0 ? 43.0 : 35.0;
+        var proSwayX = isNarrow ? 1.2 : 2.8;
+        var proSwayY = isNarrow ? 0.85 : 1.5;
 
         var camPt0 = flightCurve.getPointAt(0);
         var aheadPt0 = flightCurve.getPointAt(0.035);
@@ -2723,9 +2879,9 @@
 
         if (expState === 'PROLOGUE') {
           camera.position.set(
-            smoothNX * 2.8,
-            1.3 + smoothNY * 1.5 + Math.sin(t * 0.42) * 0.22,
-            35.0 + Math.cos(t * 0.38) * 0.5
+            smoothNX * proSwayX,
+            1.3 + smoothNY * proSwayY + Math.sin(t * 0.42) * 0.22,
+            prologueZ + Math.cos(t * 0.38) * 0.5
           );
           camera.lookAt(ovStartLook);
           targetFov = 36;
@@ -2735,7 +2891,11 @@
           var u = Math.min(1, el / OV_DUR);
           var ez = easeInOutCubic(u);
 
-          ovStartPos.set(smoothNX * 2.8, 1.3 + smoothNY * 1.5, 35.0);
+          ovStartPos.set(
+            smoothNX * proSwayX,
+            1.3 + smoothNY * proSwayY + Math.sin(ovStart * 0.42) * 0.22,
+            prologueZ + Math.cos(ovStart * 0.38) * 0.5
+          );
           ovEndPos.set(
             camPt0.x + smoothNX * (isNarrow ? 0.5 : 1.5),
             camPt0.y + smoothNY * (isNarrow ? 0.4 : 0.95),
@@ -2787,6 +2947,11 @@
           if (depthReadout) depthReadout.textContent = 'SPLINE // ' + Math.round(uClamped * 100) + '%';
           if (depthNeedle) depthNeedle.style.transform = 'translate3d(0,' + (uClamped * 143).toFixed(1) + 'px,0)';
           if (arrivalCrown) arrivalCrown.style.transform = 'translate3d(0,' + ((window.scrollY || 0) * -0.22).toFixed(1) + 'px,0)';
+        }
+
+        // Portrait Hor+ FOV compensation so smartphones never crop the 3D Singularity rings or Stargates
+        if (camera.aspect < 1.0) {
+          targetFov = Math.min(82, targetFov + Math.min(23, (1.0 / Math.max(0.44, camera.aspect) - 1.0) * 18.0));
         }
 
         smoothWarp += (rawWarp - smoothWarp) * 0.085;
