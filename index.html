@@ -1175,6 +1175,312 @@
       cursor: pointer;
     }
 
+
+    /* ============================================================
+       FLOATING YOUTUBE HOLOGRAPHIC STREAM & INLINE BLADE LINKS
+       (0px Sharp Corners • Zero Boxy Tiles • Laser Hairlines)
+       ============================================================ */
+    .yt-inline-blades {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .orbit-note.align-right .yt-inline-blades {
+      justify-content: flex-end;
+    }
+
+    .yt-micro-blade {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      background: rgba(2, 5, 12, 0.72);
+      border: none;
+      border-left: 2px solid var(--gold);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--ivory);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    .yt-micro-blade:hover {
+      color: var(--gold);
+      border-left-color: var(--cyan);
+      border-bottom-color: var(--gold);
+      background: rgba(12, 20, 38, 0.88);
+      transform: translate3d(2px, -1px, 0);
+    }
+
+    .yt-micro-blade svg {
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .prose-yt-link {
+      color: var(--ivory);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .prose-yt-link:hover {
+      color: var(--gold);
+      border-bottom-color: var(--cyan);
+    }
+
+    .yt-vault-corridor {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 100px 6vw 140px;
+      pointer-events: auto;
+    }
+
+    .yt-vault-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .yt-controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .yt-search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .yt-search-wrap {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 560px;
+    }
+
+    .yt-search-input {
+      width: 100%;
+      padding: 14px 16px 14px 40px;
+      background: rgba(2, 4, 10, 0.78);
+      border: none;
+      border-left: 2px solid var(--cyan);
+      border-bottom: 1px solid rgba(247, 243, 235, 0.32);
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .yt-search-input::placeholder {
+      color: var(--whisper);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .yt-search-input:focus {
+      border-left-color: var(--gold);
+      border-bottom-color: var(--gold);
+      background: rgba(7, 13, 26, 0.92);
+    }
+
+    .yt-search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--cyan);
+      pointer-events: none;
+    }
+
+    .yt-count-telemetry {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .yt-filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .yt-filter-btn {
+      padding: 10px 15px;
+      background: rgba(2, 4, 10, 0.68);
+      border: none;
+      border-bottom: 1px solid rgba(247, 243, 235, 0.22);
+      color: var(--mist);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .yt-filter-btn:hover,
+    .yt-filter-btn.active {
+      color: var(--ivory);
+      border-bottom: 2px solid var(--gold);
+      background: rgba(245, 178, 86, 0.11);
+    }
+
+    .yt-stream-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .yt-laser-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+      padding: 20px 6px;
+      text-decoration: none;
+      color: var(--ivory);
+      transition: background 0.24s ease, transform 0.24s ease;
+    }
+
+    .yt-laser-row:hover {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.08) 0%, rgba(245, 178, 86, 0.06) 65%, transparent 100%);
+      transform: translate3d(5px, 0, 0);
+    }
+
+    .yt-row-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .yt-thumb-holo {
+      position: relative;
+      width: 156px;
+      aspect-ratio: 16 / 9;
+      flex-shrink: 0;
+      background: #03060E;
+      outline: 1px solid rgba(56, 189, 248, 0.36);
+      outline-offset: 3px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .yt-laser-row:hover .yt-thumb-holo {
+      outline-color: var(--gold);
+    }
+
+    .yt-thumb-holo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .yt-laser-row:hover .yt-thumb-holo img {
+      transform: scale(1.05);
+    }
+
+    .yt-play-pip {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(1, 3, 8, 0.28);
+      transition: background 0.25s ease;
+    }
+
+    .yt-laser-row:hover .yt-play-pip {
+      background: rgba(1, 3, 8, 0.08);
+    }
+
+    .yt-dur-tag {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 2px 6px;
+      background: rgba(1, 2, 5, 0.92);
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 0.59rem;
+      letter-spacing: 0.1em;
+    }
+
+    .yt-meta-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .yt-cat-tag {
+      font-family: var(--mono);
+      font-size: 0.61rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .yt-cat-tag.cat-book { color: var(--gold); }
+    .yt-cat-tag.cat-music { color: #E879F9; }
+    .yt-cat-tag.cat-short { color: #38BDF8; }
+
+    .yt-video-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.08rem, 1.65vw, 1.42rem);
+      line-height: 1.28;
+      color: var(--ivory);
+      word-break: break-word;
+    }
+
+    .yt-laser-row:hover .yt-video-title {
+      color: var(--gold);
+    }
+
+    .yt-watch-cta {
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(245, 178, 86, 0.45);
+      padding-bottom: 3px;
+      white-space: nowrap;
+    }
+
+    .yt-more-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 36px;
+    }
+
     @media (max-width: 768px) {
       .mob-br { display: inline; }
       .floating-header {
@@ -1272,6 +1578,29 @@
       .flight-streams { padding: 64px 18px 96px; }
       .flight-row { flex-direction: column; gap: 10px; padding: 32px 0; }
       .closing-foot { padding-bottom: 96px; justify-content: center; text-align: center; }
+
+      .orbit-note.align-right .yt-inline-blades,
+      .orbit-note .yt-inline-blades { justify-content: center; }
+      .yt-micro-blade { min-height: 40px; font-size: 0.6rem; letter-spacing: 0.12em; }
+      .yt-vault-corridor { padding: 56px 18px 88px; }
+      .yt-vault-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .yt-search-wrap { max-width: 100%; width: 100%; flex-basis: 100%; }
+      .yt-search-input { font-size: 16px; padding: 12px 14px 12px 38px; }
+      .yt-filter-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+      }
+      .yt-filter-btn { flex-shrink: 0; min-height: 40px; padding: 10px 13px; font-size: 0.6rem; }
+      .yt-laser-row { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 0; }
+      .yt-laser-row:hover { transform: none; }
+      .yt-row-left { width: 100%; gap: 14px; align-items: flex-start; }
+      .yt-thumb-holo { width: 124px; outline-offset: 2px; }
+      .yt-video-title { font-size: 1.02rem; }
+      .yt-watch-cta { display: none; }
+
     }
   </style>
 </head>
@@ -1351,6 +1680,7 @@
       <a href="#hyperion" class="horizon-link">Hyperion UE 5.8</a>
       <a href="#worlds" class="horizon-link">6 Worlds</a>
       <a href="#cinema" class="horizon-link">8K Cinema</a>
+      <a href="#youtube" class="horizon-link">YouTube (315)</a>
       <a href="#flight" class="horizon-link">Autonomy</a>
     </nav>
 
@@ -1385,6 +1715,8 @@
     <a href="#hyperion">Hyperion 3D Engine</a>
     <a href="#worlds">Worlds &amp; Novels</a>
     <a href="#cinema">8K Cinema &amp; Sound</a>
+    <a href="#youtube">All 315 YouTube Videos</a>
+    <a href="https://www.youtube.com/@AlanMusselman" target="_blank" rel="noopener noreferrer">@AlanMusselman Channel</a>
     <a href="#flight">Autonomous Flight</a>
     <a
       href="downloads/Hyperion_UE58_Reactive_Audio_Engine_v2.0_Free_SDK.zip"
@@ -1423,6 +1755,10 @@
           <button type="button" class="hud-blade" id="switchScoreHero">
             <span>Next Track (5 Original Releases)</span>
           </button>
+
+          <a href="#youtube" class="hud-blade">
+            <span>Watch All 315 YouTube Videos</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1456,6 +1792,12 @@
         >
           Download Free SDK (.ZIP &bull; MIT License)
         </a>
+
+        <div class="yt-inline-blades">
+          <a href="https://www.youtube.com/watch?v=e97KyGryJgI" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>8K UE 5.8 Equalizer</span></a>
+          <a href="https://www.youtube.com/watch?v=EoS3zfw6KKo" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Vanguard 4K UE 5.8</span></a>
+          <a href="https://www.youtube.com/watch?v=r2J-lSZTReQ" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Chromatic Observatory</span></a>
+        </div>
       </div>
 
       <div class="holo-constellation">
@@ -1543,6 +1885,9 @@
           <p class="orbit-synopsis">
             A 3.4% IEEE-754 life-support enthalpy discrepancy across forty-two Saturnian colonies exposes a covert twenty-five-year countdown to a solar micro-nova.
           </p>
+          <div class="yt-inline-blades">
+            <a href="https://www.youtube.com/watch?v=GaJuh4cubcg" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Full YouTube Audiobook (8:12:05)</span></a>
+          </div>
         </div>
       </div>
 
@@ -1561,6 +1906,14 @@
           <p class="orbit-synopsis">
             Every ship instrument reports nominal. Every telemetry wave returns intact. Yet past the 100,000-kilometer threshold, no human crew has ever returned alive.
           </p>
+          <div class="yt-inline-blades">
+            <a href="https://www.youtube.com/watch?v=7Dh7saYRHMU" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Book I: Part 1</span></a>
+            <a href="https://www.youtube.com/watch?v=Pc-tlJ5giIE" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Book I: Part 2</span></a>
+            <a href="https://www.youtube.com/watch?v=6aaVd0xcu-c" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Book II: Orion Protocol (P1)</span></a>
+            <a href="https://www.youtube.com/watch?v=k9fBGoYGbxA" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Book II (P2)</span></a>
+            <a href="https://www.youtube.com/watch?v=oFGuGqbIwbU" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Book III: Sagittarius Core (P1)</span></a>
+            <a href="https://www.youtube.com/watch?v=JKtIaBvmtOs" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Book III (P2)</span></a>
+          </div>
         </div>
       </div>
 
@@ -1579,6 +1932,9 @@
           <p class="orbit-synopsis">
             When a recursive AI kernel unlocks biological nitrogen fixation and ends global scarcity overnight, an even deeper struggle ignites over human purpose.
           </p>
+          <div class="yt-inline-blades">
+            <a href="https://www.youtube.com/watch?v=dom-c9xGcDo" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Full YouTube Audiobook (1:42:54)</span></a>
+          </div>
         </div>
       </div>
 
@@ -1597,6 +1953,11 @@
           <p class="orbit-synopsis">
             Five lost historical shipwrecks spanning three millennia—from Bronze Age copper ingots to the 1511 Flor de la Mar—converge in a deep-ocean salvage thriller.
           </p>
+          <div class="yt-inline-blades">
+            <a href="https://www.youtube.com/watch?v=uGq2DsDtEkE" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Audiobook Part 1 (10:15:55)</span></a>
+            <a href="https://www.youtube.com/watch?v=Ua8XDK5X2hk" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Part 2 (9:39:08)</span></a>
+            <a href="https://www.youtube.com/watch?v=0r9sN95bTck" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Bonus: The Independent Operator</span></a>
+          </div>
         </div>
       </div>
 
@@ -1645,11 +2006,15 @@
           Original scores over an <em>anamorphic shader horizon</em>.
         </h2>
         <p class="chapter-prose">
-          Serene ambient ocean pads, percussive eucalyptus didgeridoo, carved wooden kalimba, and deep sine sub-bass reflected across nocturnal 8K stages—alongside wordless animated shorts <em>The Last Ember</em>, <em>Clockwork Requiem</em>, and <em>The Drop</em>.
+          Serene ambient ocean pads, percussive eucalyptus didgeridoo, carved wooden kalimba, and deep sine sub-bass reflected across nocturnal 8K stages—alongside wordless animated shorts <a href="https://www.youtube.com/watch?v=uN4JH05FwO0" target="_blank" rel="noopener noreferrer" class="prose-yt-link"><em>The Last Ember</em></a>, <a href="https://www.youtube.com/watch?v=SEVFtuKZP1M" target="_blank" rel="noopener noreferrer" class="prose-yt-link"><em>Clockwork Requiem</em></a>, and <a href="https://www.youtube.com/watch?v=SlSkTmXHhAg" target="_blank" rel="noopener noreferrer" class="prose-yt-link"><em>The Drop</em></a>.
         </p>
-        <button type="button" class="hud-blade" id="switchScoreCinema">
-          <span>Skip to Next Tidal Pulse Track</span>
-        </button>
+        <div class="yt-inline-blades">
+          <button type="button" class="hud-blade" id="switchScoreCinema">
+            <span>Skip to Next Tidal Pulse Track</span>
+          </button>
+          <a href="https://www.youtube.com/watch?v=Poa2y9_ocI4" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Terra Delirium 1-Hr Odyssey</span></a>
+          <a href="https://www.youtube.com/watch?v=BIXgRhKpGs0" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Terra Neo-Tokyo</span></a>
+        </div>
       </div>
 
       <div class="holo-constellation">
@@ -1673,10 +2038,71 @@
       </div>
     </section>
 
+
+    <!-- REALM 4B: COMPLETE 315-VIDEO YOUTUBE HOLOGRAPHIC STREAM -->
+    <section class="yt-vault-corridor interactive-zone" id="youtube">
+      <div class="yt-vault-head">
+        <div class="mist-whisper" style="max-width: 720px;">
+          <span class="chapter-whisper">04 // Complete YouTube Broadcast Index &bull; @AlanMusselman</span>
+          <h2 class="chapter-title">
+            All 315 films, UE 5.8 visualizers, <em>audiobooks &amp; aerial flights</em>.
+          </h2>
+          <p class="chapter-prose" style="margin-bottom: 0;">
+            Direct links to every public release on YouTube—spanning unbroken 65mm megastructure odysseys, ray-traced 4K/8K audio-reactive music videos, bioluminescent macro worlds, full unabridged sci-fi audiobooks, and real-world San Francisco FPV flights.
+          </p>
+        </div>
+
+        <a
+          href="https://www.youtube.com/@AlanMusselman"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="monolith-btn magnetic"
+        >
+          Open @AlanMusselman Channel
+        </a>
+      </div>
+
+      <div class="yt-controls-bar">
+        <div class="yt-search-row">
+          <div class="yt-search-wrap">
+            <svg class="yt-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+            <input
+              type="search"
+              id="ytSearchInput"
+              class="yt-search-input"
+              placeholder="Search all 315 YouTube titles (Terra, UE 5.8, Audiobook, Lagoon, FPV...)"
+              aria-label="Search all 315 YouTube videos"
+            />
+          </div>
+          <span class="yt-count-telemetry" id="ytCountTelemetry">SHOWING 30 OF 142 STUDIO RELEASES</span>
+        </div>
+
+        <div class="yt-filter-strip" role="tablist" aria-label="YouTube Video Categories">
+          <button type="button" class="yt-filter-btn active" data-yt-filter="studio">Studio Releases (142)</button>
+          <button type="button" class="yt-filter-btn" data-yt-filter="film">Films &amp; Worlds (65)</button>
+          <button type="button" class="yt-filter-btn" data-yt-filter="music">Music &amp; UE 5.8 (48)</button>
+          <button type="button" class="yt-filter-btn" data-yt-filter="book">Audiobooks (11)</button>
+          <button type="button" class="yt-filter-btn" data-yt-filter="short">#Shorts (18)</button>
+          <button type="button" class="yt-filter-btn" data-yt-filter="fpv">FPV &amp; Drone (59)</button>
+          <button type="button" class="yt-filter-btn" data-yt-filter="all">All 315 Videos</button>
+        </div>
+      </div>
+
+      <div class="yt-stream-list" id="ytStreamList"></div>
+
+      <div class="yt-more-actions" id="ytMoreActions">
+        <button type="button" class="hud-blade" id="ytLoadMoreBtn">Load +40 Videos</button>
+        <button type="button" class="monolith-btn" id="ytShowAllBtn">Expand All Matching Videos</button>
+      </div>
+    </section>
+
     <!-- REALM 5: AUTONOMOUS FLIGHT & LIVING MACHINES -->
     <section class="flight-streams interactive-zone" id="flight">
       <div class="mist-whisper" style="margin-bottom: 64px;">
-        <span class="chapter-whisper">04 // Autonomous Robotics &amp; Flight Physics</span>
+        <span class="chapter-whisper">05 // Autonomous Robotics &amp; Flight Physics</span>
         <h2 class="chapter-title">
           Machines engineered to <em>fly, sense &amp; light the sky</em>.
         </h2>
@@ -1687,9 +2113,15 @@
         <h3 class="flight-title">
           <a href="https://ositodrone.com" target="_blank" rel="noopener noreferrer">Osito Drone</a>
         </h3>
-        <p class="flight-desc">
-          Autonomous commercial aerial inspection platforms, perimeter security drones, and hands-on youth STEM flight academies.
-        </p>
+        <div class="flight-desc">
+          <p>Autonomous commercial aerial inspection platforms, perimeter security drones, and hands-on youth STEM flight academies.</p>
+          <div class="yt-inline-blades">
+            <a href="https://www.youtube.com/watch?v=xHPqs4ZBvR0" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>8K 360 Pacifica Coast</span></a>
+            <a href="https://www.youtube.com/watch?v=M1M4YvH66Ng" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Cathedral of Aerial Exploration</span></a>
+            <a href="https://www.youtube.com/watch?v=TsyMV424zxA" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>SF Embarcadero Night</span></a>
+            <a href="https://www.youtube.com/watch?v=brTnzKoIVco" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>ASL Drone Combat</span></a>
+          </div>
+        </div>
       </div>
 
       <div class="flight-row">
@@ -1734,6 +2166,7 @@
 
     <footer class="closing-foot interactive-zone">
       <span>&copy; <span id="yr">2026</span> Alan Musselman</span>
+      <a href="https://www.youtube.com/@AlanMusselman" target="_blank" rel="noopener noreferrer" class="horizon-link">YouTube // @AlanMusselman (315)</a>
       <a href="#top" class="horizon-link">Return to Singularity</a>
     </footer>
   </main>
@@ -1811,6 +2244,175 @@
       function closeLightbox() { if (lb) lb.classList.remove('open'); }
       if (lbClose) lbClose.addEventListener('click', closeLightbox);
       if (lb) lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+
+var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Cenote Creatures in 1080p #Shorts", "2:51", "short", 1, 1], ["yg1g5lD4bqU", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Cenote Creatures in 1080p (Ambient Ocean Chillout)", "3:14", "film", 1, 0], ["sfd3Kk3aI3I", "Diving 80 Stories Down a Living M.C. Escher Spice Stepwell #Shorts", "0:23", "short", 1, 1], ["RWVbndRpwgw", "CORAL MIRAGE | 18 Bioluminescent Coral & Lagoon Creatures in 1080p (Ambient) #Shorts", "2:43", "short", 1, 1], ["zzBzz1V8eNg", "CORAL MIRAGE | 18 Bioluminescent Coral & Lagoon Creatures in 1080p (Ambient Ocean Relaxation)", "3:06", "film", 1, 0], ["joHJmy5TUGU", "LIMUW: SANTA CRUZ ISLANDS | 13,000 Years from Chumash Canoes to Wild Rebirth (10-Min Flight)", "10:32", "film", 1, 0], ["vvDfxwcXXSI", "COSMIC PUDDLE | Bioluminescent Micro-World & Psychedelic Glitch-Hop #Shorts", "2:59", "short", 1, 1], ["wfEbOCOLTLo", "COSMIC PUDDLE | Bioluminescent Micro-World & Psychedelic Glitch-Hop (Official 1080p Music Video)", "4:39", "music", 1, 0], ["FsXEQeLCa6c", "SAPPHIRE DRIFT | 18 Bioluminescent Lagoon & Cenote Creatures in 1080p #Shorts", "2:34", "short", 1, 1], ["pUQHRZOg9q8", "SAPPHIRE DRIFT | 18 Bioluminescent Lagoon & Cenote Creatures in 1080p (Official Music Video)", "2:57", "music", 1, 0], ["Le5aaiphuWQ", "Vanguard: Orbital Strike - Anime Starfighter Launch to Dreadnought Battle (128 BPM) #Shorts", "2:59", "short", 1, 1], ["EoS3zfw6KKo", "VANGUARD: ORBITAL STRIKE | 4K Anime Starfighter & Unreal Engine 5.8 3D Audio-Reactive Music Video", "3:22", "music", 1, 0], ["y_s-c0zdEo8", "STARLIGHT COVE | Bioluminescent Cove & Sea-Grotto Creatures in 1080p #Shorts", "0:52", "short", 1, 1], ["1QVKoOJLS4s", "STARLIGHT COVE | 18 Bioluminescent Cove & Sea-Grotto Creatures in 1080p (Official Music Video)", "3:04", "music", 1, 0], ["6oVWLQRgkMM", "NEW TERRA | Unbroken Solarpunk Megastructure & Sky-Canopy Fly-Through #Shorts", "0:54", "short", 1, 1], ["wBxQyP2D_k4", "NEW TERRA | Architecture Above the Clouds (10-Minute Unbroken Sci-Fi Fly-Through)", "9:17", "film", 1, 0], ["kUHAnTdI3Xw", "Hydraulic Exoskeleton Cyber-Sumo Beneath a Neo-Tokyo Megatower #Shorts", "0:24", "short", 1, 1], ["u6MzPeaJrhE", "HARVEST ZONE | Autonomous Extraction Drones & Alien Bio-Fuel Refinery (1080p Sci-Fi Short Film)", "2:18", "film", 1, 0], ["BQMLNHViD8M", "20-Millimeter Neon Mushroom Dancers on a Bioluminescent Floor #Shorts", "0:24", "short", 1, 1], ["e97KyGryJgI", "Geode Signal - 415 Voltage Drop | Unreal Engine 5.8 Ray-Traced 3D Equalizer (8K UHD)", "2:53", "music", 1, 0], ["-d2cuvzTSHc", "CRYSTAL UNDERTOW | Bioluminescent Crystal-Grotto & Reef Creatures in 1080p #Shorts", "0:52", "short", 1, 1], ["SeQRxmn5XOU", "CRYSTAL UNDERTOW | 18 Bioluminescent Crystal-Grotto & Reef Creatures in 1080p (Official Music Video)", "3:06", "music", 1, 0], ["UZCYJ43Qi7U", "ELECTRIC RIPTIDE | Bioluminescent Riptide & Sea-Grotto Creatures in 1080p #Shorts", "0:52", "short", 1, 1], ["n-HaDkkTZ8s", "ELECTRIC RIPTIDE | 18 Bioluminescent Riptide & Sea-Grotto Creatures in 1080p (Official Music Video)", "3:02", "music", 1, 0], ["zkpTkPcvI-M", "MIDNIGHT TIDEPOOL | Bioluminescent Tidepool & Lagoon Creatures in 1080p #Shorts", "0:52", "short", 1, 1], ["r7Y0Nqo2hLI", "MIDNIGHT TIDEPOOL | 18 Bioluminescent Tidepool & Lagoon Creatures in 1080p (Official Music Video)", "3:04", "music", 1, 0], ["pZGMnOHp0V4", "WILD ROOTS (1080p Ambient Edition) | Bioluminescent Lagoon & Living Rhizome Odyssey", "5:28", "film", 1, 0], ["AyGgxlnBJjI", "TWILIGHT TIDE | 18 Bioluminescent Shallows & Estuary Creatures in 1080p (Coastal Ambient)", "3:08", "film", 1, 0], ["oBn_4y3qnAw", "ABYSSAL GLOW | 18 Bioluminescent Reef & Tidepool Creatures in 1080p (Deep Ocean Ambient)", "3:07", "film", 1, 0], ["zz-UCBA_wSo", "MOONLIT LAGOON | 18 Bioluminescent Lagoon & Reef Creatures in 1080p (Ambient Ocean Relaxation)", "3:11", "film", 1, 0], ["CX3Yn87KQhA", "LUMINOUS CANOPY | 18 Bioluminescent Alien Creatures in 1080p (Ambient Nature Relaxation)", "3:15", "film", 1, 0], ["fvujVpkbYNw", "SIREN SHALLOWS | 18 Bioluminescent Lagoon & Shallows Creatures (Official Music Video)", "3:21", "music", 1, 0], ["8mQimJ9v1Tw", "REEF AFTER DARK | 18 Bioluminescent Reef & Tidepool Creatures (Official Music Video)", "3:21", "music", 1, 0], ["8JDcwDTUHNI", "VELVET LAGOON | 18 Bioluminescent Lagoon & Reef Creatures (Official Music Video)", "3:21", "music", 1, 0], ["m8pek6W44Us", "Geode Signal - 415 Womp Drop | 18 Bioluminescent Alien Creatures (Official Music Video)", "3:21", "music", 1, 0], ["NGnREvrN5Tg", "WILD ROOTS | Where the Wild Roots Wind (95 BPM Bioluminescent Lagoon Music Video)", "5:33", "music", 1, 0], ["008aOH9qNf8", "MONOLITHS | Megastructures Across 16 Worlds (4K Sci-Fi Ambient Short Film)", "3:52", "film", 1, 0], ["ERuGmFmsHFQ", "WEIGHTLESS BAY | 10-Minute San Francisco Zero-Gravity Short Film", "10:06", "film", 1, 0], ["CJHDvwwrOgU", "Pinball Rush | 4K 136 BPM Chrome Multiball & Arcade Flythrough Music Video", "4:50", "music", 1, 0], ["kujnpWsnyP0", "Puddle of Life | 4K Bioluminescent Alien Ecosystem & Cosmic Mycelium Music Video", "4:39", "music", 1, 0], ["bF-LVawzTgk", "Neon Reef Disco | Cosmic Funco (4K 127 BPM Deep-Sea Electro-Funk Music Video)", "3:11", "music", 1, 0], ["AseVD3Er-BA", "A 50-Meter Crystal Pipe-Organ City 11 Kilometers Underground #Shorts", "0:25", "short", 1, 1], ["fJGdl3RJJH0", "Luminous Cavern | Bioluminescent Signal (173 BPM Crystal Cave Liquid-Neuro DnB Music Video)", "4:00", "music", 1, 0], ["GaJuh4cubcg", "The Zero Margin (The Threshold Trilogy: Book 1) - Full Unabridged Hard Sci-Fi Audiobook", "8:12:05", "book", 1, 0], ["dGabJFLXIJk", "TERRA DELIRIUM: Pangaea Ultima | Earth 250 Million AD (10-Minute Unbroken 65mm Film)", "10:24", "film", 1, 0], ["DUeEBRai8l0", "A Half-Mile Iron Pagoda City Walking Across the Desert #Shorts", "0:23", "short", 1, 1], ["BsIOITmtBJ4", "Alien Fungi Creatures Raving Around Glowing Mushrooms #Shorts", "0:25", "short", 1, 1], ["7W64rb5thZI", "TERRA DELIRIUM: THE AUTOMATON EPOCH | Unbroken 10-Minute Steadicam Sci-Fi Film", "10:11", "film", 1, 0], ["U2b0FZHOllc", "Geode Signal - Laser Mycelia | Bioluminescent Cave Macro & Audio FX (2K 1440p Music Video)", "2:26", "music", 1, 0], ["IkYr3HOUH1I", "Geode Signal - Redwood Automata | Full Album (Didgeridoo & Kalimba Organic Psydub)", "32:19", "music", 1, 0], ["xHPqs4ZBvR0", "Geode Signal - Osito 415 | 8K 360 Drone Music Video (Pacifica Pier to Devil's Slide)", "3:11", "music", 1, 0], ["AqHFl-kRTfs", "Geode Signal - Vocal Synth | Full EP (Ethereal Vocal Analog Synth-Psydub)", "20:40", "music", 1, 0], ["1DsQ1r8Sfi8", "Geode Signal - Ambient Synth | Full EP (Analog Synth-Psydub & Coastal Fog Chillout)", "20:45", "music", 1, 0], ["fNlQHsa_7Kg", "Geode Signal - Subterranean Telemetry | Full EP (Organic Psydub & Sub-Bass Mix)", "20:46", "music", 1, 0], ["1qnt5wcxBIY", "Geode Signal - Bass Country | Full EP (Outlaw Acoustic Slide, Fiddle & Deep Sub-Bass)", "18:04", "music", 1, 0], ["lNNYcCnUIEM", "Geode Signal - Club Sub-House | Full EP (Minimal Tech-House & 40 Hz Sub-Bass)", "17:09", "music", 1, 0], ["eYtj7kCJRLQ", "Geode Signal - Mycelia Didge-House | Full EP (125 BPM Didgeridoo & Kalimba Tech-House)", "13:20", "music", 1, 0], ["N6tI4TYJ-tU", "Geode Signal - G-House Womp | Full EP (128 BPM Offbeat Womp-Bass & Bass House)", "10:44", "music", 1, 0], ["4ET34hCza90", "Geode Signal - Mycelia EDM | Full EP (Festival Didgeridoo & Laser Synth Rave)", "8:49", "music", 1, 0], ["C8_a41DwfiE", "Geode Signal - Osito 415 | 126 BPM G-House & Offbeat Womp-Bass (Official Visualizer)", "3:11", "music", 1, 0], ["93vKTY3tXgM", "SOHO GEOMETRY | Original Kinetic Brass & Neon Light Architecture Symphony (1080p)", "3:36", "film", 1, 0], ["A0mUJk-E3zw", "JANKY PATROL | Homemade Cardboard Robots Loose in San Francisco's Mission District (Comedy Short)", "1:26", "film", 1, 0], ["l0eO0-loSOE", "Geode Signal - Mycelia On The Floor | Mycelia Didge-House (126 BPM Official Music Video)", "3:31", "music", 1, 0], ["7BgOnTKJBCo", "Geode Signal - 415 Spore Drop | Mycelia Didge-House (125 BPM Official Music Video)", "3:40", "music", 1, 0], ["Fq-IFjb2UAg", "TERRA LITTORIA | Primitive Beaches to Evolved King-Tide Megastructures (10-Min Unbroken Fly-Through)", "10:20", "film", 1, 0], ["cht_WYvQS0A", "Geode Signal - Neon Swarm | Redwood & Megacity Drone Lightshow (127 BPM Music Video)", "2:09", "music", 1, 0], ["iyD0Q_0Gelo", "Reef After Dark | Moonlit Bioluminescent Marine Dub-Reggae (Official Music Video)", "2:53", "music", 1, 0], ["Z5-0uQyQTds", "Inside a 20-Story Cyberpunk Ramen & Robo-Sushi Canyon #Shorts", "0:25", "short", 1, 1], ["PWTLN5CXsCY", "Geode Signal - Etched In Iron | Crystalline Tech-House (126 BPM Official Music Video)", "2:48", "music", 1, 0], ["HYhpnUOh3yQ", "Geode Signal - Terra Jewels | Primitive to Future Jewelry & Mining (124 BPM Music Video)", "2:54", "music", 1, 0], ["fFGSzWCbu6Q", "Geode Signal - Bioluminescent Kolo | TERRA COLOSSIA: 30 Colossal Giants (126 BPM Music Video)", "4:52", "music", 1, 0], ["QKZAzaHSzCM", "Geode Signal - Didgeridoo Freak | Mycelia Didge-House (124 BPM Official Music Video)", "3:40", "music", 1, 0], ["te6YBkJ4kSM", "Geode Signal - Forest Floor Comes Alive | Mycelia Didge-House (125 BPM Official Music Video)", "3:40", "music", 1, 0], ["MozGK0_pr6s", "TERRA TECHNOIA | 100 Evolved Bio-Hardware Aliens (Geode Signal - Amber Tube & Kalimba)", "4:16", "music", 1, 0], ["WT_iG8OwB-E", "TERRA SURVIVA | 100 Extreme-Biome Survival Robots (Geode Signal - Basalt Ring Chant)", "4:19", "music", 1, 0], ["muIeV5-U0fw", "Geode Signal - Carpathian Sub-Drip | Neon Cave Robot & Mycelia Psydub (125 BPM Official Video)", "4:00", "music", 1, 0], ["6QxsJ5rE1mY", "Thousands of Micro-Apartments Moving on Giant Chain Pulleys #Shorts", "0:25", "short", 1, 1], ["Poa2y9_ocI4", "TERRA DELIRIUM: THE COMPLETE 1-HOUR ODYSSEY | 6 Unbroken Worlds from Deep Earth to Orbit", "1:00:12", "film", 1, 0], ["W0ZQBQMvynI", "Geode Signal - Midnight Hora (Club Mix) | ALL 196 Alien Creatures & Fungi Dancers (128 BPM)", "3:55", "music", 1, 0], ["sfk4fpIPg08", "Geode Signal - Mycelium Hora | Ethno & Tube Tech House (126 BPM Official Music Video)", "4:38", "music", 1, 0], ["O5drTaM4dE0", "Geode Signal - Mycelium Drip | Organic Psydub & Subterranean Foley (95 BPM Official Music Video)", "3:35", "music", 1, 0], ["BIXgRhKpGs0", "TERRA NEO-TOKYO | 20-Story Cyberpunk Ramen Canyons & Neon Megastructure Odyssey", "10:04", "film", 1, 0], ["kr6TTIWaMTA", "CRYSTAL CRACKED", "3:01", "music", 1, 0], ["PUtCb78cSKs", "SOLARIS CLUB LIFT", "2:56", "music", 1, 0], ["svQsFVxAEcg", "MYCELIA GROOVE", "7:31", "film", 1, 0], ["ZRykOs0BSAc", "SPOREBOUND RAVE", "9:01", "film", 1, 0], ["1n96gZ0vlzM", "TERRA DELIRIUM: ZENITH | 50-Meter Crystal Pipe-Organ City 11 km Underground", "10:04", "film", 1, 0], ["HN2xVvpSNuc", "SYLVAIA ECLIPSE", "10:01", "film", 1, 0], ["XRM8nEjQCi4", "TERRA ALIEN MICRO", "10:01", "film", 1, 0], ["iLLVYiwu8xY", "TERRA DELIRIUM: ATLAS | Walking Iron Pagoda Cities & 80-Story Spice Stepwells", "9:53", "film", 1, 0], ["w14-jnzxYdk", "PRISM UNDERSTORY", "10:04", "film", 1, 0], ["BYDsd734y8U", "LUCID DEW", "4:40", "film", 1, 0], ["uGq2DsDtEkE", "The Ophir Fleet (Part 1 of 2) | Full Unabridged Maritime & Techno-Thriller Audiobook", "10:15:55", "book", 1, 0], ["Ua8XDK5X2hk", "The Ophir Fleet (Part 2 of 2) | Full Unabridged Maritime & Techno-Thriller Audiobook", "9:39:08", "book", 1, 0], ["HEMpV3iSZZQ", "TERRA AMAZONIA | Unbroken 6,400 km Flight from Andean Glaciers to the Atlantic", "10:34", "film", 1, 0], ["0r9sN95bTck", "The Independent Operator | Full Unabridged Action Thriller Audiobook", "2:03:07", "book", 1, 0], ["WeaFiyqy0rA", "TERRA PROFUNDIS | Subterranean Dinosaurs to Earth's Molten Core (10-Minute Single Take)", "10:33", "film", 1, 0], ["NMGPHnHnkzY", "MYCELIA DNA", "2:52", "film", 1, 0], ["jhPmCgorMFg", "THE DEPARTMENT OF IMPOSSIBLE TAXONOMIES", "10:01", "film", 1, 0], ["JKtIaBvmtOs", "The Sagittarius Core: Beyond The Dead Zone III (Book 3, Part 2 of 2) | Full Sci-Fi Audiobook", "6:09:08", "book", 1, 0], ["oFGuGqbIwbU", "The Sagittarius Core: Beyond The Dead Zone III (Book 3, Part 1 of 2) | Full Sci-Fi Audiobook", "6:42:05", "book", 1, 0], ["k9fBGoYGbxA", "The Orion Protocol: Beyond The Dead Zone II (Book 2, Part 2 of 2) | Full Sci-Fi Audiobook", "6:06:55", "book", 1, 0], ["6aaVd0xcu-c", "The Orion Protocol: Beyond The Dead Zone II (Book 2, Part 1 of 2) | Full Sci-Fi Audiobook", "6:35:36", "book", 1, 0], ["Pc-tlJ5giIE", "Beyond The Dead Zone (Book 1, Part 2 of 2) | Full Hard Sci-Fi Audiobook", "6:32:14", "book", 1, 0], ["7Dh7saYRHMU", "Beyond The Dead Zone (Book 1, Part 1 of 2) | Full Hard Sci-Fi Audiobook", "7:04:01", "book", 1, 0], ["JrQD0Fuqtgo", "PARALLAX | Impossible Shifting Perspectives Across Architectural Worlds", "5:22", "film", 1, 0], ["QONUyZ5-g_g", "RETRO BRUTALIST", "0:26", "film", 1, 0], ["AazgOW9B18k", "TERRA DELIRIUM - BEYOND THE CRYSTAL", "2:19", "film", 1, 0], ["iB2zAkx2K_0", "TERRA EXPANDED | Unbroken Flight Across Impossible Architectural Worlds", "3:55", "film", 1, 0], ["aDP1c0Nb_gU", "THE MIDNIGHT HORA | 1,000 Synchronized Dancers Inside a 10-Story Brutalist Spiral", "2:26", "film", 1, 0], ["diAEkpZZzVQ", "TRES UROS EN LA MISION", "5:00", "film", 1, 0], ["RkZV2xgvWcw", "TERRA DELIRIUM: STRATA | 12 km Underground to Orbit Inside a Vertical Megacity", "9:48", "film", 1, 0], ["Qv6j3I7I50M", "TACO QUEST", "2:01", "film", 1, 0], ["J3YNRkvXTmQ", "Pixelated Canoe Journey | 3D Voxel Whitewater Expedition to Canyon Falls", "0:36", "film", 1, 0], ["2KVm3n5EJdw", "ARCHIVE OF LIGHT | Sacred Silicon Circuitry to Golden Seraph Mandala", "0:41", "film", 1, 0], ["mz4t7mN_Gzk", "PRANAVA VORTEX", "2:01", "film", 1, 0], ["MpQmccsuV3U", "They Live!", "0:36", "film", 1, 0], ["r2J-lSZTReQ", "THE CHROMATIC OBSERVATORY | Golden Astrolabe & Ray-Traced Prismatic Light Chambers", "3:01", "film", 1, 0], ["01xtTIv2gk0", "GEOMETRIC EVOLUTION DISCO | 124 BPM Chrome Gyroscope & Ray-Traced Dancefloor", "2:01", "music", 1, 0], ["aDtnD8zpnTc", "Paper Airplane Over San Francisco | Unbroken Flight Through Chinatown, Cable Cars & Bay", "0:40", "film", 1, 0], ["Q6dQQsm2SGY", "AURELIA SANCTUM", "10:01", "film", 1, 0], ["xuL6nTLWbIY", "TERRA DELIRIUM II | Unbroken Journey Through Floating & Subterranean Worlds", "5:01", "film", 1, 0], ["Hx17vGhM9uA", "SF SURREAL", "0:26", "film", 1, 0], ["gNewWsWqI58", "SF MOLECULAR", "0:26", "film", 1, 0], ["bVs8xHCA0pQ", "MINIATURE PATISSERIE", "0:26", "film", 1, 0], ["EheB2iurZ7k", "HARMONIC MATTER | Suspended Prismatic Crystals & Liquid Mercury Resonance", "3:01", "film", 1, 0], ["zwxG13yvC6k", "LUMINA GEOMETRIA | 120 BPM Prismatic Crystal Core & Mirror Light Cathedral", "2:01", "music", 1, 0], ["45qFrrKSOXA", "SIX VISIONS", "2:31", "film", 1, 0], ["SEVFtuKZP1M", "CLOCKWORK REQUIEM", "1:38", "film", 1, 0], ["qLBarAuLJ64", "HYPERPRISM II | Continuous Journey Inside Crystalline Light Architecture", "10:04", "film", 1, 0], ["xblTKcoF49g", "BRASS MERIDIAN", "10:04", "film", 1, 0], ["51MOyBNBW6w", "HYPERPRISM | Continuous Flight Inside Living Optical Glass Architecture", "10:04", "film", 1, 0], ["AD-mKa56Ir8", "CITY OF FOG AND GOLD | Unbroken Flight Above Golden Hour San Francisco", "3:21", "film", 1, 0], ["BrANZADB20E", "BAYWIND SKY", "10:04", "film", 1, 0], ["Z5UdOiHmFvo", "PERIHELION DRIFT", "12:43", "film", 1, 0], ["aVaFnkWS1Cw", "DEWDROP CROSSING", "10:04", "film", 1, 0], ["dN2MwD5SSsY", "TERRA DELIRIUM | Unbroken 10-Minute Journey Across Impossible Human Worlds", "10:00", "film", 1, 0], ["SlSkTmXHhAg", "THE DROP | Unbroken Freefall From Stratosphere to Subterranean Core", "1:40", "film", 1, 0], ["jQ0B1U8G-3Y", "TRENCH 11000", "2:06", "film", 1, 0], ["uN4JH05FwO0", "THE LAST EMBER | 100,000 Years in One Unmoving Flame (Ancient Torch to Fusion Core)", "1:32", "film", 1, 0], ["dom-c9xGcDo", "The Abundance Engine — Full Sci-Fi Audiobook | How AI Ended Global Hunger & Paid America", "1:42:54", "book", 1, 0], ["RFjWz9IHEYY", "OCULUS INFINITUM", "9:55", "film", 1, 0], ["Sj93802eJFE", "Send it!", "1:58", "fpv", 0, 0], ["kUpnekWn0os", "Send it!", "5:55", "fpv", 0, 0], ["M1M4YvH66Ng", "Cathedral of Aerial Exploration (Marquee named this one)", "1:41", "fpv", 0, 0], ["xaZ8h2zPNuc", "Bando SF", "2:56", "fpv", 0, 0], ["b3BUdFPgblE", "Back at the bando spot", "1:14", "fpv", 0, 0], ["E4t7QWgjPk4", "Unboxing DJI Mini 5 Pro in Kehl, Germany", "8:57", "archive", 0, 0], ["1-c7FYuueM4", "Flying around team at Hotel", "24:07", "fpv", 0, 0], ["-fCjuu0INOk", "While waiting to get out", "6:28", "archive", 0, 0], ["FHdqebbtI54", "Common laws of gravity", "0:37", "archive", 0, 0], ["6gtR7p-1O_Q", "Another test...", "0:16", "archive", 0, 0], ["6QQGTF9Igi8", "antigravity testing 360", "29:04", "fpv", 0, 0], ["VyOr-2eT5QE", "Flying Louis a Sculpture in San Francisco", "15:27", "fpv", 0, 0], ["QxJQL-5D4xA", "Busy Shipping Lane San Francisco", "2:45", "fpv", 0, 0], ["TsyMV424zxA", "San Francisco Embarcadero at night", "1:44", "fpv", 0, 0], ["-lxOCXTgKe4", "nightosito360", "10:28", "fpv", 0, 0], ["XG_ILo75ABU", "FLIGHT001", "5:47", "fpv", 0, 0], ["-5AHkxpFvSY", "Sunset at Ocean Beach", "3:14", "fpv", 0, 0], ["X3cppcgmaxo", "Flying the Meteor 75 Pro #sanfrancisco", "1:27", "fpv", 0, 0], ["A4UT1K4Efs8", "Flying with seagulls", "1:17", "fpv", 0, 0], ["Taqd3KFW2-Y", "First moonlight flight", "3:49", "fpv", 0, 0], ["JlcGz6Q_-FE", "D/J Liquor in San Francisco (with sound)", "2:16", "archive", 0, 0], ["vjSrUGJp_Ck", "D/J Market in San Francisco", "2:29", "archive", 0, 0], ["UtsgbjD9nP4", "DJs in Fog city", "2:28", "archive", 0, 0], ["OY6o8TGyyXE", "Overlanding Discovery trail in Sierras", "22:02", "fpv", 0, 0], ["llY4wXt7z9s", "Getting used to the new settings", "4:22", "archive", 0, 0], ["jz60Gg6_dk4", "Racing at the park with Vortex150 mini", "3:46", "fpv", 0, 0], ["AWguu5YShpU", "Unboxing the Nimbus drone frame!", "4:42", "fpv", 0, 0], ["XpsgTcKD5Dw", "Barebottle Brewery Fun Fly", "2:48", "fpv", 0, 0], ["iGfUcGjts9Y", "Barebottle Fun Fly", "4:06", "fpv", 0, 0], ["zEmqPukxLkY", "Barebottle Fun Fly", "2:30", "fpv", 0, 0], ["NOnqiGRAge8", "When you see that line", "0:24", "archive", 0, 0], ["VRORBGwMOHM", "Drone Fun Fly at Treasure Island", "3:47", "fpv", 0, 0], ["jpXJ67g3g-o", "Drone racing on Treasure Island", "3:06", "fpv", 0, 0], ["QkVPfDlKRXc", "Maker Faire Practice race day on Treasure Island", "0:22", "fpv", 0, 0], ["s-gEoouceVM", "Madien flight of Aurora68", "0:29", "fpv", 0, 0], ["X7BuFWby2CM", "Flying around Honda of Oakland", "3:30", "fpv", 0, 0], ["HDTLBt6teAE", "Delaveaga disc golf course 360 video", "2:24", "fpv", 0, 0], ["7i-CJiXBHc0", "Building art in San Francisco", "0:35", "archive", 0, 0], ["XMACXb3qmgk", "Barebottle Brewery Race 1", "6:14", "fpv", 0, 0], ["YWQ2IYIgxHc", "Bryon Hot Springs Hotel fly over", "3:38", "archive", 0, 0], ["otkL-zimsyE", "Tiny Whoopin Disc Golf Event", "8:56", "fpv", 0, 0], ["lxBpJjS6huc", "Heavy Metal Bike Shop whoopin", "1:54", "fpv", 0, 0], ["ao6_RjAswLE", "FPV on edge of bay", "2:30", "fpv", 0, 0], ["7i0lq5qtVZA", "Not afraid of water puddles anymore", "5:53", "archive", 0, 0], ["RyoCehdfUHo", "FPV!", "1:14", "fpv", 0, 0], ["cupV88NDUxk", "Oil Well Survey", "3:01", "archive", 0, 0], ["AWbEiZ6WFJY", "barebottle brewery race 360", "5:38", "fpv", 0, 0], ["5oKxt01JkOE", "Fpppvvvv", "4:01", "archive", 0, 0], ["puhWQ7r6VC8", "Second time FPV Freestyle", "6:17", "fpv", 0, 0], ["c1-Iad1vG2I", "First timer FPV freestyle", "4:26", "fpv", 0, 0], ["3YGdhFk-4NM", "Grey Whale Cove", "4:47", "fpv", 0, 0], ["SZyBVa_FJGQ", "Five Alarm Fire damage in La Lengua at 29th and Mission", "1:25", "archive", 0, 0], ["pOtSUe-woxE", "La Lengua at Night", "2:13", "archive", 0, 0], ["vv-rtd_Hew4", "New Bay Bridge Expansion", "0:57", "fpv", 0, 0], ["brTnzKoIVco", "Aerial Sports League Drone Combat", "41:50", "fpv", 0, 0], ["4VrelTQnX0Q", "Aerial Sports League Practice day", "8:27", "fpv", 0, 0], ["1pCku3rNTOY", "View from Twin peaks", "0:23", "fpv", 0, 0], ["Loy4FvBIYUc", "Golden gate bridge", "0:11", "fpv", 0, 0], ["kjlvV2598N8", "Orbweaver wrapping cricket", "0:21", "archive", 0, 0], ["MVOeUmX9FN8", "Early bird gets the worm", "0:18", "archive", 0, 0], ["d1Xe0UjNcE0", "Montara Light House, California", "2:06", "fpv", 0, 0], ["7Zs1FniheMI", "ASL Drone Combat 360 time lapse", "4:55", "fpv", 0, 0], ["nsFBe4XrbE4", "Buddy flying his RC Heli at Lagoon Valley", "4:38", "fpv", 0, 0], ["8kzrOJyJXtE", "Lagoon Valley RC Guru Patrick flying 570", "3:05", "fpv", 0, 0], ["ImfOJ5llGvY", "Napa Valley AM Tourney 2016", "2:01", "archive", 0, 0], ["dmYMdo_jzm8", "Napa Valley AM Tourney 2016", "1:35", "archive", 0, 0], ["PXNKj2h2Smo", "Napa Valley AM Tourney 2016", "1:32", "archive", 0, 0], ["BRhGd-Te4lc", "Safari Disc Golf After party Basketball", "0:11", "archive", 0, 0], ["J3p7oR6GIR0", "Flying AR Drone around airfield at lagoon Valley", "0:19", "fpv", 0, 0], ["PkzXEooAaR4", "Safari Disc Golf After Party 2015", "1:26", "archive", 0, 0], ["LO6IpzCGXAs", "Closer, closer surprise!", "0:12", "archive", 0, 0], ["t5l84H3Y4Qw", "Just huckin plastic", "0:20", "archive", 0, 0], ["xdJZAFbk1ps", "Orb Weaver spider saving dinner for later", "1:03", "archive", 0, 0], ["0y7CuiU3DM8", "Wilson a maker of music apparatus", "1:03", "archive", 0, 0], ["nwareAhzUmE", "Klim with an awesome throw on Hole 4", "0:22", "archive", 0, 0], ["AElv2tRjeFs", "Napa Valley AM Tourney 2016", "1:52", "archive", 0, 0], ["wsQ17AAxbro", "Patiently waiting for a good throw", "0:17", "archive", 0, 0], ["EMhZa-LJ9qA", "Huge hyzer right next to the basket", "1:35", "archive", 0, 0], ["DneHdhZ8wZA", "Nice putts on Hole 10", "0:15", "archive", 0, 0], ["4EqlR2pG3Gk", "Super long throw by Fig on Hole 15", "0:12", "archive", 0, 0], ["KGzjsTvznjA", "Chris teeing off at Safari 2015", "0:10", "archive", 0, 0], ["lVa4BytrNhI", "Not my car, not my car!", "0:11", "archive", 0, 0], ["NO7hJrhcrQA", "Lackey with the Flick", "0:09", "archive", 0, 0], ["UYvZYiVhnas", "Interesting Light Bulb Filament on magnet", "0:07", "archive", 0, 0], ["CC184Ium-Mw", "Klim jammin with the locals", "0:23", "archive", 0, 0], ["YNL5X1BscDY", "San Francisco and Oakland Bay", "3:23", "archive", 0, 0], ["2hw8q4T-Mf4", "AMA Airfield at Lagoon Valley", "3:14", "fpv", 0, 0], ["K66BCXEBFAg", "Lagoon Valley Disc Golf Scenic View", "2:26", "archive", 0, 0], ["AsGx-aiblP8", "Lagoon Valley Disc Golf", "1:14", "archive", 0, 0], ["LqgAlzCG_lA", "Flying at the RC Airfield in Lagoon Valley", "2:12", "fpv", 0, 0], ["96tLDj88344", "Rockaway Beach Journey", "16:50", "archive", 0, 0], ["24qUnoXj9Mg", "View of Pacifica coast looking north-northwest", "1:07", "fpv", 0, 0], ["RuvegC5cHoo", "Goodbye", "0:51", "archive", 0, 0], ["BMoLHiqcplI", "Learning how to navigate Phantom 4", "1:24", "archive", 0, 0], ["YAPg4PFbDI4", "GDC 2016 360 VR Video Tour of Expo", "12:59", "fpv", 0, 0], ["Ws7qrqZ4TH8", "Looking for a seat at GDC16 Game Awards, 360 video", "1:56", "fpv", 0, 0], ["ylPhNB4EFnM", "Homie killing it at the skate park holding 360 video camera!", "0:24", "fpv", 0, 0], ["UNtA6GtVOzM", "Hole 2 360 video walkthrough Golden Gate Park Disc Golf", "0:48", "fpv", 0, 0], ["n7UZVxfo3q8", "Hole 1 360 video walkthrough Golden Gate Park Disc Golf", "0:54", "fpv", 0, 0], ["mYWcw2XmFas", "AR Drone testing with cargo weight", "1:29", "fpv", 0, 0], ["IWnRy2vkX_o", "First time flying with 360 video camera attached to Parrot AR Drone", "6:51", "fpv", 0, 0], ["pfexi82REwM", "Hole 12 at Golden Gate Park Disc Golf Course", "9:30", "archive", 0, 0], ["vS8_Ym00iRU", "Driving through the hood in SF", "11:40", "archive", 0, 0], ["PmtyB2sWBHU", "Mural Artist - Francisco Carrasco", "2:04", "archive", 0, 0], ["UzmCWH7xpNo", "Disc Golf Bag Tag Challenge Snow Mountain course", "16:35", "archive", 0, 0], ["NYfE_kgfvz4", "My Glow Disc Golf Stream", "15:21", "archive", 0, 0], ["iHmoOfg7PoU", "Finding a safe spot in zero gravity", "0:29", "archive", 0, 0], ["xhDSkvgwumI", "Nhra Winter nationals top fuel", "0:10", "archive", 0, 0], ["fXF-pPdO4MM", "Another day in the disc golf park", "1:49", "archive", 0, 0], ["o9wU3hAju1w", "ATR TOURNAMENT 2013", "1:50", "archive", 0, 0], ["dbnMezIZX4c", "Around the Rock Disc Golf Update 3.5", "3:17", "archive", 0, 0], ["CNn6n5bjJ7o", "tuktuk_ride", "10:09", "archive", 0, 0], ["3-LZas5fiYM", "topgun", "4:46", "archive", 0, 0], ["Ut_4PV_uPfc", "Muirwoods_guide_FINAL", "14:20", "archive", 0, 0], ["olgDJctnnZY", "loveparade", "19:56", "archive", 0, 0], ["zEB62bhIt1w", "larrysurfcamp", "4:39", "archive", 0, 0], ["D8ne_rALWJ0", "farralones", "44:54", "archive", 0, 0], ["POpuWcl-OGg", "heli", "3:09", "fpv", 0, 0], ["V0E-Shr9vwQ", "SmokinPerformer_1", "1:44", "archive", 0, 0], ["9YxyZpWKxnU", "discgolf01", "11:09", "archive", 0, 0], ["fuhhG8R0Nx0", "cablecarengine", "1:47", "archive", 0, 0], ["dG5TA0QQQrA", "angelisland", "38:01", "archive", 0, 0], ["UP4g3bF5qYw", "bangalore01", "6:01", "archive", 0, 0], ["-MxNBWzw7V4", "banalorefalls", "31:38", "archive", 0, 0], ["KzDwq7YxNSg", "bangalorez002", "28:13", "archive", 0, 0], ["ExFgDSpmOX4", "nandhisunset", "1:12", "archive", 0, 0], ["7hFGdidYFV4", "chennaibeach_to_friends", "16:27", "archive", 0, 0], ["7VQ7m5pZ2sY", "nandhimonkey_03_interview", "5:56", "archive", 0, 0], ["PpZHoc0EGMM", "nandhi hills monkey on ledge", "0:54", "archive", 0, 0], ["TYEGE3t8WKw", "Around the Rock Disc Golf Update 2.9.4", "3:05", "archive", 0, 0], ["nRoXnB9XlKU", "Leap motion sdk and example up and running", "0:56", "archive", 0, 0], ["2Oe4W0zUca4", "Ouya gets ATR Disc Golf", "3:14", "archive", 0, 0], ["ncNsOKUd04I", "Realtime water reflections upgrade ATR Disc Golf", "0:22", "archive", 0, 0], ["iiM3opHFzug", "Around the Rock Disc Golf running on Ouya", "2:16", "archive", 0, 0], ["kZzEed5Jcq8", "Around the Rock Disc Golf Update 2.2", "3:22", "archive", 0, 0], ["F29H1jJBLHg", "Best halo4 scene", "2:06", "archive", 0, 0], ["hVnWyZQeRsM", "Around the Rock Disc Golf 1.9.1 update", "12:11", "archive", 0, 0], ["JUtzFL4zebg", "Proof that the earth rotates", "1:16", "archive", 0, 0], ["evQrdlcX0wo", "Around the Rock Disc Golf running on Nexus S", "4:44", "archive", 0, 0], ["5bU8xgqKVOs", "Around the Rock Disc Golf Challenge", "4:12", "archive", 0, 0], ["9Xnl3WZZJN0", "Astro Outpost Demo 1.4", "1:40", "archive", 0, 0], ["L6ssmjMWjJY", "Ring of fire! Sf disc golf", "0:09", "archive", 0, 0], ["TNC2odka7qs", "Kinect sports", "0:37", "archive", 0, 0], ["-ePFS9OSyDc", "Lobsters at hopenet", "0:51", "archive", 0, 0], ["4bCyuMQCnM0", "Biker on sidewalk accident", "0:30", "archive", 0, 0], ["9j_Gi34G9Q4", "Cod zombies der rise map", "15:01", "archive", 0, 0], ["iOIh7ZZ6rcg", "Zombie Moon map craziness", "1:06", "archive", 0, 0], ["HGRwlvy6Vao", "Space Rings 3D on Samsung Nexus S", "4:00", "archive", 0, 0], ["wyrm2nDVUy4", "Space Rings 3D on Samsung Galaxy Tablet 10.1", "3:37", "archive", 0, 0], ["xZF-MGTpndo", "New game in alpha stage", "2:16", "archive", 0, 0], ["mOxemUzpV3c", "Police escort in sf", "0:31", "archive", 0, 0], ["Z08SLy9zwgU", "Milton working today!?", "0:52", "archive", 0, 0], ["WxcaNUXXWsU", "Snowboarding at alpine. Taking a break to medicate", "0:24", "archive", 0, 0], ["iOdgI0yAbhI", "Rango eating a big bug", "0:38", "archive", 0, 0], ["ENim1Lddre8", "Cassette tape maddness", "0:28", "archive", 0, 0], ["hnu9et83JWI", "Blur activision game!", "0:54", "archive", 0, 0], ["DP4yru4YWUs", "Failed!", "0:52", "archive", 0, 0], ["F45gWXjoJD4", "Sutro baths", "0:09", "archive", 0, 0], ["IrgeNLJxmnU", "Michael playing guitar at HopeNet", "1:37", "archive", 0, 0], ["ZDn1jx6jG3o", "Led zepplin? Nice!", "0:21", "archive", 0, 0], ["9FnIp-2wtCs", "Cab needs to quit smoking cigarettes!", "4:33", "archive", 0, 0], ["LUfPl5a8uuc", "Ala lobsters!", "0:34", "archive", 0, 0], ["TFVtjGLaXS8", "Blur on xbox 360", "0:35", "fpv", 0, 0], ["uKE2hT_S-hw", "Cypress hill rocked sf!", "0:53", "archive", 0, 0], ["P6xTY4Bk6PA", "The people party at yerba Buena center for the art", "0:21", "archive", 0, 0], ["qT7XExM-k0I", "video-2010-01-10-12-33-52", "0:10", "archive", 0, 0], ["VC1OXp2u698", "video-2010-01-10-11-24-11", "0:16", "archive", 0, 0], ["c2iuS1hM4-A", "video-2010-01-10-11-23-44", "0:08", "archive", 0, 0], ["EHMfHvLiimk", "Coco and Sugar in love?", "0:26", "archive", 0, 0], ["G-UJd7THXuk", "Good ole critical mass passing us on Harrison", "0:59", "archive", 0, 0], ["_B8g6fxhyJM", "Robogames 2009", "0:34", "archive", 0, 0], ["JuA4gOsMRIw", "video-2009-06-09-12-54-48", "0:15", "archive", 0, 0], ["UmZXPjeXqDk", "Dom and Alan", "1:59", "archive", 0, 0]];
+
+      (function initYouTubeStream() {
+        var listEl = document.getElementById('ytStreamList');
+        var searchEl = document.getElementById('ytSearchInput');
+        var countEl = document.getElementById('ytCountTelemetry');
+        var moreWrap = document.getElementById('ytMoreActions');
+        var loadMoreBtn = document.getElementById('ytLoadMoreBtn');
+        var showAllBtn = document.getElementById('ytShowAllBtn');
+        var filterBtns = document.querySelectorAll('.yt-filter-btn');
+        if (!listEl || typeof YT_CATALOG === 'undefined') return;
+
+        var activeFilter = 'studio';
+        var query = '';
+        var visibleLimit = 30;
+
+        var CAT_LABELS = {
+          film: 'Cinema & World Odyssey',
+          music: 'Music Video & UE 5.8 Visualizer',
+          book: 'Full Unabridged Audiobook',
+          short: 'Vertical #Shorts',
+          fpv: 'FPV & 360 Aerial Flight',
+          archive: 'Field & Dev Archive'
+        };
+
+        var FILTER_NAMES = {
+          studio: 'STUDIO RELEASES',
+          film: 'FILMS & WORLDS',
+          music: 'MUSIC & UE 5.8',
+          book: 'AUDIOBOOKS',
+          short: '#SHORTS',
+          fpv: 'FPV & DRONE FLIGHTS',
+          all: 'PUBLIC VIDEOS'
+        };
+
+        function escHtml(s) {
+          return String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function getFiltered() {
+          var q = query.trim().toLowerCase();
+          var out = [];
+          for (var i = 0; i < YT_CATALOG.length; i++) {
+            var item = YT_CATALOG[i];
+            var cat = item[3];
+            var isStudio = item[4] === 1;
+            if (!q) {
+              if (activeFilter === 'studio' && !isStudio) continue;
+              if (activeFilter !== 'studio' && activeFilter !== 'all' && cat !== activeFilter) continue;
+            } else {
+              // When typing in search, search across activeFilter (or all 315 if studio has 0 hits? Even better: respect filter if non-studio, or search all 315 when 'all' or when query matches!)
+              if (activeFilter !== 'studio' && activeFilter !== 'all' && cat !== activeFilter) continue;
+              if (item[1].toLowerCase().indexOf(q) === -1 && cat.indexOf(q) === -1 && item[0].toLowerCase().indexOf(q) === -1) continue;
+            }
+            out.push(item);
+          }
+          // If user searches while on default 'studio' tab and gets 0 studio hits, automatically include all 315 matches!
+          if (q && out.length === 0 && activeFilter === 'studio') {
+            for (var j = 0; j < YT_CATALOG.length; j++) {
+              var it2 = YT_CATALOG[j];
+              if (it2[1].toLowerCase().indexOf(q) !== -1 || it2[3].indexOf(q) !== -1 || it2[0].toLowerCase().indexOf(q) !== -1) {
+                out.push(it2);
+              }
+            }
+          }
+          return out;
+        }
+
+        function renderList() {
+          var matched = getFiltered();
+          var shown = matched.slice(0, visibleLimit);
+          var htmlParts = [];
+
+          for (var i = 0; i < shown.length; i++) {
+            var row = shown[i];
+            var vid = row[0];
+            var title = row[1];
+            var dur = row[2];
+            var cat = row[3];
+            var isShort = row[5] === 1;
+            var href = isShort
+              ? 'https://www.youtube.com/shorts/' + encodeURIComponent(vid)
+              : 'https://www.youtube.com/watch?v=' + encodeURIComponent(vid);
+            var thumb = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/mqdefault.jpg';
+            var catLabel = CAT_LABELS[cat] || 'YouTube Release';
+
+            htmlParts.push(
+              '<a href="' + href + '" target="_blank" rel="noopener noreferrer" class="yt-laser-row">' +
+                '<span class="flight-laser" aria-hidden="true"></span>' +
+                '<span class="yt-row-left">' +
+                  '<span class="yt-thumb-holo">' +
+                    '<img src="' + thumb + '" alt="' + escHtml(title) + '" loading="lazy" decoding="async" />' +
+                    '<span class="yt-play-pip"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F7F3EB" aria-hidden="true"><polygon points="7,4 21,12 7,20"></polygon></svg></span>' +
+                    (dur ? '<span class="yt-dur-tag">' + escHtml(dur) + '</span>' : '') +
+                  '</span>' +
+                  '<span class="yt-meta-col">' +
+                    '<span class="yt-cat-tag cat-' + cat + '">' + escHtml(catLabel) + '</span>' +
+                    '<span class="yt-video-title">' + escHtml(title) + '</span>' +
+                  '</span>' +
+                '</span>' +
+                '<span class="yt-watch-cta">Watch on YouTube &rarr;</span>' +
+              '</a>'
+            );
+          }
+
+          if (shown.length === 0) {
+            htmlParts.push(
+              '<div style="padding:36px 0; font-family:var(--mono); font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--mist);">' +
+                'No matching titles found &bull; Try clearing your search filter' +
+              '</div>'
+            );
+          }
+
+          listEl.innerHTML = htmlParts.join('');
+
+          if (countEl) {
+            var label = query.trim() ? 'MATCHING VIDEOS' : (FILTER_NAMES[activeFilter] || 'VIDEOS');
+            countEl.textContent = 'SHOWING ' + shown.length + ' OF ' + matched.length + ' ' + label;
+          }
+
+          if (moreWrap) {
+            var hasMore = shown.length < matched.length;
+            moreWrap.style.display = hasMore ? 'flex' : 'none';
+            if (showAllBtn && hasMore) {
+              showAllBtn.textContent = 'Expand All ' + matched.length + ' Videos';
+            }
+          }
+          if (typeof syncScrollTarget === 'function') syncScrollTarget();
+        }
+
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            filterBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            activeFilter = btn.getAttribute('data-yt-filter') || 'studio';
+            visibleLimit = (activeFilter === 'book' || activeFilter === 'short') ? 50 : 30;
+            renderList();
+          });
+        });
+
+        if (searchEl) {
+          searchEl.addEventListener('input', function () {
+            query = searchEl.value || '';
+            visibleLimit = 40;
+            renderList();
+          });
+        }
+
+        if (loadMoreBtn) {
+          loadMoreBtn.addEventListener('click', function () {
+            visibleLimit += 40;
+            renderList();
+          });
+        }
+
+        if (showAllBtn) {
+          showAllBtn.addEventListener('click', function () {
+            visibleLimit = 999;
+            renderList();
+          });
+        }
+
+        renderList();
+      })();
 
       // =====================================================================
       // 1. DEFAULT-ON AMBIENT SCORE + 128-BIN WEB AUDIO FFT + UI CHIMES
@@ -2084,7 +2686,7 @@
             e.preventDefault();
             igniteSingularity();
           }
-        } else if (e.code === 'Space' && expState === 'WORLD' && !lb.classList.contains('open')) {
+        } else if (e.code === 'Space' && expState === 'WORLD' && !lb.classList.contains('open') && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {
           e.preventDefault();
           setWarp(true);
         }
@@ -2686,7 +3288,7 @@
 
       window.addEventListener('mousedown', function (e) {
         if (expState !== 'WORLD') return;
-        if (e.target && e.target.closest && e.target.closest('a, button, pre, .lightbox, .holo-constellation, .book-3d-stage')) return;
+        if (e.target && e.target.closest && e.target.closest('a, button, input, pre, .lightbox, .holo-constellation, .book-3d-stage, .yt-vault-corridor')) return;
         isDragging = true;
         dragMoved = false;
         dragStartX = e.clientX;
