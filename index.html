@@ -25,6 +25,8 @@
       --serif: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: Consolas, "SFMono-Regular", Menlo, monospace;
+      --tx: 9px;
+      --ty: 9px;
     }
 
     *, *::before, *::after {
@@ -126,15 +128,25 @@
 
     .prologue-title {
       font-family: var(--serif);
-      font-weight: 400;
+      font-weight: 700;
       font-size: clamp(2.1rem, 5vw, 4.3rem);
       letter-spacing: 0.32em;
       text-transform: uppercase;
       color: var(--ivory);
       margin-right: -0.32em;
-      line-height: 1.05;
-      margin-bottom: 14px;
-      text-shadow: 0 12px 60px #000, 0 0 40px rgba(245, 178, 86, 0.18);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      text-shadow:
+        calc(var(--tx) * 0.22) calc(var(--ty) * 0.22) 0px #010204,
+        calc(var(--tx) * 0.46) calc(var(--ty) * 0.46) 0px #F5B256,
+        calc(var(--tx) * 0.68) calc(var(--ty) * 0.68) 0px #010204,
+        calc(var(--tx) * 0.94) calc(var(--ty) * 0.94) 0px #38BDF8,
+        calc(var(--tx) * 1.16) calc(var(--ty) * 1.16) 0px #010204,
+        calc(var(--tx) * 1.44) calc(var(--ty) * 1.44) 0px #E879F9,
+        calc(var(--tx) * 1.66) calc(var(--ty) * 1.66) 0px #010204,
+        calc(var(--tx) * 1.94) calc(var(--ty) * 1.94) 0px #4F46E5,
+        calc(var(--tx) * 2.24) calc(var(--ty) * 2.24) 0px #010204;
+      will-change: text-shadow;
     }
 
     .prologue-subtitle {
@@ -352,11 +364,17 @@
     .sig-mark {
       text-decoration: none;
       color: var(--ivory);
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       letter-spacing: 0.36em;
       text-transform: uppercase;
-      text-shadow: 0 4px 24px #000;
+      text-shadow:
+        1.5px 1.5px 0px #010204,
+        calc(var(--tx) * 0.24) calc(var(--ty) * 0.24) 0px #F5B256,
+        calc(var(--tx) * 0.45) calc(var(--ty) * 0.45) 0px #38BDF8,
+        calc(var(--tx) * 0.66) calc(var(--ty) * 0.66) 0px #E879F9,
+        calc(var(--tx) * 0.86) calc(var(--ty) * 0.86) 0px #010204;
+      will-change: text-shadow;
     }
 
     .horizon-nav {
@@ -654,13 +672,23 @@
 
     .crown-display {
       font-family: var(--serif);
-      font-weight: 400;
+      font-weight: 700;
       font-size: clamp(2.6rem, 7.6vw, 7.3rem);
-      line-height: 0.94;
+      line-height: 0.98;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--ivory);
-      text-shadow: 0 24px 80px #000;
+      text-shadow:
+        calc(var(--tx) * 0.24) calc(var(--ty) * 0.24) 0px #010204,
+        calc(var(--tx) * 0.50) calc(var(--ty) * 0.50) 0px #F5B256,
+        calc(var(--tx) * 0.74) calc(var(--ty) * 0.74) 0px #010204,
+        calc(var(--tx) * 1.04) calc(var(--ty) * 1.04) 0px #38BDF8,
+        calc(var(--tx) * 1.28) calc(var(--ty) * 1.28) 0px #010204,
+        calc(var(--tx) * 1.60) calc(var(--ty) * 1.60) 0px #E879F9,
+        calc(var(--tx) * 1.84) calc(var(--ty) * 1.84) 0px #010204,
+        calc(var(--tx) * 2.16) calc(var(--ty) * 2.16) 0px #4F46E5,
+        calc(var(--tx) * 2.48) calc(var(--ty) * 2.48) 0px #010204;
+      will-change: text-shadow;
     }
 
     .crown-italic {
@@ -2546,6 +2574,13 @@
         camera.rotateZ(smoothRoll);
         camera.fov += (targetFov - camera.fov) * 0.10;
         camera.updateProjectionMatrix();
+
+        // Drive 60fps Hard-Edge Trippy Prismatic Block Shadows on ALAN MUSSELMAN
+        var trippyScale = isNarrow ? 0.55 : 1.0;
+        var tripX = ((7.5 + Math.cos(t * 1.35) * 3.0 - smoothNX * 11.5) * trippyScale).toFixed(2) + 'px';
+        var tripY = ((7.5 + Math.sin(t * 1.05) * 2.5 + smoothNY * 8.5 + bass * 4.5 + smoothWarp * 7.0) * trippyScale).toFixed(2) + 'px';
+        document.documentElement.style.setProperty('--tx', tripX);
+        document.documentElement.style.setProperty('--ty', tripY);
 
         keyGoldLight.position.set(camera.position.x + 6.5, camera.position.y + 3.5, camera.position.z - 6.0);
         keyCyanLight.position.set(camera.position.x - 6.5, camera.position.y - 2.5, camera.position.z - 8.0);
