@@ -6,4 +6,5 @@
 *.webp binary
 *.ico binary
 *.mp3 binary
+*.mp4 binary
 *.zip binary

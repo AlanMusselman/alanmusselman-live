@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alanmusselman-3d-v10';
+const CACHE_NAME = 'alanmusselman-3d-v11';
 const PRECACHE_URLS = ['/', '/index.html', '/favicon.svg', '/manifest.json', '/vendor/three.min.js'];
 
 self.addEventListener('install', (event) => {
@@ -22,7 +22,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.headers.has('range')) return;
 
   const url = new URL(event.request.url);
-  if (url.pathname.endsWith('.mp3') || url.pathname.endsWith('.zip')) return;
+  if (url.pathname.startsWith('/golfpro')) return;
+  if (url.pathname.endsWith('.mp3') || url.pathname.endsWith('.mp4') || url.pathname.endsWith('.zip')) return;
 
   const isNavigation =
     event.request.mode === 'navigate' ||
