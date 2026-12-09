@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alanmusselman-3d-v8';
+const CACHE_NAME = 'alanmusselman-3d-v9';
 const PRECACHE_URLS = ['/', '/index.html', '/favicon.svg', '/manifest.json', '/vendor/three.min.js'];
 
 self.addEventListener('install', (event) => {

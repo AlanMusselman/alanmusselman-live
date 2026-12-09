@@ -1178,8 +1178,14 @@
 
     /* ============================================================
        FLOATING YOUTUBE HOLOGRAPHIC STREAM & INLINE BLADE LINKS
-       (0px Sharp Corners • Zero Boxy Tiles • Laser Hairlines)
+       (0px Sharp Corners • 16:9 Desktop Only / 9:16 Mobile Only)
        ============================================================ */
+    .only-9x16 { display: none !important; }
+    body.mode-9x16 .only-16x9 { display: none !important; }
+    body.mode-9x16 div.only-9x16 { display: flex !important; }
+    body.mode-9x16 a.only-9x16 { display: inline-flex !important; }
+    body.mode-9x16 span.only-9x16 { display: inline !important; }
+
     .yt-inline-blades {
       display: flex;
       flex-wrap: wrap;
@@ -1249,64 +1255,16 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 28px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .yt-controls-bar {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-bottom: 30px;
-    }
-
-    .yt-search-row {
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
       flex-wrap: wrap;
-    }
-
-    .yt-search-wrap {
-      position: relative;
-      flex: 1 1 320px;
-      max-width: 560px;
-    }
-
-    .yt-search-input {
-      width: 100%;
-      padding: 14px 16px 14px 40px;
-      background: rgba(2, 4, 10, 0.78);
-      border: none;
-      border-left: 2px solid var(--cyan);
-      border-bottom: 1px solid rgba(247, 243, 235, 0.32);
-      color: var(--ivory);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      outline: none;
-      transition: border-color 0.25s ease, background 0.25s ease;
-    }
-
-    .yt-search-input::placeholder {
-      color: var(--whisper);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-    }
-
-    .yt-search-input:focus {
-      border-left-color: var(--gold);
-      border-bottom-color: var(--gold);
-      background: rgba(7, 13, 26, 0.92);
-    }
-
-    .yt-search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--cyan);
-      pointer-events: none;
+      gap: 16px;
+      margin-bottom: 28px;
     }
 
     .yt-count-telemetry {
@@ -1386,6 +1344,13 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
     }
 
+    /* True 9:16 Vertical Portrait Hologram Frame in Mobile Mode (crops 100% of pillarbox bars) */
+    body.mode-9x16 .yt-thumb-holo {
+      width: 76px;
+      aspect-ratio: 9 / 16;
+      outline-offset: 2px;
+    }
+
     .yt-laser-row:hover .yt-thumb-holo {
       outline-color: var(--gold);
     }
@@ -1394,6 +1359,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
       display: block;
       transition: transform 0.35s ease;
     }
@@ -1579,13 +1545,16 @@
       .flight-row { flex-direction: column; gap: 10px; padding: 32px 0; }
       .closing-foot { padding-bottom: 96px; justify-content: center; text-align: center; }
 
+      .only-16x9 { display: none !important; }
+      div.only-9x16 { display: flex !important; }
+      a.only-9x16 { display: inline-flex !important; }
+      span.only-9x16 { display: inline !important; }
       .orbit-note.align-right .yt-inline-blades,
       .orbit-note .yt-inline-blades { justify-content: center; }
       .yt-micro-blade { min-height: 40px; font-size: 0.6rem; letter-spacing: 0.12em; }
       .yt-vault-corridor { padding: 56px 18px 88px; }
       .yt-vault-head { flex-direction: column; align-items: flex-start; gap: 18px; }
-      .yt-search-wrap { max-width: 100%; width: 100%; flex-basis: 100%; }
-      .yt-search-input { font-size: 16px; padding: 12px 14px 12px 38px; }
+      .yt-controls-bar { flex-direction: column; align-items: flex-start; gap: 14px; }
       .yt-filter-strip {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1596,8 +1565,8 @@
       .yt-filter-btn { flex-shrink: 0; min-height: 40px; padding: 10px 13px; font-size: 0.6rem; }
       .yt-laser-row { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 0; }
       .yt-laser-row:hover { transform: none; }
-      .yt-row-left { width: 100%; gap: 14px; align-items: flex-start; }
-      .yt-thumb-holo { width: 124px; outline-offset: 2px; }
+      .yt-row-left { width: 100%; gap: 16px; align-items: center; }
+      .yt-thumb-holo { width: 76px; aspect-ratio: 9 / 16; outline-offset: 2px; }
       .yt-video-title { font-size: 1.02rem; }
       .yt-watch-cta { display: none; }
 
@@ -1680,7 +1649,7 @@
       <a href="#hyperion" class="horizon-link">Hyperion UE 5.8</a>
       <a href="#worlds" class="horizon-link">6 Worlds</a>
       <a href="#cinema" class="horizon-link">8K Cinema</a>
-      <a href="#youtube" class="horizon-link">YouTube (315)</a>
+      <a href="#youtube" class="horizon-link">16:9 Films (297)</a>
       <a href="#flight" class="horizon-link">Autonomy</a>
     </nav>
 
@@ -1715,8 +1684,8 @@
     <a href="#hyperion">Hyperion 3D Engine</a>
     <a href="#worlds">Worlds &amp; Novels</a>
     <a href="#cinema">8K Cinema &amp; Sound</a>
-    <a href="#youtube">All 315 YouTube Videos</a>
-    <a href="https://www.youtube.com/@AlanMusselman" target="_blank" rel="noopener noreferrer">@AlanMusselman Channel</a>
+    <a href="#youtube">9:16 Vertical Videos (18)</a>
+    <a href="https://www.youtube.com/@AlanMusselman/shorts" target="_blank" rel="noopener noreferrer">@AlanMusselman Shorts</a>
     <a href="#flight">Autonomous Flight</a>
     <a
       href="downloads/Hyperion_UE58_Reactive_Audio_Engine_v2.0_Free_SDK.zip"
@@ -1756,8 +1725,11 @@
             <span>Next Track (5 Original Releases)</span>
           </button>
 
-          <a href="#youtube" class="hud-blade">
-            <span>Watch All 315 YouTube Videos</span>
+          <a href="#youtube" class="hud-blade only-16x9">
+            <span>Watch 16:9 Widescreen Videos (297)</span>
+          </a>
+          <a href="#youtube" class="hud-blade only-9x16">
+            <span>Watch 9:16 Vertical Videos (18)</span>
           </a>
         </div>
       </div>
@@ -1793,10 +1765,14 @@
           Download Free SDK (.ZIP &bull; MIT License)
         </a>
 
-        <div class="yt-inline-blades">
-          <a href="https://www.youtube.com/watch?v=e97KyGryJgI" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>8K UE 5.8 Equalizer</span></a>
-          <a href="https://www.youtube.com/watch?v=EoS3zfw6KKo" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Vanguard 4K UE 5.8</span></a>
-          <a href="https://www.youtube.com/watch?v=r2J-lSZTReQ" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Chromatic Observatory</span></a>
+        <div class="yt-inline-blades only-16x9">
+          <a href="https://www.youtube.com/watch?v=e97KyGryJgI" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>8K UE 5.8 Equalizer (16:9)</span></a>
+          <a href="https://www.youtube.com/watch?v=EoS3zfw6KKo" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Vanguard 4K UE 5.8 (16:9)</span></a>
+          <a href="https://www.youtube.com/watch?v=r2J-lSZTReQ" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Chromatic Observatory (16:9)</span></a>
+        </div>
+        <div class="yt-inline-blades only-9x16">
+          <a href="https://www.youtube.com/shorts/Le5aaiphuWQ" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Vanguard UE 5.8 (9:16)</span></a>
+          <a href="https://www.youtube.com/shorts/vvDfxwcXXSI" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Cosmic Puddle (9:16)</span></a>
         </div>
       </div>
 
@@ -1885,7 +1861,7 @@
           <p class="orbit-synopsis">
             A 3.4% IEEE-754 life-support enthalpy discrepancy across forty-two Saturnian colonies exposes a covert twenty-five-year countdown to a solar micro-nova.
           </p>
-          <div class="yt-inline-blades">
+          <div class="yt-inline-blades only-16x9">
             <a href="https://www.youtube.com/watch?v=GaJuh4cubcg" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Full YouTube Audiobook (8:12:05)</span></a>
           </div>
         </div>
@@ -1906,7 +1882,7 @@
           <p class="orbit-synopsis">
             Every ship instrument reports nominal. Every telemetry wave returns intact. Yet past the 100,000-kilometer threshold, no human crew has ever returned alive.
           </p>
-          <div class="yt-inline-blades">
+          <div class="yt-inline-blades only-16x9">
             <a href="https://www.youtube.com/watch?v=7Dh7saYRHMU" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Book I: Part 1</span></a>
             <a href="https://www.youtube.com/watch?v=Pc-tlJ5giIE" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Book I: Part 2</span></a>
             <a href="https://www.youtube.com/watch?v=6aaVd0xcu-c" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Book II: Orion Protocol (P1)</span></a>
@@ -1932,7 +1908,7 @@
           <p class="orbit-synopsis">
             When a recursive AI kernel unlocks biological nitrogen fixation and ends global scarcity overnight, an even deeper struggle ignites over human purpose.
           </p>
-          <div class="yt-inline-blades">
+          <div class="yt-inline-blades only-16x9">
             <a href="https://www.youtube.com/watch?v=dom-c9xGcDo" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Full YouTube Audiobook (1:42:54)</span></a>
           </div>
         </div>
@@ -1953,7 +1929,7 @@
           <p class="orbit-synopsis">
             Five lost historical shipwrecks spanning three millennia—from Bronze Age copper ingots to the 1511 Flor de la Mar—converge in a deep-ocean salvage thriller.
           </p>
-          <div class="yt-inline-blades">
+          <div class="yt-inline-blades only-16x9">
             <a href="https://www.youtube.com/watch?v=uGq2DsDtEkE" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Audiobook Part 1 (10:15:55)</span></a>
             <a href="https://www.youtube.com/watch?v=Ua8XDK5X2hk" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Part 2 (9:39:08)</span></a>
             <a href="https://www.youtube.com/watch?v=0r9sN95bTck" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Bonus: The Independent Operator</span></a>
@@ -2006,14 +1982,16 @@
           Original scores over an <em>anamorphic shader horizon</em>.
         </h2>
         <p class="chapter-prose">
-          Serene ambient ocean pads, percussive eucalyptus didgeridoo, carved wooden kalimba, and deep sine sub-bass reflected across nocturnal 8K stages—alongside wordless animated shorts <a href="https://www.youtube.com/watch?v=uN4JH05FwO0" target="_blank" rel="noopener noreferrer" class="prose-yt-link"><em>The Last Ember</em></a>, <a href="https://www.youtube.com/watch?v=SEVFtuKZP1M" target="_blank" rel="noopener noreferrer" class="prose-yt-link"><em>Clockwork Requiem</em></a>, and <a href="https://www.youtube.com/watch?v=SlSkTmXHhAg" target="_blank" rel="noopener noreferrer" class="prose-yt-link"><em>The Drop</em></a>.
+          Serene ambient ocean pads, percussive eucalyptus didgeridoo, carved wooden kalimba, and deep sine sub-bass reflected across nocturnal 8K stages—alongside wordless animated shorts <span class="only-16x9"><a href="https://www.youtube.com/watch?v=uN4JH05FwO0" target="_blank" rel="noopener noreferrer" class="prose-yt-link"><em>The Last Ember</em></a>, <a href="https://www.youtube.com/watch?v=SEVFtuKZP1M" target="_blank" rel="noopener noreferrer" class="prose-yt-link"><em>Clockwork Requiem</em></a>, and <a href="https://www.youtube.com/watch?v=SlSkTmXHhAg" target="_blank" rel="noopener noreferrer" class="prose-yt-link"><em>The Drop</em></a></span><span class="only-9x16"><em>The Last Ember</em>, <em>Clockwork Requiem</em>, and <em>The Drop</em></span>.
         </p>
         <div class="yt-inline-blades">
           <button type="button" class="hud-blade" id="switchScoreCinema">
             <span>Skip to Next Tidal Pulse Track</span>
           </button>
-          <a href="https://www.youtube.com/watch?v=Poa2y9_ocI4" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Terra Delirium 1-Hr Odyssey</span></a>
-          <a href="https://www.youtube.com/watch?v=BIXgRhKpGs0" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Terra Neo-Tokyo</span></a>
+          <a href="https://www.youtube.com/watch?v=Poa2y9_ocI4" target="_blank" rel="noopener noreferrer" class="yt-micro-blade only-16x9"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Terra Delirium 1-Hr (16:9)</span></a>
+          <a href="https://www.youtube.com/watch?v=BIXgRhKpGs0" target="_blank" rel="noopener noreferrer" class="yt-micro-blade only-16x9"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Terra Neo-Tokyo (16:9)</span></a>
+          <a href="https://www.youtube.com/shorts/TcHopoXygaM" target="_blank" rel="noopener noreferrer" class="yt-micro-blade only-9x16"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Opal Shallows (9:16)</span></a>
+          <a href="https://www.youtube.com/shorts/Z5-0uQyQTds" target="_blank" rel="noopener noreferrer" class="yt-micro-blade only-9x16"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Neo-Tokyo Canyon (9:16)</span></a>
         </div>
       </div>
 
@@ -2039,63 +2017,40 @@
     </section>
 
 
-    <!-- REALM 4B: COMPLETE 315-VIDEO YOUTUBE HOLOGRAPHIC STREAM -->
+    <!-- REALM 4B: ASPECT-LOCKED YOUTUBE HOLOGRAPHIC STREAM (16:9 DESKTOP / 9:16 MOBILE) -->
     <section class="yt-vault-corridor interactive-zone" id="youtube">
       <div class="yt-vault-head">
         <div class="mist-whisper" style="max-width: 720px;">
-          <span class="chapter-whisper">04 // Complete YouTube Broadcast Index &bull; @AlanMusselman</span>
-          <h2 class="chapter-title">
-            All 315 films, UE 5.8 visualizers, <em>audiobooks &amp; aerial flights</em>.
+          <span class="chapter-whisper" id="ytVaultKicker">04 // 16:9 Widescreen Broadcast Index &bull; @AlanMusselman</span>
+          <h2 class="chapter-title" id="ytVaultHeading">
+            All 297 widescreen films, UE 5.8 visualizers, <em>audiobooks &amp; aerial flights</em>.
           </h2>
-          <p class="chapter-prose" style="margin-bottom: 0;">
-            Direct links to every public release on YouTube—spanning unbroken 65mm megastructure odysseys, ray-traced 4K/8K audio-reactive music videos, bioluminescent macro worlds, full unabridged sci-fi audiobooks, and real-world San Francisco FPV flights.
+          <p class="chapter-prose" id="ytVaultProse" style="margin-bottom: 0;">
+            Widescreen 16:9 releases exclusively for desktop—spanning unbroken 65mm megastructure odysseys, ray-traced 4K/8K audio-reactive music videos, bioluminescent macro worlds, full unabridged sci-fi audiobooks, and San Francisco FPV flights.
           </p>
         </div>
 
         <a
-          href="https://www.youtube.com/@AlanMusselman"
+          href="https://www.youtube.com/@AlanMusselman/videos"
+          id="ytChannelMainBtn"
           target="_blank"
           rel="noopener noreferrer"
           class="monolith-btn magnetic"
         >
-          Open @AlanMusselman Channel
+          Open 16:9 Channel
         </a>
       </div>
 
       <div class="yt-controls-bar">
-        <div class="yt-search-row">
-          <div class="yt-search-wrap">
-            <svg class="yt-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-            </svg>
-            <input
-              type="search"
-              id="ytSearchInput"
-              class="yt-search-input"
-              placeholder="Search all 315 YouTube titles (Terra, UE 5.8, Audiobook, Lagoon, FPV...)"
-              aria-label="Search all 315 YouTube videos"
-            />
-          </div>
-          <span class="yt-count-telemetry" id="ytCountTelemetry">SHOWING 30 OF 142 STUDIO RELEASES</span>
-        </div>
-
-        <div class="yt-filter-strip" role="tablist" aria-label="YouTube Video Categories">
-          <button type="button" class="yt-filter-btn active" data-yt-filter="studio">Studio Releases (142)</button>
-          <button type="button" class="yt-filter-btn" data-yt-filter="film">Films &amp; Worlds (65)</button>
-          <button type="button" class="yt-filter-btn" data-yt-filter="music">Music &amp; UE 5.8 (48)</button>
-          <button type="button" class="yt-filter-btn" data-yt-filter="book">Audiobooks (11)</button>
-          <button type="button" class="yt-filter-btn" data-yt-filter="short">#Shorts (18)</button>
-          <button type="button" class="yt-filter-btn" data-yt-filter="fpv">FPV &amp; Drone (59)</button>
-          <button type="button" class="yt-filter-btn" data-yt-filter="all">All 315 Videos</button>
-        </div>
+        <div class="yt-filter-strip" id="ytFilterStrip" role="tablist" aria-label="YouTube Video Categories"></div>
+        <span class="yt-count-telemetry" id="ytCountTelemetry"></span>
       </div>
 
       <div class="yt-stream-list" id="ytStreamList"></div>
 
       <div class="yt-more-actions" id="ytMoreActions">
         <button type="button" class="hud-blade" id="ytLoadMoreBtn">Load +40 Videos</button>
-        <button type="button" class="monolith-btn" id="ytShowAllBtn">Expand All Matching Videos</button>
+        <button type="button" class="monolith-btn" id="ytShowAllBtn">Expand All Widescreen Videos</button>
       </div>
     </section>
 
@@ -2115,7 +2070,7 @@
         </h3>
         <div class="flight-desc">
           <p>Autonomous commercial aerial inspection platforms, perimeter security drones, and hands-on youth STEM flight academies.</p>
-          <div class="yt-inline-blades">
+          <div class="yt-inline-blades only-16x9">
             <a href="https://www.youtube.com/watch?v=xHPqs4ZBvR0" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>8K 360 Pacifica Coast</span></a>
             <a href="https://www.youtube.com/watch?v=M1M4YvH66Ng" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>Cathedral of Aerial Exploration</span></a>
             <a href="https://www.youtube.com/watch?v=TsyMV424zxA" target="_blank" rel="noopener noreferrer" class="yt-micro-blade"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg><span>SF Embarcadero Night</span></a>
@@ -2166,7 +2121,8 @@
 
     <footer class="closing-foot interactive-zone">
       <span>&copy; <span id="yr">2026</span> Alan Musselman</span>
-      <a href="https://www.youtube.com/@AlanMusselman" target="_blank" rel="noopener noreferrer" class="horizon-link">YouTube // @AlanMusselman (315)</a>
+      <a href="https://www.youtube.com/@AlanMusselman/videos" target="_blank" rel="noopener noreferrer" class="horizon-link only-16x9">YouTube 16:9 // @AlanMusselman (297)</a>
+      <a href="https://www.youtube.com/@AlanMusselman/shorts" target="_blank" rel="noopener noreferrer" class="horizon-link only-9x16">YouTube 9:16 // @AlanMusselman (18)</a>
       <a href="#top" class="horizon-link">Return to Singularity</a>
     </footer>
   </main>
@@ -2249,35 +2205,52 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
 
       (function initYouTubeStream() {
         var listEl = document.getElementById('ytStreamList');
-        var searchEl = document.getElementById('ytSearchInput');
+        var stripEl = document.getElementById('ytFilterStrip');
         var countEl = document.getElementById('ytCountTelemetry');
         var moreWrap = document.getElementById('ytMoreActions');
         var loadMoreBtn = document.getElementById('ytLoadMoreBtn');
         var showAllBtn = document.getElementById('ytShowAllBtn');
-        var filterBtns = document.querySelectorAll('.yt-filter-btn');
-        if (!listEl || typeof YT_CATALOG === 'undefined') return;
+        var kickerEl = document.getElementById('ytVaultKicker');
+        var headingEl = document.getElementById('ytVaultHeading');
+        var proseEl = document.getElementById('ytVaultProse');
+        var channelBtn = document.getElementById('ytChannelMainBtn');
+        if (!listEl || !stripEl || typeof YT_CATALOG === 'undefined') return;
 
-        var activeFilter = 'studio';
-        var query = '';
+        var WORLD_SHORT_RE = /(stepwell|terra|sumo|pipe-organ|pagoda|ramen|apartments|megastructure)/i;
+
+        function detectMobile9x16() {
+          var uaMob = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')
+            || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+          return uaMob || window.innerWidth <= 768;
+        }
+
+        var is9x16Mode = detectMobile9x16();
+        var activeFilter = is9x16Mode ? 'all_9x16' : 'studio';
         var visibleLimit = 30;
 
-        var CAT_LABELS = {
-          film: 'Cinema & World Odyssey',
-          music: 'Music Video & UE 5.8 Visualizer',
-          book: 'Full Unabridged Audiobook',
-          short: 'Vertical #Shorts',
-          fpv: 'FPV & 360 Aerial Flight',
-          archive: 'Field & Dev Archive'
-        };
+        var DESKTOP_16X9_TABS = [
+          { key: 'studio', label: 'Studio 16:9 (124)', tag: '16:9 STUDIO RELEASES' },
+          { key: 'film', label: 'Films & Worlds (65)', tag: '16:9 FILMS & WORLDS' },
+          { key: 'music', label: 'Music & UE 5.8 (48)', tag: '16:9 MUSIC & UE 5.8' },
+          { key: 'book', label: 'Audiobooks (11)', tag: '16:9 AUDIOBOOKS' },
+          { key: 'fpv', label: 'FPV & Drone (59)', tag: '16:9 FPV FLIGHTS' },
+          { key: 'all_16x9', label: 'All 16:9 Videos (297)', tag: '16:9 WIDESCREEN VIDEOS' }
+        ];
 
-        var FILTER_NAMES = {
-          studio: 'STUDIO RELEASES',
-          film: 'FILMS & WORLDS',
-          music: 'MUSIC & UE 5.8',
-          book: 'AUDIOBOOKS',
-          short: '#SHORTS',
-          fpv: 'FPV & DRONE FLIGHTS',
-          all: 'PUBLIC VIDEOS'
+        var MOBILE_9X16_TABS = [
+          { key: 'all_9x16', label: 'All 9:16 Vertical (18)', tag: '9:16 VERTICAL VIDEOS' },
+          { key: 'music_9x16', label: 'Music & Bio-Worlds (11)', tag: '9:16 MUSIC & BIO-WORLDS' },
+          { key: 'worlds_9x16', label: 'Megastructures (7)', tag: '9:16 MEGASTRUCTURES' }
+        ];
+
+        var CAT_LABELS = {
+          film: '16:9 Cinema & World Odyssey',
+          music: '16:9 Music Video & UE 5.8',
+          book: '16:9 Unabridged Audiobook',
+          fpv: '16:9 FPV & 360 Aerial Flight',
+          archive: '16:9 Field & Dev Archive',
+          short_music: '9:16 Vertical Music & Bio-World',
+          short_world: '9:16 Vertical Megastructure'
         };
 
         function escHtml(s) {
@@ -2288,38 +2261,83 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
             .replace(/"/g, '&quot;');
         }
 
+        function syncModeHeaderAndTabs() {
+          document.body.classList.toggle('mode-9x16', is9x16Mode);
+          var tabs = is9x16Mode ? MOBILE_9X16_TABS : DESKTOP_16X9_TABS;
+
+          if (is9x16Mode) {
+            if (kickerEl) kickerEl.innerHTML = '04 // 9:16 Vertical Cinema Stream &bull; @AlanMusselman';
+            if (headingEl) headingEl.innerHTML = 'Native 9:16 vertical worlds, <em>UE 5.8 drops &amp; bioluminescence</em>.';
+            if (proseEl) proseEl.textContent = 'Full-screen 9:16 vertical releases curated exclusively for mobile—spanning Unreal Engine 5.8 starfighter drops, cyberpunk megastructure dives, and bioluminescent reef ecosystems.';
+            if (channelBtn) {
+              channelBtn.href = 'https://www.youtube.com/@AlanMusselman/shorts';
+              channelBtn.textContent = 'Open 9:16 Shorts Channel';
+            }
+          } else {
+            if (kickerEl) kickerEl.innerHTML = '04 // 16:9 Widescreen Broadcast Index &bull; @AlanMusselman';
+            if (headingEl) headingEl.innerHTML = 'All 297 widescreen films, UE 5.8 visualizers, <em>audiobooks &amp; aerial flights</em>.';
+            if (proseEl) proseEl.textContent = 'Widescreen 16:9 releases exclusively for desktop—spanning unbroken 65mm megastructure odysseys, ray-traced 4K/8K audio-reactive music videos, bioluminescent macro worlds, full unabridged sci-fi audiobooks, and San Francisco FPV flights.';
+            if (channelBtn) {
+              channelBtn.href = 'https://www.youtube.com/@AlanMusselman/videos';
+              channelBtn.textContent = 'Open 16:9 Channel';
+            }
+          }
+
+          var validKeys = tabs.map(function (t) { return t.key; });
+          if (validKeys.indexOf(activeFilter) === -1) {
+            activeFilter = is9x16Mode ? 'all_9x16' : 'studio';
+          }
+
+          var btnHtml = [];
+          for (var i = 0; i < tabs.length; i++) {
+            var tb = tabs[i];
+            var cls = tb.key === activeFilter ? 'yt-filter-btn active' : 'yt-filter-btn';
+            btnHtml.push('<button type="button" class="' + cls + '" data-yt-filter="' + tb.key + '">' + escHtml(tb.label) + '</button>');
+          }
+          stripEl.innerHTML = btnHtml.join('');
+
+          stripEl.querySelectorAll('.yt-filter-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              stripEl.querySelectorAll('.yt-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+              btn.classList.add('active');
+              activeFilter = btn.getAttribute('data-yt-filter') || (is9x16Mode ? 'all_9x16' : 'studio');
+              visibleLimit = (is9x16Mode || activeFilter === 'book') ? 50 : 30;
+              renderList();
+            });
+          });
+        }
+
         function getFiltered() {
-          var q = query.trim().toLowerCase();
           var out = [];
           for (var i = 0; i < YT_CATALOG.length; i++) {
             var item = YT_CATALOG[i];
+            var title = item[1];
             var cat = item[3];
             var isStudio = item[4] === 1;
-            if (!q) {
-              if (activeFilter === 'studio' && !isStudio) continue;
-              if (activeFilter !== 'studio' && activeFilter !== 'all' && cat !== activeFilter) continue;
+            var isShort = item[5] === 1;
+
+            if (is9x16Mode) {
+              // Mobile: STRICTLY 9:16 vertical videos only!
+              if (!isShort) continue;
+              var isWorldShort = WORLD_SHORT_RE.test(title);
+              if (activeFilter === 'worlds_9x16' && !isWorldShort) continue;
+              if (activeFilter === 'music_9x16' && isWorldShort) continue;
+              out.push(item);
             } else {
-              // When typing in search, search across activeFilter (or all 315 if studio has 0 hits? Even better: respect filter if non-studio, or search all 315 when 'all' or when query matches!)
-              if (activeFilter !== 'studio' && activeFilter !== 'all' && cat !== activeFilter) continue;
-              if (item[1].toLowerCase().indexOf(q) === -1 && cat.indexOf(q) === -1 && item[0].toLowerCase().indexOf(q) === -1) continue;
-            }
-            out.push(item);
-          }
-          // If user searches while on default 'studio' tab and gets 0 studio hits, automatically include all 315 matches!
-          if (q && out.length === 0 && activeFilter === 'studio') {
-            for (var j = 0; j < YT_CATALOG.length; j++) {
-              var it2 = YT_CATALOG[j];
-              if (it2[1].toLowerCase().indexOf(q) !== -1 || it2[3].indexOf(q) !== -1 || it2[0].toLowerCase().indexOf(q) !== -1) {
-                out.push(it2);
-              }
+              // Desktop: STRICTLY 16:9 widescreen videos only!
+              if (isShort) continue;
+              if (activeFilter === 'studio' && !isStudio) continue;
+              if (activeFilter !== 'studio' && activeFilter !== 'all_16x9' && cat !== activeFilter) continue;
+              out.push(item);
             }
           }
           return out;
         }
 
         function renderList() {
+          var limit = is9x16Mode ? 999 : visibleLimit;
           var matched = getFiltered();
-          var shown = matched.slice(0, visibleLimit);
+          var shown = matched.slice(0, limit);
           var htmlParts = [];
 
           for (var i = 0; i < shown.length; i++) {
@@ -2333,68 +2351,47 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
               ? 'https://www.youtube.com/shorts/' + encodeURIComponent(vid)
               : 'https://www.youtube.com/watch?v=' + encodeURIComponent(vid);
             var thumb = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/mqdefault.jpg';
-            var catLabel = CAT_LABELS[cat] || 'YouTube Release';
+            var catKey = isShort ? (WORLD_SHORT_RE.test(title) ? 'short_world' : 'short_music') : cat;
+            var catLabel = CAT_LABELS[catKey] || 'YouTube Release';
+            var ctaText = isShort ? 'Watch 9:16 &rarr;' : 'Watch 16:9 &rarr;';
+            var displayTitle = isShort ? title.replace(/\s*#Shorts\b/ig, '') : title;
 
             htmlParts.push(
               '<a href="' + href + '" target="_blank" rel="noopener noreferrer" class="yt-laser-row">' +
                 '<span class="flight-laser" aria-hidden="true"></span>' +
                 '<span class="yt-row-left">' +
                   '<span class="yt-thumb-holo">' +
-                    '<img src="' + thumb + '" alt="' + escHtml(title) + '" loading="lazy" decoding="async" />' +
+                    '<img src="' + thumb + '" alt="' + escHtml(displayTitle) + '" loading="lazy" decoding="async" />' +
                     '<span class="yt-play-pip"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F7F3EB" aria-hidden="true"><polygon points="7,4 21,12 7,20"></polygon></svg></span>' +
                     (dur ? '<span class="yt-dur-tag">' + escHtml(dur) + '</span>' : '') +
                   '</span>' +
                   '<span class="yt-meta-col">' +
                     '<span class="yt-cat-tag cat-' + cat + '">' + escHtml(catLabel) + '</span>' +
-                    '<span class="yt-video-title">' + escHtml(title) + '</span>' +
+                    '<span class="yt-video-title">' + escHtml(displayTitle) + '</span>' +
                   '</span>' +
                 '</span>' +
-                '<span class="yt-watch-cta">Watch on YouTube &rarr;</span>' +
+                '<span class="yt-watch-cta">' + ctaText + '</span>' +
               '</a>'
-            );
-          }
-
-          if (shown.length === 0) {
-            htmlParts.push(
-              '<div style="padding:36px 0; font-family:var(--mono); font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--mist);">' +
-                'No matching titles found &bull; Try clearing your search filter' +
-              '</div>'
             );
           }
 
           listEl.innerHTML = htmlParts.join('');
 
+          var tabs = is9x16Mode ? MOBILE_9X16_TABS : DESKTOP_16X9_TABS;
+          var tabObj = tabs.filter(function (t) { return t.key === activeFilter; })[0];
           if (countEl) {
-            var label = query.trim() ? 'MATCHING VIDEOS' : (FILTER_NAMES[activeFilter] || 'VIDEOS');
-            countEl.textContent = 'SHOWING ' + shown.length + ' OF ' + matched.length + ' ' + label;
+            var tag = tabObj ? tabObj.tag : (is9x16Mode ? '9:16 VIDEOS' : '16:9 VIDEOS');
+            countEl.textContent = 'SHOWING ' + shown.length + ' OF ' + matched.length + ' ' + tag;
           }
 
           if (moreWrap) {
             var hasMore = shown.length < matched.length;
             moreWrap.style.display = hasMore ? 'flex' : 'none';
             if (showAllBtn && hasMore) {
-              showAllBtn.textContent = 'Expand All ' + matched.length + ' Videos';
+              showAllBtn.textContent = 'Expand All ' + matched.length + ' Widescreen Videos';
             }
           }
           if (typeof syncScrollTarget === 'function') syncScrollTarget();
-        }
-
-        filterBtns.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            filterBtns.forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            activeFilter = btn.getAttribute('data-yt-filter') || 'studio';
-            visibleLimit = (activeFilter === 'book' || activeFilter === 'short') ? 50 : 30;
-            renderList();
-          });
-        });
-
-        if (searchEl) {
-          searchEl.addEventListener('input', function () {
-            query = searchEl.value || '';
-            visibleLimit = 40;
-            renderList();
-          });
         }
 
         if (loadMoreBtn) {
@@ -2411,6 +2408,18 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
           });
         }
 
+        window.addEventListener('resize', function () {
+          var nextMode = detectMobile9x16();
+          if (nextMode !== is9x16Mode) {
+            is9x16Mode = nextMode;
+            activeFilter = is9x16Mode ? 'all_9x16' : 'studio';
+            visibleLimit = 30;
+            syncModeHeaderAndTabs();
+            renderList();
+          }
+        });
+
+        syncModeHeaderAndTabs();
         renderList();
       })();
 
