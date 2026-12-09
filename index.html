@@ -825,7 +825,166 @@
       padding: 80px 6vw 140px;
       display: flex;
       flex-direction: column;
-      gap: 34vh;
+      gap: 18vh;
+    }
+
+    /* ============================================================
+       OPEN-AIR 3D LEVITATING HOLOGRAM SLABS & VOLUMETRIC 3D BOOKS
+       (100% Retina-Sharp in Every Spot — Zero Boxy Tiles!)
+       ============================================================ */
+    .split-waypoint {
+      justify-content: space-between;
+      gap: 5vw;
+    }
+
+    .holo-constellation {
+      flex: 1;
+      max-width: 680px;
+      position: relative;
+      perspective: 1400px;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .holo-slab {
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: zoom-in;
+      will-change: transform;
+      transition: filter 0.3s ease;
+    }
+
+    .holo-slab.offset-sub {
+      width: 82%;
+      margin-left: auto;
+      margin-top: -42px;
+      z-index: 3;
+    }
+
+    .holo-slab.offset-sub-left {
+      width: 82%;
+      margin-right: auto;
+      margin-top: -42px;
+      z-index: 3;
+    }
+
+    .holo-slab img {
+      display: block;
+      width: 100%;
+      height: auto;
+      outline: 1px solid rgba(56, 189, 248, 0.52);
+      outline-offset: 5px;
+      box-shadow:
+        0 36px 95px rgba(0, 0, 0, 0.94),
+        0 0 42px rgba(56, 189, 248, 0.16);
+    }
+
+    .holo-slab.gold-rim img {
+      outline-color: rgba(245, 178, 86, 0.58);
+      box-shadow:
+        0 36px 95px rgba(0, 0, 0, 0.94),
+        0 0 42px rgba(245, 178, 86, 0.18);
+    }
+
+    .holo-slab:hover img {
+      filter: brightness(1.08);
+      outline-color: var(--gold);
+    }
+
+    .holo-caption {
+      display: block;
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--whisper);
+      text-shadow: 0 2px 12px #000;
+    }
+
+    /* Volumetric CSS-3D Hardcover Book Monoliths in Orbit */
+    .book-orbit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6vw;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .book-orbit-row.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .book-3d-stage {
+      perspective: 1400px;
+      pointer-events: auto;
+      flex-shrink: 0;
+      padding: 12px 24px;
+    }
+
+    .book-3d-rig {
+      position: relative;
+      width: clamp(210px, 20vw, 276px);
+      aspect-ratio: 2 / 3;
+      transform-style: preserve-3d;
+      cursor: zoom-in;
+      will-change: transform;
+    }
+
+    .book-3d-cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translateZ(16px);
+      outline: 1px solid rgba(245, 178, 86, 0.48);
+      outline-offset: 4px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.95), 0 0 36px rgba(56, 189, 248, 0.14);
+    }
+
+    /* Physical 3D Dark-Metallic Spine (-X face) */
+    .book-3d-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 32px;
+      background: linear-gradient(90deg, #05070E 0%, #121828 55%, #070A12 100%);
+      border-left: 1px solid rgba(245, 178, 86, 0.35);
+      transform-origin: left center;
+      transform: translateZ(16px) rotateY(90deg);
+    }
+
+    /* Physical 3D Cream Paper Page Block (+X fore-edge) */
+    .book-3d-pages {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      right: 0;
+      width: 30px;
+      background: repeating-linear-gradient(
+        90deg,
+        #DFD7C7 0px,
+        #DFD7C7 2px,
+        #BFB6A4 2px,
+        #BFB6A4 3px
+      );
+      transform-origin: right center;
+      transform: translateZ(16px) rotateY(-90deg);
+    }
+
+    .book-lev-shadow {
+      width: 82%;
+      height: 20px;
+      margin: 28px auto 0;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 76%);
+      filter: blur(8px);
+      pointer-events: none;
     }
 
     .orbit-note { max-width: 450px; }
@@ -1005,9 +1164,12 @@
       .prologue-hud-top { font-size: 0.58rem; letter-spacing: 0.16em; }
       .ignite-btn { padding: 17px 28px; letter-spacing: 0.22em; font-size: 0.72rem; }
       .cockpit-footer-hud { left: 20px; right: 20px; justify-content: center; }
-      .scene-waypoint { min-height: 98vh; padding: 90px 22px; }
-      .orbit-corridor { gap: 24vh; padding: 40px 22px 90px; }
-      .orbit-note, .orbit-note.align-right { text-align: left; margin-left: 0; }
+      .scene-waypoint, .split-waypoint { min-height: auto; padding: 72px 22px; flex-direction: column; gap: 40px; }
+      .holo-constellation { width: 100%; max-width: 100%; }
+      .holo-slab.offset-sub, .holo-slab.offset-sub-left { width: 92%; margin-top: -18px; }
+      .orbit-corridor { gap: 11vh; padding: 40px 22px 90px; }
+      .book-orbit-row, .book-orbit-row.reverse { flex-direction: column; gap: 28px; text-align: center; }
+      .orbit-note, .orbit-note.align-right { text-align: center; margin-left: auto; margin-right: auto; }
       .flight-row { flex-direction: column; gap: 12px; }
     }
   </style>
@@ -1165,13 +1327,13 @@
     </section>
 
     <!-- REALM 2: HYPERION UE 5.8 HOLOGRAM CORRIDOR -->
-    <section class="scene-waypoint lane-left" id="hyperion">
+    <section class="scene-waypoint split-waypoint" id="hyperion">
       <div class="mist-whisper interactive-zone">
         <span class="chapter-whisper">01 // Free Open Release &bull; Unreal Engine 5.8</span>
         <h2 class="chapter-title">
           558 ray-traced stages that <em>sculpt light around cinema</em>.
         </h2>
-        <span class="whisper-hint">Click any floating 3D hologram in space to inspect full 4K detail</span>
+        <span class="whisper-hint">Click any floating 3D hologram to inspect full 4K detail</span>
         <p class="chapter-prose">
           Hyperion separates any track locally on GPU into four neural stems—drums, sub-bass, vocals, and synths—driving 558 procedural 3D peripheral worlds while preserving a 0.00% untouched corridor across the center of your film.
         </p>
@@ -1194,9 +1356,49 @@
           Download Free SDK (.ZIP &bull; MIT License)
         </a>
       </div>
+
+      <div class="holo-constellation">
+        <figure class="holo-slab float-3d" data-tilt-base="-11" data-float-phase="0.2">
+          <img
+            src="assets/hyperion_studio_ui.jpg"
+            alt="Hyperion 60fps Choreography Studio — 4-Stem ONNX Timeline & Vector Fine-Tuning"
+            class="zoom-plate"
+          />
+          <figcaption class="holo-caption">Hyperion 60fps Studio // 4-Stem ONNX Timeline &amp; Edge Fog</figcaption>
+        </figure>
+
+        <figure class="holo-slab gold-rim offset-sub float-3d" data-tilt-base="-8" data-float-phase="1.8">
+          <img
+            src="assets/hyperion_world_genres_grid.jpg"
+            alt="Hyperion UE 5.8 — 4K Hardware Ray-Traced World Festivals & Genre Borders"
+            class="zoom-plate"
+          />
+          <figcaption class="holo-caption">4K Hardware Ray-Traced World Genres &amp; Wet-Mirror Decks</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="scene-waypoint lane-right">
+    <section class="scene-waypoint split-waypoint">
+      <div class="holo-constellation">
+        <figure class="holo-slab float-3d" data-tilt-base="11" data-float-phase="1.1">
+          <img
+            src="assets/hyperion_558_gallery.jpg"
+            alt="558-Border 3D Peripheral Architecture Library — Zero Color-Swap Clones"
+            class="zoom-plate"
+          />
+          <figcaption class="holo-caption">558-Border Interactive Architecture Directory // Zero Clones</figcaption>
+        </figure>
+
+        <figure class="holo-slab gold-rim offset-sub-left float-3d" data-tilt-base="8" data-float-phase="2.7">
+          <img
+            src="assets/hyperion_holidays_grid.jpg"
+            alt="150 Seasonal & World Holiday 3D Vaults — Dual 16:9 & Native 9:16"
+            class="zoom-plate"
+          />
+          <figcaption class="holo-caption">150 Seasonal &amp; World Festival Vaults (16:9 &amp; Native 9:16)</figcaption>
+        </figure>
+      </div>
+
       <div class="mist-whisper interactive-zone">
         <span class="chapter-whisper">60fps Choreography Studio &bull; Dual 16:9 &amp; 9:16</span>
         <h2 class="chapter-title">
@@ -1217,57 +1419,125 @@
 
     <!-- REALM 3: ORBITAL TUNNEL OF 6 PHYSICAL 3D HARDCOVER BOOKS -->
     <section class="orbit-corridor" id="worlds">
-      <div class="mist-whisper" style="margin: 0 auto 4vh; text-align:center;">
+      <div class="mist-whisper" style="margin: 0 auto 2vh; text-align:center;">
         <span class="chapter-whisper">02 // Speculative Fiction in 3D Orbit</span>
         <h2 class="chapter-title">
           Six novels suspended where <em>physics meets mystery</em>.
         </h2>
-        <span class="whisper-hint">Hover or click any floating 3D hardcover volume along the spline</span>
+        <span class="whisper-hint">Hover or click any floating 3D hardcover volume to inspect</span>
       </div>
 
-      <div class="mist-whisper orbit-note align-right">
-        <span class="orbit-series">The Threshold Trilogy &bull; Book I</span>
-        <h3 class="orbit-book-title">The Zero Margin</h3>
-        <p class="orbit-synopsis">
-          A 3.4% IEEE-754 life-support enthalpy discrepancy across forty-two Saturnian colonies exposes a covert twenty-five-year countdown to a solar micro-nova.
-        </p>
+      <div class="book-orbit-row">
+        <div class="book-3d-stage">
+          <div class="book-3d-rig float-3d" data-tilt-base="18" data-float-phase="0.3">
+            <div class="book-3d-spine" aria-hidden="true"></div>
+            <div class="book-3d-pages" aria-hidden="true"></div>
+            <img src="assets/book_zero_margin.jpg" alt="The Zero Margin — The Threshold Trilogy (Book I)" class="book-3d-cover zoom-plate" />
+          </div>
+          <div class="book-lev-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="mist-whisper orbit-note align-right interactive-zone">
+          <span class="orbit-series">The Threshold Trilogy &bull; Book I</span>
+          <h3 class="orbit-book-title">The Zero Margin</h3>
+          <p class="orbit-synopsis">
+            A 3.4% IEEE-754 life-support enthalpy discrepancy across forty-two Saturnian colonies exposes a covert twenty-five-year countdown to a solar micro-nova.
+          </p>
+        </div>
       </div>
 
-      <div class="mist-whisper orbit-note">
-        <span class="orbit-series">Beyond The Dead Zone &bull; Book I</span>
-        <h3 class="orbit-book-title">Beyond The Dead Zone</h3>
-        <p class="orbit-synopsis">
-          Every ship instrument reports nominal. Every telemetry wave returns intact. Yet past the 100,000-kilometer threshold, no human crew has ever returned alive.
-        </p>
+      <div class="book-orbit-row reverse">
+        <div class="book-3d-stage">
+          <div class="book-3d-rig float-3d" data-tilt-base="-18" data-float-phase="1.6">
+            <div class="book-3d-spine" aria-hidden="true"></div>
+            <div class="book-3d-pages" aria-hidden="true"></div>
+            <img src="assets/book_dead_zone.jpg" alt="Beyond The Dead Zone — The 100,000-Kilometer Mystery (Book I)" class="book-3d-cover zoom-plate" />
+          </div>
+          <div class="book-lev-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="mist-whisper orbit-note interactive-zone">
+          <span class="orbit-series">Beyond The Dead Zone &bull; Book I</span>
+          <h3 class="orbit-book-title">Beyond The Dead Zone</h3>
+          <p class="orbit-synopsis">
+            Every ship instrument reports nominal. Every telemetry wave returns intact. Yet past the 100,000-kilometer threshold, no human crew has ever returned alive.
+          </p>
+        </div>
       </div>
 
-      <div class="mist-whisper orbit-note align-right">
-        <span class="orbit-series">Standalone Near-Future Novel</span>
-        <h3 class="orbit-book-title">The Abundance Engine</h3>
-        <p class="orbit-synopsis">
-          When a recursive AI kernel unlocks biological nitrogen fixation and ends global scarcity overnight, an even deeper struggle ignites over human purpose.
-        </p>
+      <div class="book-orbit-row">
+        <div class="book-3d-stage">
+          <div class="book-3d-rig float-3d" data-tilt-base="18" data-float-phase="2.9">
+            <div class="book-3d-spine" aria-hidden="true"></div>
+            <div class="book-3d-pages" aria-hidden="true"></div>
+            <img src="assets/book_abundance_engine.jpg" alt="The Abundance Engine — Standalone Near-Future Sci-Fi Novel" class="book-3d-cover zoom-plate" />
+          </div>
+          <div class="book-lev-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="mist-whisper orbit-note align-right interactive-zone">
+          <span class="orbit-series">Standalone Near-Future Novel</span>
+          <h3 class="orbit-book-title">The Abundance Engine</h3>
+          <p class="orbit-synopsis">
+            When a recursive AI kernel unlocks biological nitrogen fixation and ends global scarcity overnight, an even deeper struggle ignites over human purpose.
+          </p>
+        </div>
       </div>
 
-      <div class="mist-whisper orbit-note">
-        <span class="orbit-series">800-Page Illustrated Edition</span>
-        <h3 class="orbit-book-title">The Ophir Fleet</h3>
-        <p class="orbit-synopsis">
-          Five lost historical shipwrecks spanning three millennia—from Bronze Age copper ingots to the 1511 Flor de la Mar—converge in a deep-ocean salvage thriller.
-        </p>
+      <div class="book-orbit-row reverse">
+        <div class="book-3d-stage">
+          <div class="book-3d-rig float-3d" data-tilt-base="-18" data-float-phase="4.1">
+            <div class="book-3d-spine" aria-hidden="true"></div>
+            <div class="book-3d-pages" aria-hidden="true"></div>
+            <img src="assets/book_ophir_fleet.jpg" alt="The Ophir Fleet — 800-Page Illustrated Deep-Sea Thriller" class="book-3d-cover zoom-plate" />
+          </div>
+          <div class="book-lev-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="mist-whisper orbit-note interactive-zone">
+          <span class="orbit-series">800-Page Illustrated Edition</span>
+          <h3 class="orbit-book-title">The Ophir Fleet</h3>
+          <p class="orbit-synopsis">
+            Five lost historical shipwrecks spanning three millennia—from Bronze Age copper ingots to the 1511 Flor de la Mar—converge in a deep-ocean salvage thriller.
+          </p>
+        </div>
       </div>
 
-      <div class="mist-whisper orbit-note align-right">
-        <span class="orbit-series">The Threshold Trilogy &bull; Books II &amp; III</span>
-        <h3 class="orbit-book-title">The Echo Swarm &amp; The Resonant Engine</h3>
-        <p class="orbit-synopsis">
-          Fracturing autonomous orbital swarms, acoustic phase-array shields, and megastructure engineering collide against the Chronos solar pulse.
-        </p>
+      <div class="book-orbit-row">
+        <div class="book-3d-stage">
+          <div class="book-3d-rig float-3d" data-tilt-base="18" data-float-phase="5.3">
+            <div class="book-3d-spine" aria-hidden="true"></div>
+            <div class="book-3d-pages" aria-hidden="true"></div>
+            <img src="assets/book_echo_swarm.jpg" alt="The Echo Swarm — The Threshold Trilogy (Book II)" class="book-3d-cover zoom-plate" />
+          </div>
+          <div class="book-lev-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="mist-whisper orbit-note align-right interactive-zone">
+          <span class="orbit-series">The Threshold Trilogy &bull; Book II</span>
+          <h3 class="orbit-book-title">The Echo Swarm</h3>
+          <p class="orbit-synopsis">
+            When autonomous orbital construction swarms fracture across the outer rings, acoustic phase-array shields become humanity's only defense against cascade collapse.
+          </p>
+        </div>
+      </div>
+
+      <div class="book-orbit-row reverse">
+        <div class="book-3d-stage">
+          <div class="book-3d-rig float-3d" data-tilt-base="-18" data-float-phase="6.4">
+            <div class="book-3d-spine" aria-hidden="true"></div>
+            <div class="book-3d-pages" aria-hidden="true"></div>
+            <img src="assets/book_resonant_engine.jpg" alt="The Resonant Engine — The Threshold Trilogy (Book III)" class="book-3d-cover zoom-plate" />
+          </div>
+          <div class="book-lev-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="mist-whisper orbit-note interactive-zone">
+          <span class="orbit-series">The Threshold Trilogy &bull; Book III</span>
+          <h3 class="orbit-book-title">The Resonant Engine</h3>
+          <p class="orbit-synopsis">
+            Megastructure engineering and human endurance collide against the Chronos solar pulse in the concluding volume of The Threshold Trilogy.
+          </p>
+        </div>
       </div>
     </section>
 
     <!-- REALM 4: 8K CINEMA & TIDAL PULSE -->
-    <section class="scene-waypoint lane-left" id="cinema">
+    <section class="scene-waypoint split-waypoint" id="cinema">
       <div class="mist-whisper interactive-zone">
         <span class="chapter-whisper">03 // 8K Cinema &amp; Tidal Pulse Soundscapes</span>
         <h2 class="chapter-title">
@@ -1279,6 +1549,26 @@
         <button type="button" class="hud-blade" id="switchScoreCinema">
           <span>Skip to Next Tidal Pulse Track</span>
         </button>
+      </div>
+
+      <div class="holo-constellation">
+        <figure class="holo-slab float-3d" data-tilt-base="-11" data-float-phase="0.8">
+          <img
+            src="assets/hyperion_8k_hero.jpg"
+            alt="8K UHD Ray-Traced Nocturnal Equalizer Stage"
+            class="zoom-plate"
+          />
+          <figcaption class="holo-caption">8K UHD Ray-Traced Nocturnal Equalizer Stage</figcaption>
+        </figure>
+
+        <figure class="holo-slab gold-rim offset-sub float-3d" data-tilt-base="-8" data-float-phase="2.3">
+          <img
+            src="assets/film_canoe_journey.jpg"
+            alt="Original Wordless Short Films — The Last Ember, Clockwork Requiem & The Drop"
+            class="zoom-plate"
+          />
+          <figcaption class="holo-caption">Wordless Animated Short Films // Match-Cut &amp; Quantum Macro</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -2218,117 +2508,51 @@
       scene.add(nebulaPoints);
 
       // =====================================================================
-      // 9. RAYCASTABLE 3D HOLOGRAM SLABS & 6 VOLUMETRIC 3D HARDCOVER BOOKS
+      // 9. INTERACTIVE 3D HOLOGRAM SLABS & VOLUMETRIC 3D HARDCOVER BOOKS
+      //    Retina-crisp 60fps CSS-3D perspective levitation + Lightbox zoom
       // =====================================================================
-      var texLoader = new THREE.TextureLoader();
-      var maxAniso = renderer.capabilities.getMaxAnisotropy();
-      var interactiveMeshes = [];
-
-      function loadHDTexture(url) {
-        var tex = texLoader.load(url, function (t) {
-          if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
-          t.anisotropy = maxAniso;
-          t.needsUpdate = true;
+      var float3dItems = [];
+      document.querySelectorAll('.float-3d').forEach(function (el) {
+        var state = {
+          el: el,
+          baseRotY: parseFloat(el.getAttribute('data-tilt-base') || '0'),
+          phase: parseFloat(el.getAttribute('data-float-phase') || '0'),
+          hov: false,
+          hovX: 0,
+          hovY: 0,
+          curRotX: 0,
+          curRotY: parseFloat(el.getAttribute('data-tilt-base') || '0')
+        };
+        el.addEventListener('mouseenter', function () {
+          state.hov = true;
+          playSpatialChime(659.25, 0.14);
         });
-        if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = maxAniso;
-        return tex;
-      }
-
-      function addSplineHologram(opts) {
-        var tex = loadHDTexture(opts.img);
-        var uSpline = Math.min(0.98, Math.max(0.02, Math.abs(opts.z - 15) / 249));
-        var sp = flightCurve.getPointAt(uSpline);
-
-        var group = new THREE.Group();
-        group.position.set(sp.x + opts.offsetX, sp.y + opts.offsetY, opts.z);
-        group.rotation.y = opts.rotY;
-
-        var screenMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.97 });
-        var frameMat = new THREE.LineBasicMaterial({ color: opts.accent, transparent: true, opacity: 0.78 });
-
-        var screen = new THREE.Mesh(new THREE.PlaneGeometry(opts.w, opts.h), screenMat);
-        screen.userData = {
-          img: opts.img,
-          title: opts.title,
-          baseY: sp.y + opts.offsetY,
-          baseRotY: opts.rotY,
-          zPos: opts.z,
-          parentGroup: group,
-          floatPhase: opts.phase,
-          fadeMaterials: [
-            { mat: screenMat, baseOp: 0.97 },
-            { mat: frameMat, baseOp: 0.78 }
-          ]
-        };
-        group.add(screen);
-        interactiveMeshes.push(screen);
-
-        var e1 = new THREE.EdgesGeometry(new THREE.BoxGeometry(opts.w + 0.16, opts.h + 0.16, 0.06));
-        group.add(new THREE.LineSegments(e1, frameMat));
-
-        scene.add(group);
-      }
-
-      addSplineHologram({ img: 'assets/hyperion_studio_ui.jpg', title: 'Hyperion 60fps Choreography Studio — 4-Stem ONNX Timeline & Vector Fine-Tuning', z: -38, offsetX: 4.3, offsetY: 0.4, w: 7.0, h: 3.94, rotY: -0.26, accent: 0x38bdf8, phase: 0.4 });
-      addSplineHologram({ img: 'assets/hyperion_world_genres_grid.jpg', title: 'Hyperion UE 5.8 — 4K Hardware Ray-Traced World Festivals & Genre Borders', z: -52, offsetX: 4.7, offsetY: -1.1, w: 6.3, h: 3.54, rotY: -0.20, accent: 0xf5b256, phase: 1.8 });
-      addSplineHologram({ img: 'assets/hyperion_558_gallery.jpg', title: '558-Border 3D Peripheral Architecture Library — Zero Color-Swap Clones', z: -67, offsetX: -4.4, offsetY: 0.4, w: 6.7, h: 3.77, rotY: 0.26, accent: 0x38bdf8, phase: 3.1 });
-      addSplineHologram({ img: 'assets/hyperion_holidays_grid.jpg', title: '150 Seasonal & World Holiday 3D Vaults — Dual 16:9 & Native 9:16', z: -79, offsetX: -4.7, offsetY: -1.15, w: 5.9, h: 3.32, rotY: 0.20, accent: 0xf5b256, phase: 4.3 });
-
-      var BOOKS = [
-        { img: 'assets/book_zero_margin.jpg', title: 'The Zero Margin — The Threshold Trilogy (Book I)', z: -104, ox: -3.6, oy: 0.1, rotY: 0.36, accent: 0x38bdf8 },
-        { img: 'assets/book_dead_zone.jpg', title: 'Beyond The Dead Zone — The 100,000-Kilometer Mystery (Book I)', z: -117, ox: 3.7, oy: 0.0, rotY: -0.36, accent: 0xf5b256 },
-        { img: 'assets/book_abundance_engine.jpg', title: 'The Abundance Engine — Standalone Near-Future Sci-Fi Novel', z: -130, ox: -3.6, oy: 0.1, rotY: 0.34, accent: 0x34d399 },
-        { img: 'assets/book_ophir_fleet.jpg', title: 'The Ophir Fleet — 800-Page Illustrated Deep-Sea Thriller', z: -143, ox: 3.7, oy: 0.0, rotY: -0.34, accent: 0xf5b256 },
-        { img: 'assets/book_echo_swarm.jpg', title: 'The Echo Swarm — The Threshold Trilogy (Book II)', z: -155, ox: -3.9, oy: 0.45, rotY: 0.36, accent: 0x38bdf8 },
-        { img: 'assets/book_resonant_engine.jpg', title: 'The Resonant Engine — The Threshold Trilogy (Book III)', z: -161, ox: -1.4, oy: -0.45, rotY: 0.24, accent: 0xf5b256 }
-      ];
-
-      BOOKS.forEach(function (b, idx) {
-        var uSp = Math.min(0.98, Math.abs(b.z - 15) / 249);
-        var sp = flightCurve.getPointAt(uSp);
-        var spineMat = new THREE.MeshStandardMaterial({ color: 0x070a12, roughness: 0.35, metalness: 0.78, transparent: true, opacity: 1.0 });
-        var pagesMat = new THREE.MeshStandardMaterial({ color: 0xe0d8c8, roughness: 0.7, metalness: 0.05, transparent: true, opacity: 1.0 });
-        var cMat = new THREE.MeshStandardMaterial({ map: loadHDTexture(b.img), roughness: 0.25, metalness: 0.14, transparent: true, opacity: 1.0 });
-        var rimMat = new THREE.LineBasicMaterial({ color: b.accent, transparent: true, opacity: 0.65 });
-
-        var mesh = new THREE.Mesh(
-          new THREE.BoxGeometry(2.7, 4.05, 0.32),
-          [pagesMat, spineMat, pagesMat, pagesMat, cMat, spineMat]
-        );
-        mesh.position.set(sp.x + b.ox, sp.y + b.oy, b.z);
-        mesh.rotation.y = b.rotY;
-        mesh.userData = {
-          img: b.img,
-          title: b.title,
-          baseY: sp.y + b.oy,
-          baseRotY: b.rotY,
-          zPos: b.z,
-          floatPhase: idx * 1.4,
-          fadeMaterials: [
-            { mat: spineMat, baseOp: 1.0 },
-            { mat: pagesMat, baseOp: 1.0 },
-            { mat: cMat, baseOp: 1.0 },
-            { mat: rimMat, baseOp: 0.65 }
-          ]
-        };
-        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.77, 4.12, 0.36)), rimMat));
-        scene.add(mesh);
-        interactiveMeshes.push(mesh);
+        el.addEventListener('mousemove', function (e) {
+          var r = el.getBoundingClientRect();
+          state.hovX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+          state.hovY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+        });
+        el.addEventListener('mouseleave', function () {
+          state.hov = false;
+          state.hovX = 0;
+          state.hovY = 0;
+        });
+        float3dItems.push(state);
       });
 
-      addSplineHologram({ img: 'assets/hyperion_8k_hero.jpg', title: '8K UHD Ray-Traced Nocturnal Equalizer Stage', z: -186, offsetX: 4.1, offsetY: 0.6, w: 7.4, h: 4.16, rotY: -0.28, accent: 0x38bdf8, phase: 1.2 });
-      addSplineHologram({ img: 'assets/film_canoe_journey.jpg', title: 'Original Wordless Short Films — The Last Ember, Clockwork Requiem & The Drop', z: -198, offsetX: 4.7, offsetY: -0.75, w: 6.2, h: 3.49, rotY: -0.20, accent: 0xf5b256, phase: 2.6 });
+      document.querySelectorAll('.zoom-plate').forEach(function (img) {
+        img.addEventListener('click', function (e) {
+          e.stopPropagation();
+          playSpatialChime(523.25, 0.32);
+          openLightbox(img.getAttribute('src'), img.getAttribute('alt'));
+        });
+      });
 
       // =====================================================================
-      // 10. 6-DOF FREE-LOOK DRAG + 3D RAYCAST INTERACTION
+      // 10. 6-DOF FREE-LOOK DRAG IN OPEN SPACE
       // =====================================================================
-      var raycaster = new THREE.Raycaster();
       var pointerNDC = new THREE.Vector2(0, 0);
       var hasPointer = false;
-      var hoveredMesh = null;
-      var rayTag = document.getElementById('rayTag');
-
       var isDragging = false;
       var dragMoved = false;
       var dragStartX = 0, dragStartY = 0;
@@ -2337,7 +2561,7 @@
 
       window.addEventListener('mousedown', function (e) {
         if (expState !== 'WORLD') return;
-        if (e.target && e.target.closest && e.target.closest('a, button, pre, .lightbox')) return;
+        if (e.target && e.target.closest && e.target.closest('a, button, pre, .lightbox, .holo-constellation, .book-3d-stage')) return;
         isDragging = true;
         dragMoved = false;
         dragStartX = e.clientX;
@@ -2351,9 +2575,6 @@
 
         if (prologueTelemetry && expState === 'PROLOGUE') {
           prologueTelemetry.textContent = 'SINGULARITY // ' + pointerNDC.x.toFixed(2) + ' : ' + pointerNDC.y.toFixed(2);
-        }
-        if (rayTag) {
-          rayTag.style.transform = 'translate3d(' + (e.clientX + 18) + 'px,' + (e.clientY + 18) + 'px,0)';
         }
 
         if (isDragging) {
@@ -2369,15 +2590,6 @@
         isDragging = false;
         dragYawTarget = 0;
         dragPitchTarget = 0;
-      });
-
-      window.addEventListener('click', function (e) {
-        if (expState !== 'WORLD' || dragMoved) return;
-        if (e.target && e.target.closest && e.target.closest('a, button, pre, .lightbox, .prologue-gate')) return;
-        if (hoveredMesh && hoveredMesh.userData && hoveredMesh.userData.img) {
-          playSpatialChime(523.25, 0.35);
-          openLightbox(hoveredMesh.userData.img, hoveredMesh.userData.title);
-        }
       });
 
       // =====================================================================
@@ -2637,58 +2849,22 @@
         nebulaUniforms.uTime.value = t;
         nebulaUniforms.uEnergy.value = smoothNebulaEnergy;
 
-        // 4. Zero-Gravity Float & Peripheral Near-Dissolve on 3D Holograms & Books
-        interactiveMeshes.forEach(function (mesh) {
-          var ud = mesh.userData;
-          var obj = ud.parentGroup || mesh;
-          obj.position.y = ud.baseY + Math.sin(t * 1.05 + ud.floatPhase) * 0.22;
-
-          var dz = camera.position.z - ud.zPos;
-          var visFade = smoothstepJS(2.6, 9.2, dz) * (1.0 - smoothstepJS(92.0, 142.0, dz));
-          obj.visible = visFade > 0.008;
-          if (ud.fadeMaterials) {
-            for (var fm = 0; fm < ud.fadeMaterials.length; fm++) {
-              ud.fadeMaterials[fm].mat.opacity = ud.fadeMaterials[fm].baseOp * visFade;
-            }
-          }
-
-          var isHov = (hoveredMesh === mesh && expState === 'WORLD' && visFade > 0.25);
-          var targetRot = ud.baseRotY + Math.sin(t * 0.58 + ud.floatPhase) * 0.035 + (isHov ? -ud.baseRotY * 0.48 : 0);
-          obj.rotation.y += (targetRot - obj.rotation.y) * 0.075;
-
-          var sc = isHov ? 1.065 : 1.0;
-          obj.scale.x += (sc - obj.scale.x) * 0.085;
-          obj.scale.y += (sc - obj.scale.y) * 0.085;
-          obj.scale.z += (sc - obj.scale.z) * 0.085;
-        });
-
-        if (expState === 'WORLD' && hasPointer && !isDragging) {
-          raycaster.setFromCamera(pointerNDC, camera);
-          var hits = raycaster.intersectObjects(interactiveMeshes, false);
-          var validHit = null;
-          for (var hi = 0; hi < hits.length; hi++) {
-            var hObj = hits[hi].object;
-            var hContainer = (hObj.userData && hObj.userData.parentGroup) || hObj;
-            if (hContainer.visible && hits[hi].distance < 52 && hits[hi].distance > 3.2) {
-              validHit = hObj;
-              break;
-            }
-          }
-          if (validHit) {
-            if (hoveredMesh !== validHit) {
-              playSpatialChime(659.25, 0.16);
-            }
-            hoveredMesh = validHit;
-            document.body.style.cursor = 'pointer';
-            if (rayTag) {
-              rayTag.textContent = 'Inspect // ' + (hoveredMesh.userData.title || '').split('—')[0].trim();
-              rayTag.classList.add('visible');
-            }
-          } else {
-            if (hoveredMesh) document.body.style.cursor = '';
-            hoveredMesh = null;
-            if (rayTag) rayTag.classList.remove('visible');
-          }
+        // 4. 60fps Zero-Gravity 3D Parallax & Interactive Tilt on All 12 Holograms & 3D Books
+        var baseTiltScale = isNarrow ? 0.35 : 1.0;
+        for (var fi = 0; fi < float3dItems.length; fi++) {
+          var item = float3dItems[fi];
+          var bobY = Math.sin(t * 1.15 + item.phase) * 9.0;
+          var wantRotY = item.baseRotY * baseTiltScale
+            + (item.hov ? item.hovX * 12.0 - item.baseRotY * 0.45 : smoothNX * 4.5);
+          var wantRotX = item.hov ? -item.hovY * 9.0 : (smoothNY * 3.2 + Math.cos(t * 0.85 + item.phase) * 1.8);
+          item.curRotY += (wantRotY - item.curRotY) * 0.09;
+          item.curRotX += (wantRotX - item.curRotX) * 0.09;
+          var sc3d = item.hov ? 1.035 : 1.0;
+          item.el.style.transform =
+            'translate3d(0,' + bobY.toFixed(1) + 'px,0) ' +
+            'rotateY(' + item.curRotY.toFixed(2) + 'deg) ' +
+            'rotateX(' + item.curRotX.toFixed(2) + 'deg) ' +
+            'scale(' + sc3d + ')';
         }
 
         // 5. Execute 4-Stage HDR Anamorphic Post-Processing Pipeline
