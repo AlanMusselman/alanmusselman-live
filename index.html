@@ -1577,11 +1577,11 @@
   <!-- Full-Viewport HDR Post-Processed Three.js WebGL2 Canvas -->
   <canvas id="webglStage"></canvas>
 
-  <!-- Zero-Metadata Full-Length Suno V6 Playlist (Auto-Advances Across 5 Tracks) -->
-  <audio id="ambientAudio" src="assets/suno_cosmic_puddle.mp3" preload="auto" playsinline></audio>
+  <!-- Zero-Metadata Full-Length Suno V6 Playlist (Default Off; Auto-Advances When Enabled) -->
+  <audio id="ambientAudio" src="assets/suno_cosmic_puddle.mp3" preload="none" playsinline></audio>
 
   <!-- ============================================================
-       PRE-SITE SINGULARITY CHAMBER (DEFAULT AUDIO ON)
+       PRE-SITE SINGULARITY CHAMBER (DEFAULT AUDIO OFF)
        ============================================================ -->
   <div class="prologue-gate" id="prologueGate" role="region" aria-label="Singularity Audiovisual Threshold">
     <div class="prologue-hud-top">
@@ -1599,12 +1599,12 @@
       </button>
 
       <div class="prologue-switches">
-        <button type="button" class="p-switch armed" id="prologueSoundBtn" aria-pressed="true">
+        <button type="button" class="p-switch" id="prologueSoundBtn" aria-pressed="false">
           <span class="sq-led" aria-hidden="true"></span>
-          <span id="prologueSoundLabel">Sound // On (Default)</span>
+          <span id="prologueSoundLabel">Sound // Off</span>
         </button>
 
-        <button type="button" class="p-switch armed" id="prologueScoreBtn">
+        <button type="button" class="p-switch" id="prologueScoreBtn">
           <span id="prologueScoreLabel">Track 01/05 // Cosmic Puddle</span>
         </button>
       </div>
@@ -1658,9 +1658,9 @@
         <span id="scoreNameTop">Next // Cosmic Puddle</span>
       </button>
 
-      <button type="button" class="hud-blade active" id="soundToggleTop">
+      <button type="button" class="hud-blade" id="soundToggleTop">
         <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="soundLabelTop">Audio On</span>
+        <span id="soundLabelTop">Audio Off</span>
       </button>
 
       <a
@@ -2424,7 +2424,7 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
       })();
 
       // =====================================================================
-      // 1. DEFAULT-ON AMBIENT SCORE + 128-BIN WEB AUDIO FFT + UI CHIMES
+      // 1. DEFAULT-OFF AMBIENT SCORE + 128-BIN WEB AUDIO FFT + UI CHIMES
       // =====================================================================
       var TRACKS = [
         { src: 'assets/suno_cosmic_puddle.mp3', shortName: 'Cosmic Puddle', fullName: '01/05 // Cosmic Puddle' },
@@ -2434,7 +2434,7 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         { src: 'assets/suno_electric_riptide.mp3', shortName: 'Electric Riptide', fullName: '05/05 // Electric Riptide' }
       ];
       var trackIdx = 0;
-      var soundArmed = true;
+      var soundArmed = false;
       var soundPlaying = false;
 
       var audioEl = document.getElementById('ambientAudio');
@@ -2503,14 +2503,17 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
           prologueSoundBtn.classList.toggle('armed', soundArmed);
           prologueSoundBtn.setAttribute('aria-pressed', soundArmed ? 'true' : 'false');
         }
+        if (prologueScoreBtn) {
+          prologueScoreBtn.classList.toggle('armed', soundArmed);
+        }
         if (prologueSoundLbl) {
-          prologueSoundLbl.textContent = soundArmed ? 'Sound // On (Default)' : 'Sound // Muted';
+          prologueSoundLbl.textContent = soundArmed ? 'Sound // On' : 'Sound // Off';
         }
         if (prologueScoreLbl) {
           prologueScoreLbl.textContent = 'Track ' + TRACKS[trackIdx].fullName;
         }
         if (soundToggleTop) soundToggleTop.classList.toggle('active', soundPlaying);
-        if (soundLabelTop) soundLabelTop.textContent = soundPlaying ? 'Sound On' : 'Muted';
+        if (soundLabelTop) soundLabelTop.textContent = soundPlaying ? 'Sound On' : 'Audio Off';
         if (scoreNameTop) scoreNameTop.textContent = (window.innerWidth <= 768 ? 'Next' : 'Track // ' + TRACKS[trackIdx].shortName);
       }
 
@@ -2542,16 +2545,8 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         }
       }
 
-      // Attempt soft chamber autoplay immediately if permitted
-      if (audioEl) {
-        if (!isMobileDevice) {
-          try { audioEl.volume = 0.28; } catch (e) {}
-        }
-        var ap = audioEl.play();
-        if (ap && ap.then) {
-          ap.then(function () { soundPlaying = true; syncAudioButtons(); }).catch(function () {});
-        }
-      }
+      // Audio is OFF by default until the visitor explicitly enables it
+      syncAudioButtons();
 
       if (prologueSoundBtn) {
         prologueSoundBtn.addEventListener('click', function () {
