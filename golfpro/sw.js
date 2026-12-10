@@ -1,4 +1,4 @@
-const CACHE_NAME = 'swingarc-golfpro-v1';
+const CACHE_NAME = 'swingarc-golfpro-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',

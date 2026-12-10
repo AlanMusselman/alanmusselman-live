@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09221E" />
+  <title>ChainArc — Disc Golf Form &amp; Throw Analyzer</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./assets/icon.svg" alt="ChainArc Disc Golf Logo" class="brand-mark" />
+        <div>
+          <span class="brand-title">ChainArc</span>
+          <span class="brand-sub">Disc Golf Form &amp; Throw Data Tracker</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn" id="topSampleBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Try Sample
+        </button>
+        <button class="btn btn-cyan" id="topUploadBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Upload Throw
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STEP 1: UPLOAD BOX -->
+    <section class="upload-hero" id="dropZone">
+      <input type="file" id="throwFileInput" accept="image/*,video/*" multiple hidden />
+      <div class="upload-hero-text">
+        <h1>Upload Your Disc Golf Throw</h1>
+        <p>Drop a photo, burst photos, or a short X-Step clip to check reach-back, power pocket, and plant brace. Zero photos stored.</p>
+      </div>
+      <div class="upload-hero-buttons">
+        <button class="btn btn-cyan btn-lg" id="mainUploadBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Choose Photo or Video
+        </button>
+        <button class="btn btn-lg" id="mainSampleBtn">Try Sample Throw</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: INTERACTIVE ZOOM/PAN VIEWER + DISC GOLF BACKHAND STATS -->
+    <section class="results-grid">
+      <div class="card">
+        <div class="canvas-stage" id="viewerStage" aria-label="Interactive throw viewer — drag to pan, zoom in or out">
+          <div class="viewport-pan-layer" id="viewportLayer">
+            <canvas id="throwCanvas" width="1280" height="720"></canvas>
+            <div class="stage-placeholder" id="stagePlaceholder"></div>
+          </div>
+
+          <div class="viewer-hint">Drag to move &bull; Scroll or + / &minus; to zoom</div>
+
+          <div class="status-overlay hidden" id="statusOverlay">
+            <div class="spinner"></div>
+            <div class="status-title" id="statusText">Analyzing throw mechanics...</div>
+          </div>
+        </div>
+
+        <div class="photo-actions">
+          <div class="zoom-controls" role="group" aria-label="Zoom and Pan Controls">
+            <button class="btn" id="zoomOutBtn" title="Zoom Out" aria-label="Zoom Out">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              Zoom Out
+            </button>
+
+            <button class="btn tabular" id="zoomResetBtn" title="Reset Zoom and Center">100%</button>
+
+            <button class="btn" id="zoomInBtn" title="Zoom In" aria-label="Zoom In">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              Zoom In
+            </button>
+          </div>
+
+          <button class="btn btn-toggle active" id="toggleFlightBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17c5-6 9-4 18-11"></path>
+            </svg>
+            <span id="toggleFlightLabel">Flight Line: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Plain-English Disc Golf Mechanics -->
+      <div class="card stats-panel">
+        <div class="score-hero">
+          <div>
+            <div class="eyebrow">Overall Throw Form Score</div>
+            <div class="score-verdict" id="scoreVerdict">Upload a throw to get your form numbers</div>
+            <div class="score-delta" id="scoreDeltaBadge"></div>
+          </div>
+          <div class="score-big tabular">
+            <span id="valScore">--</span><small>/100</small>
+          </div>
+        </div>
+
+        <div class="simple-stats tabular">
+          <div class="stat-row">
+            <div>
+              <div class="stat-name">Reach-Back &amp; Lead Arm</div>
+              <div class="stat-hint" id="hintArm">Straight extension avoids rounding</div>
+            </div>
+            <div class="stat-value" id="valArm">--</div>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <div class="stat-name">Power Pocket</div>
+              <div class="stat-hint" id="hintPocket">90° elbow lead across chest</div>
+            </div>
+            <div class="stat-value" id="valPocket">--</div>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <div class="stat-name">Front Plant-Leg Brace</div>
+              <div class="stat-hint" id="hintBrace">Firm heel brace (160°+ ideal)</div>
+            </div>
+            <div class="stat-value" id="valBrace">--</div>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <div class="stat-name">Hip Hinge &amp; Knee Flex</div>
+              <div class="stat-hint" id="hintPosture">Athletic X-Step balance</div>
+            </div>
+            <div class="stat-value" id="valPosture">--</div>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <div class="stat-name">Pull Line &amp; Release</div>
+              <div class="stat-hint" id="hintRelease">Straight rail &amp; flat nose angle</div>
+            </div>
+            <div class="stat-value" id="valRelease">--</div>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-label">Fieldwork Tip for Your Next Throw</div>
+          <p class="tip-text" id="tipText">
+            Upload a throw photo or tap <strong>Try Sample Throw</strong> to inspect reach-back, rounding, and plant brace.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: IMPROVEMENT OVER TIME (DATA ONLY — ZERO SAVED PHOTOS) -->
+    <section class="card progress-section">
+      <div class="progress-header">
+        <div>
+          <h2 class="section-title">Your Fieldwork Progress Over Time</h2>
+          <p class="section-sub" id="progressSubtitle">Only your throw angles are saved locally so you can track form gains over time.</p>
+        </div>
+        <div class="progress-actions">
+          <button class="btn" id="loadDemoBtn">Load Example Data</button>
+          <button class="btn" id="clearHistoryBtn" style="display:none;">Clear Data</button>
+        </div>
+      </div>
+
+      <div class="gain-pills tabular" id="gainPillsRow" style="display:none;">
+        <div class="gain-pill">
+          <span class="gain-label">Form Score Gain</span>
+          <strong class="gain-val" id="gainScore">--</strong>
+        </div>
+        <div class="gain-pill">
+          <span class="gain-label">Lead-Arm Reach</span>
+          <strong class="gain-val" id="gainArm">--</strong>
+        </div>
+        <div class="gain-pill">
+          <span class="gain-label">Plant-Leg Brace</span>
+          <strong class="gain-val" id="gainBrace">--</strong>
+        </div>
+      </div>
+
+      <div class="chart-box" id="trendChartContainer"></div>
+
+      <div class="data-log-list" id="dataLogList"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>ChainArc &mdash; Standalone Disc Golf Form &amp; Throw Data Tracker</span>
+    <span>Zero photos saved &bull; 100% On-Device Analysis</span>
+  </footer>
+
+  <div class="toast hidden" id="appToast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js?v=1"></script>
+</body>
+</html>

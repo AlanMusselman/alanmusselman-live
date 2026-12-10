@@ -2,7 +2,7 @@
  * SwingArc — Single-Page Controller with Interactive Zoom/Pan & Pure Data-Only Persistence
  */
 
-import { decodeVideoFrames, ingestSwingFiles, analyzeGolfSwing, renderSwingComposite } from './vision-engine.js?v=8';
+import { decodeVideoFrames, ingestSwingFiles, analyzeGolfSwing, renderSwingComposite } from './vision-engine.js?v=9';
 import {
   saveSwingDataRecord,
   getAllSwingRecords,
@@ -10,8 +10,8 @@ import {
   clearAllSwingRecords,
   computeImprovementSummary,
   seedExampleDataHistory
-} from './db.js?v=6';
-import { renderTrendChart } from './charts.js?v=6';
+} from './db.js?v=9';
+import { renderTrendChart } from './charts.js?v=9';
 
 const state = {
   currentAnalysis: null,
@@ -251,9 +251,9 @@ function drawSavedDataBlueprint(metrics, dateStr) {
   ctx.fillText('Generated purely from stored swing metrics (no photo stored)', 64, 102);
 
   ctx.fillStyle = '#f4faf7';
-  ctx.font = '700 22px system-ui, sans-serif';
+  ctx.font = '700 20px system-ui, sans-serif';
   ctx.fillText(
-    `Score: ${metrics.swingScore}/100   |   Head Drift: ${metrics.headDriftIn} in   |   Spine Shift: ${metrics.spineDeltaDeg}°   |   Tempo: ${metrics.tempoRatio}:1`,
+    `Score: ${metrics.swingScore}/100  |  Hip Hinge: ${metrics.hipHingeDeg ?? 35}°  |  Knee Bend: ${metrics.kneeBendDeg ?? 19}°  |  Takeaway: ${metrics.takeawayLabel || 'On-Plane'}  |  Head: ${metrics.headDriftIn} in`,
     64,
     602
   );
@@ -286,34 +286,53 @@ function displayPlainStats(metrics) {
     el('scoreDeltaBadge').textContent = 'Saved as your baseline swing data';
   }
 
-  if (metrics.isSinglePhoto) {
-    el('valHead').textContent = `${metrics.addrSpineDeg}° Tilt`;
-    el('hintHead').textContent = metrics.detectedPoseLabel;
-    el('valBalance').textContent = `${metrics.finishBalancePct}%`;
-    el('hintBalance').textContent =
-      metrics.finishBalancePct >= 85 ? 'Well balanced over feet' : 'Shift weight more centered';
-    el('valPath').textContent = 'Single Photo';
-    el('hintPath').textContent = 'Drop burst photos or video for full arc';
+  const hinge = metrics.hipHingeDeg ?? 35;
+  const knee = metrics.kneeBendDeg ?? 19;
+  const arm = metrics.leadArmDeg ?? 170;
+
+  el('valHinge').textContent = `${hinge}°`;
+  if (metrics.isSinglePhoto && metrics.detectedPoseLabel === 'High Finish') {
+    el('hintHinge').textContent = 'Tall posted finish posture';
   } else {
+    el('hintHinge').textContent =
+      hinge >= 28 && hinge <= 46
+        ? 'Athletic hip bow (30°–45° ideal)'
+        : hinge < 28
+          ? 'Slightly upright — bow more from hips'
+          : 'Deep forward bend';
+  }
+
+  el('valKnee').textContent = `${knee}°`;
+  if (metrics.isSinglePhoto && metrics.detectedPoseLabel === 'High Finish') {
+    el('hintKnee').textContent = 'Posted onto front leg';
+  } else {
+    el('hintKnee').textContent =
+      knee >= 13 && knee <= 28
+        ? 'Soft athletic flex (14°–26° ideal)'
+        : knee < 13
+          ? 'Slightly stiff — soften knees'
+          : 'Deep squat — stand a bit taller';
+  }
+
+  if (metrics.isSinglePhoto) {
+    el('valTakeaway').textContent = `${arm}° Arm`;
+    el('hintTakeaway').textContent = `${metrics.detectedPoseLabel} • ${arm >= 162 ? 'Straight lead arm' : 'Soft elbow'}`;
+    el('valHead').textContent = `${metrics.addrSpineDeg}° Spine`;
+    el('hintHead').textContent = 'Single photo posture check';
+    el('valPath').textContent = `${metrics.finishBalancePct}% Bal`;
+    el('hintPath').textContent = 'Drop burst photos or video for takeaway & tempo';
+  } else {
+    const takeShort = (metrics.takeawayLabel || 'On-Plane Takeaway').replace(' Takeaway', '');
+    el('valTakeaway').textContent = takeShort;
+    el('hintTakeaway').textContent = `Lead arm ${arm}° (${arm >= 162 ? 'straight width' : 'slightly bent'})`;
+
     const steadyWord =
       metrics.headDriftIn <= 1.8 ? 'Very Steady' : metrics.headDriftIn <= 3.0 ? 'Steady' : 'Moved a Bit';
     el('valHead').textContent = `${metrics.headDriftIn} in`;
-    el('hintHead').textContent = `${steadyWord} (under 2.0 in is ideal)`;
+    el('hintHead').textContent = `${steadyWord} (under 2.0 in ideal)`;
 
-    el('valBalance').textContent = `${metrics.finishBalancePct}%`;
-    el('hintBalance').textContent =
-      metrics.spineDeltaDeg <= 3.8
-        ? `Stayed down nicely (${metrics.spineDeltaDeg}° shift)`
-        : `Stood up slightly (${metrics.spineDeltaDeg}° shift)`;
-
-    const pathShort =
-      Math.abs(metrics.planeDiffDeg) <= 3.2
-        ? 'On Plane'
-        : metrics.planeDiffDeg > 0
-          ? 'Slightly Steep'
-          : 'Inside Path';
-    el('valPath').textContent = pathShort;
-    el('hintPath').textContent = `Tempo ${metrics.tempoRatio} : 1 (target 3.0 : 1)`;
+    el('valPath').textContent = `${metrics.tempoRatio} : 1`;
+    el('hintPath').textContent = `Balance ${metrics.finishBalancePct}% • ${Math.abs(metrics.planeDiffDeg) <= 3.2 ? 'On-plane path' : 'Slightly off-plane'}`;
   }
 
   el('tipText').textContent = metrics.coaching?.prescribedDrill || 'Hold your finish balanced for 3 seconds.';
@@ -421,9 +440,10 @@ async function refreshProgressSection() {
           <div class="data-log-metrics">
             <strong style="color:var(--accent-gold-bright);">Swing #${num} &bull; ${dt}</strong>
             <span>Score: <strong>${m.swingScore}/100</strong></span>
-            <span>Head: <strong>${m.isSinglePhoto ? m.addrSpineDeg + '° tilt' : m.headDriftIn + ' in'}</strong></span>
-            <span>Balance: <strong>${m.finishBalancePct}%</strong></span>
-            <span>${m.isSinglePhoto ? m.detectedPoseLabel : 'Tempo: <strong>' + m.tempoRatio + ':1</strong>'}</span>
+            <span>Hinge: <strong>${m.hipHingeDeg ?? 35}°</strong></span>
+            <span>Knee: <strong>${m.kneeBendDeg ?? 19}°</strong></span>
+            <span>Takeaway: <strong>${(m.takeawayLabel || 'On-Plane').replace(' Takeaway', '')}</strong></span>
+            <span>Head: <strong>${m.isSinglePhoto ? m.addrSpineDeg + '°' : m.headDriftIn + ' in'}</strong></span>
           </div>
           <button class="row-delete-btn" data-del-id="${r.id}" aria-label="Delete swing data">Remove</button>
         </div>

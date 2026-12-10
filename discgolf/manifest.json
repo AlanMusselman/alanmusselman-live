@@ -1,0 +1,18 @@
+{
+  "name": "ChainArc — Disc Golf Form & Throw Analyzer",
+  "short_name": "ChainArc",
+  "description": "On-device disc golf backhand form overlay, lead-arm & power-pocket mechanics, and throw data tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#061614",
+  "theme_color": "#09221E",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -660,10 +660,11 @@ async function analyzeSingleGolfPhoto(frame, meta = {}, onStatus = null) {
     }
   }
 
-  // Compute genuine single-frame posture angles from 33 landmarks
+  // Compute genuine single-frame posture angles from 33 landmarks (including Hip Hinge, Knee Bend & Lead Arm!)
   let spineTiltDeg = 34.0;
   let balancePct = 89;
   let detectedPoseLabel = 'Golf Stance';
+  const posture = measurePostureAngles(lm, W, H);
 
   if (lm) {
     const shX = (lm[11].x + lm[12].x) * 0.5 * W;
@@ -679,7 +680,7 @@ async function analyzeSingleGolfPhoto(frame, meta = {}, onStatus = null) {
     if (wristY < shY) {
       detectedPoseLabel = spineTiltDeg < 18 ? 'High Finish' : 'Top of Backswing';
     } else {
-      detectedPoseLabel = 'Address / Impact Posture';
+      detectedPoseLabel = 'Address / Setup Posture';
     }
 
     const bodyH = Math.max(40, ankY - lm[0].y * H);
@@ -690,22 +691,33 @@ async function analyzeSingleGolfPhoto(frame, meta = {}, onStatus = null) {
   const isFinishPose = detectedPoseLabel === 'High Finish';
   const tiltDiff = isFinishPose
     ? Number(Math.max(0, spineTiltDeg - 15).toFixed(1))
-    : Number(Math.abs(spineTiltDeg - 34).toFixed(1));
-  const swingScore = Math.round(Math.max(58, Math.min(96, 95 - tiltDiff * 1.4 - Math.max(0, 92 - balancePct) * 0.4)));
+    : Number(Math.abs(posture.hipHingeDeg - 36).toFixed(1));
+  const kneeDiff = isFinishPose ? 0 : Math.max(0, Math.abs(posture.kneeBendDeg - 20) - 6);
+  const swingScore = Math.round(
+    Math.max(58, Math.min(96, 95 - tiltDiff * 0.9 - kneeDiff * 1.1 - Math.max(0, 92 - balancePct) * 0.35))
+  );
 
-  const goodPosture = tiltDiff <= 5;
-  const tipMsg = isFinishPose
-    ? goodPosture
-      ? 'Great tall, balanced finish facing the target. Drop 3+ burst photos or a short video clip anytime to overlay your full swing arc!'
-      : 'Post tall onto your front foot at the finish so your chest faces straight down the fairway.'
-    : goodPosture
-      ? 'Athletic, balanced golf posture. Drop 3+ burst photos or a short video clip next to measure your full swing arc and tempo!'
-      : 'Bow slightly from your hips at setup (~34° tilt) with soft knees so your arms hang naturally.';
+  let tipMsg = 'Athletic, balanced golf posture. Drop 3+ burst photos or a short video clip next to measure your full takeaway and swing arc!';
+  if (!isFinishPose) {
+    if (posture.hipHingeDeg < 25) {
+      tipMsg = `Add a bit more hip hinge (${posture.hipHingeDeg}° measured vs. 30°–45° target): push your hips back slightly so your arms hang freely.`;
+    } else if (posture.kneeBendDeg > 30) {
+      tipMsg = `Ease up on knee squat (${posture.kneeBendDeg}° measured vs. 14°–26° target): keep knees soft and athletic so your hips can rotate freely.`;
+    } else if (posture.kneeBendDeg < 11) {
+      tipMsg = `Unlock stiff knees (${posture.kneeBendDeg}° measured): add a soft ~18° athletic flex at address for better ground balance.`;
+    }
+  } else {
+    tipMsg = 'Great tall, balanced finish facing the target. Drop 3+ burst photos or a short video clip anytime to check takeaway, hip hinge, and full swing arc!';
+  }
 
   const metrics = {
     isSinglePhoto: true,
     detectedPoseLabel,
     swingScore,
+    hipHingeDeg: posture.hipHingeDeg,
+    kneeBendDeg: posture.kneeBendDeg,
+    leadArmDeg: posture.leadArmDeg,
+    takeawayLabel: detectedPoseLabel,
     tempoRatio: 3.0,
     backswingMs: 810,
     downswingMs: 270,
@@ -714,12 +726,12 @@ async function analyzeSingleGolfPhoto(frame, meta = {}, onStatus = null) {
     impSpineDeg: spineTiltDeg,
     spineDeltaDeg: tiltDiff,
     planeDiffDeg: 0.0,
-    planeLabel: `${detectedPoseLabel} (${spineTiltDeg}° Spine Tilt)`,
+    planeLabel: `${detectedPoseLabel} (${posture.hipHingeDeg}° Hip Hinge)`,
     finishBalancePct: balancePct,
     coaching: {
-      topStrength: `Balanced ${detectedPoseLabel.toLowerCase()} (${balancePct}% centered over feet).`,
-      priorityTitle: goodPosture ? 'Solid Posture & Balance' : 'Refine Spine Posture',
-      priorityDetail: `Measured ${spineTiltDeg}° spine angle.`,
+      topStrength: `Balanced ${detectedPoseLabel.toLowerCase()} (${posture.hipHingeDeg}° hip hinge, ${posture.kneeBendDeg}° knee flex).`,
+      priorityTitle: tiltDiff <= 8 ? 'Solid Setup Angles' : 'Dial In Hip Hinge & Knee Flex',
+      priorityDetail: `Hip hinge ${posture.hipHingeDeg}°, knee bend ${posture.kneeBendDeg}°, lead arm ${posture.leadArmDeg}°.`,
       prescribedDrill: tipMsg
     }
   };
@@ -734,6 +746,46 @@ async function analyzeSingleGolfPhoto(frame, meta = {}, onStatus = null) {
     phases: { address: 0, midBack: 0, topBack: 0, impact: 0, release: 0, finish: 0 },
     metrics
   };
+}
+
+function jointAngle2D(a, b, c, W, H) {
+  if (!a || !b || !c) return null;
+  const ux = (a.x - b.x) * W;
+  const uy = (a.y - b.y) * H;
+  const vx = (c.x - b.x) * W;
+  const vy = (c.y - b.y) * H;
+  const mag = Math.hypot(ux, uy) * Math.hypot(vx, vy);
+  if (mag < 1e-4) return null;
+  const cosA = Math.max(-1, Math.min(1, (ux * vx + uy * vy) / mag));
+  return (Math.acos(cosA) * 180) / Math.PI;
+}
+
+function measurePostureAngles(lm, W, H) {
+  if (!lm) {
+    return { hipHingeDeg: 35, kneeBendDeg: 19, leadArmDeg: 171 };
+  }
+  // Pick side with higher landmark visibility (or midpoint) for clean down-the-line / profile joint angles
+  const visL = (lm[11]?.visibility || 0.5) + (lm[23]?.visibility || 0.5) + (lm[25]?.visibility || 0.5);
+  const visR = (lm[12]?.visibility || 0.5) + (lm[24]?.visibility || 0.5) + (lm[26]?.visibility || 0.5);
+  const useLeft = visL >= visR;
+
+  const sh = useLeft ? lm[11] : lm[12];
+  const hp = useLeft ? lm[23] : lm[24];
+  const kn = useLeft ? lm[25] : lm[26];
+  const ak = useLeft ? lm[27] : lm[28];
+
+  const hipInterior = jointAngle2D(sh, hp, kn, W, H);
+  const kneeInterior = jointAngle2D(hp, kn, ak, W, H);
+
+  const hipHingeDeg = hipInterior !== null ? Math.round(Math.max(4, Math.min(72, 180 - hipInterior))) : 35;
+  const kneeBendDeg = kneeInterior !== null ? Math.round(Math.max(3, Math.min(58, 180 - kneeInterior))) : 19;
+
+  // Lead arm straightness: take straighter extended arm across left/right (handles RH & LH golfers automatically)
+  const armL = jointAngle2D(lm[11], lm[13], lm[15], W, H) || 168;
+  const armR = jointAngle2D(lm[12], lm[14], lm[16], W, H) || 168;
+  const leadArmDeg = Math.round(Math.max(110, Math.min(180, Math.max(armL, armR))));
+
+  return { hipHingeDeg, kneeBendDeg, leadArmDeg };
 }
 
 function getWristCenter(lm, W, H) {
@@ -1113,15 +1165,47 @@ function calculateBiomechanics(phases, landmarks2D, landmarks3D, clubTips, ballP
     finishBalancePct = Math.round(Math.max(68, Math.min(98, 97 - Math.max(0, stackErrIn - 2.0) * 2.2)));
   }
 
-  // Balanced Golf Swing Score (0 - 100 scale: solid recreational swings 74-84, scratch/Tour 85-96)
-  const tempoPenalty = Math.min(11, Math.abs(tempoRatio - 3.0) * 6.5);
-  const headPenalty = Math.min(12, Math.max(0, headDriftIn - 1.5) * 3.0);
-  const spinePenalty = Math.min(12, Math.max(0, spineDeltaDeg - 2.0) * 1.8);
-  const planePenalty = Math.min(11, Math.max(0, Math.abs(planeDiffDeg) - 2.2) * 1.8);
-  const balPenalty = Math.max(0, (94 - finishBalancePct) * 0.25);
+  // 6. Setup Hip Hinge, Knee Bend, P2 Takeaway Path & Lead-Arm Straightness (from user feedback!)
+  const addrPosture = measurePostureAngles(lmAddr, W, H);
+  const midPosture = measurePostureAngles(landmarks2D[phases.midBack] || lmTop, W, H);
+  const topPosture = measurePostureAngles(lmTop, W, H);
+
+  const hipHingeDeg = addrPosture.hipHingeDeg;
+  const kneeBendDeg = addrPosture.kneeBendDeg;
+  const leadArmDeg = Math.round((midPosture.leadArmDeg * 0.6 + topPosture.leadArmDeg * 0.4));
+
+  // Takeaway check at P2 (early move away from address between P1 and P3)
+  const takeawayIdx = Math.min(phases.midBack, Math.max(phases.address + 1, Math.round(phases.address * 0.55 + phases.midBack * 0.45)));
+  const lmTake = landmarks2D[takeawayIdx];
+  let takeawayLabel = 'One-Piece On-Plane';
+  let takeawayDeltaDeg = 0.0;
+  if (lmAddr && lmTake) {
+    const w0 = getWristCenter(lmAddr, W, H);
+    const w2 = getWristCenter(lmTake, W, H);
+    const bPt = ballPos || { x: W * 0.44, y: H * 0.62 };
+    const idealAng = (Math.atan2(bPt.y - w0.y, bPt.x - w0.x) * 180) / Math.PI;
+    const takeAng = (Math.atan2(w0.y - w2.y, Math.max(6, Math.abs(w0.x - w2.x))) * 180) / Math.PI;
+    takeawayDeltaDeg = Number((takeAng - Math.abs(idealAng) * 0.65).toFixed(1));
+    if (takeawayDeltaDeg < -14) {
+      takeawayLabel = 'Inside Takeaway';
+    } else if (takeawayDeltaDeg > 16) {
+      takeawayLabel = 'Steep Outside Lift';
+    } else {
+      takeawayLabel = 'On-Plane Takeaway';
+    }
+  }
+
+  // Balanced Golf Swing Score (0 - 100 scale)
+  const tempoPenalty = Math.min(10, Math.abs(tempoRatio - 3.0) * 5.8);
+  const headPenalty = Math.min(10, Math.max(0, headDriftIn - 1.5) * 2.8);
+  const spinePenalty = Math.min(10, Math.max(0, spineDeltaDeg - 2.0) * 1.6);
+  const planePenalty = Math.min(9, Math.max(0, Math.abs(planeDiffDeg) - 2.4) * 1.6);
+  const hingePenalty = Math.min(7, Math.max(0, Math.abs(hipHingeDeg - 36) - 9) * 0.7);
+  const kneePenalty = Math.min(6, Math.max(0, Math.abs(kneeBendDeg - 20) - 7) * 0.7);
+  const balPenalty = Math.max(0, (94 - finishBalancePct) * 0.22);
 
   const swingScore = Math.round(
-    Math.max(55, Math.min(97, 96 - tempoPenalty - headPenalty - spinePenalty - planePenalty - balPenalty))
+    Math.max(56, Math.min(97, 96 - tempoPenalty - headPenalty - spinePenalty - planePenalty - hingePenalty - kneePenalty - balPenalty))
   );
 
   const planeLabel =
@@ -1133,6 +1217,10 @@ function calculateBiomechanics(phases, landmarks2D, landmarks3D, clubTips, ballP
 
   const coaching = buildCoachingPrescription({
     swingScore,
+    hipHingeDeg,
+    kneeBendDeg,
+    leadArmDeg,
+    takeawayLabel,
     tempoRatio,
     headDriftIn,
     spineDeltaDeg,
@@ -1143,6 +1231,10 @@ function calculateBiomechanics(phases, landmarks2D, landmarks3D, clubTips, ballP
 
   return {
     swingScore,
+    hipHingeDeg,
+    kneeBendDeg,
+    leadArmDeg,
+    takeawayLabel,
     tempoRatio,
     backswingMs: Math.round(backswingSec * 1000),
     downswingMs: Math.round(downswingSec * 1000),
@@ -1202,6 +1294,44 @@ function buildCoachingPrescription(m) {
       title: m.planeDiffDeg > 0 ? 'Shallow Transition Inside the Slot' : 'Neutralize Excess Under-Plane Drop',
       detail: `Downswing plane measured ${m.planeDiffDeg > 0 ? '+' : ''}${m.planeDiffDeg}° relative to backswing plane.`,
       drill: 'Split-Grip Headcover Gate Drill: Place a headcover 6" outside and behind the ball to groove an inside delivery arc.'
+    });
+  }
+
+  if (m.hipHingeDeg >= 28 && m.hipHingeDeg <= 46) {
+    strengths.push(`Athletic ${m.hipHingeDeg}° hip hinge at setup creates room for clean rotation.`);
+  } else {
+    priorities.push({
+      severity: Math.abs((m.hipHingeDeg || 35) - 36) * 0.85,
+      title: (m.hipHingeDeg || 35) < 28 ? 'Increase Setup Hip Hinge' : 'Soften Excess Forward Bend',
+      detail: `Measured ${m.hipHingeDeg}° hip hinge (ideal athletic range is 30°–45°).`,
+      drill: 'Club-Across-Hips Hinge Drill: Hold a club across your hip joints and bow forward until your arms hang vertically under your shoulders.'
+    });
+  }
+
+  if (m.kneeBendDeg >= 13 && m.kneeBendDeg <= 28) {
+    strengths.push(`Balanced ${m.kneeBendDeg}° athletic knee flex unlocks hip turn.`);
+  } else {
+    priorities.push({
+      severity: Math.abs((m.kneeBendDeg || 19) - 20) * 0.9,
+      title: (m.kneeBendDeg || 19) > 28 ? 'Reduce Deep Knee Squat' : 'Add Soft Athletic Knee Flex',
+      detail: `Measured ${m.kneeBendDeg}° knee bend (ideal is 14°–26°).`,
+      drill: 'Athletic Guard Stance Drill: Stand tall, hinge from the hips first, then soften your knees just enough to feel balanced over the balls of your feet.'
+    });
+  }
+
+  if (m.takeawayLabel && m.takeawayLabel !== 'On-Plane Takeaway') {
+    priorities.push({
+      severity: 5.8,
+      title: m.takeawayLabel === 'Inside Takeaway' ? 'Keep Takeaway Clubhead Outside Hands' : 'Smooth One-Piece Takeaway',
+      detail: `Detected ${m.takeawayLabel.toLowerCase()} with ${m.leadArmDeg}° lead-arm extension.`,
+      drill: 'Tee-in-Butt-of-Grip One-Piece Drill: Turn your chest and hands together for the first 2 feet so the club stays right in front of your sternum.'
+    });
+  } else if (m.leadArmDeg && m.leadArmDeg < 154) {
+    priorities.push({
+      severity: (160 - m.leadArmDeg) * 0.45,
+      title: 'Keep Lead Arm Wider on Backswing',
+      detail: `Lead arm bent to ${m.leadArmDeg}° (aim for 162°–178° width).`,
+      drill: 'Wide-Arc Towel Drill: Feel your lead hand push gently away from your chest during takeaway to maintain swing width.'
     });
   }
 
@@ -1617,6 +1747,10 @@ function drawSinglePhotoPostureGuide(ctx, lm, W, H, metrics) {
   ctx.fillText(metrics.detectedPoseLabel.toUpperCase(), pad + 14 * s, pad + 24 * s);
   ctx.fillStyle = '#F0FDF4';
   ctx.font = `500 ${Math.round(13 * s)}px system-ui, sans-serif`;
-  ctx.fillText(`Spine Angle: ${metrics.addrSpineDeg}°  •  Balance: ${metrics.finishBalancePct}%`, pad + 14 * s, pad + 44 * s);
+  ctx.fillText(
+    `Hip Hinge: ${metrics.hipHingeDeg}°  •  Knee Bend: ${metrics.kneeBendDeg}°  •  Arm: ${metrics.leadArmDeg}°`,
+    pad + 14 * s,
+    pad + 44 * s
+  );
   ctx.restore();
 }
