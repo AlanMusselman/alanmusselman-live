@@ -2694,17 +2694,57 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
       }
 
       // =====================================================================
-      // 2. 5 RANDOMIZED 11.2S 3-ACT 3D INTRO ANIMATIONS -> CLEAR SPLINE FLIGHT
+      // 2. AUTOMATIC HOLIDAY 3D SCULPTURE TRANSFORMER + 5 RANDOMIZED INTROS
+      //    - Merry Christmas (Dec 15 – Dec 26, or ?holiday=christmas)
+      //    - Happy New Year  (Dec 29 – Jan 4,  or ?holiday=newyear)
+      //    - Happy Halloween (Oct 24 – Nov 1,  or ?holiday=halloween)
       // =====================================================================
+      var nowDate = new Date();
+      var curMonth = nowDate.getMonth(); // 0 = Jan, 9 = Oct, 10 = Nov, 11 = Dec
+      var curDay = nowDate.getDate();
+      var curYear = nowDate.getFullYear();
+      var nyTargetYear = (curMonth === 11 && curDay >= 27) ? (curYear + 1) : curYear;
+
+      function detectActiveHoliday() {
+        try {
+          var params = new URLSearchParams(window.location.search || '');
+          var forced = (params.get('holiday') || '').toLowerCase().trim();
+          if (forced === 'christmas' || forced === 'xmas') return 'christmas';
+          if (forced === 'newyear' || forced === 'nye' || forced === 'ny') return 'newyear';
+          if (forced === 'halloween' || forced === 'spooky') return 'halloween';
+          if (forced === 'none' || forced === 'normal' || forced === 'off') return null;
+        } catch (e) {}
+
+        // Halloween Window: Oct 24 – Nov 1
+        if ((curMonth === 9 && curDay >= 24) || (curMonth === 10 && curDay === 1)) {
+          return 'halloween';
+        }
+        // Merry Christmas Window: Dec 15 – Dec 26
+        if (curMonth === 11 && curDay >= 15 && curDay <= 26) {
+          return 'christmas';
+        }
+        // Happy New Year Window: Dec 29 – Jan 4
+        if ((curMonth === 11 && curDay >= 29) || (curMonth === 0 && curDay <= 4)) {
+          return 'newyear';
+        }
+        return null;
+      }
+
+      var activeHolidayKey = detectActiveHoliday();
+
       var INTRO_PRESETS = [
+        // ---------------- 0..4: YEAR-ROUND RANDOMIZED 3D INTROS ----------------
         {
           id: 0,
+          rigKey: 'singularity',
+          holiday: null,
           code: '01/05',
-          name: 'Chronos Singularity',
+          name: 'Chronos Horizon',
           tag: 'Interactive 3D Event-Horizon Chamber',
           palette: 0.0,
+          lightA: 0xffb85c,
+          lightB: 0x38bdf8,
           dur: 11.2,
-          // Waypoints relative to sculpture at (0, 2.2, -3.0); P0 & P5 dynamically locked to start/end!
           camPts: [
             [19.5, 8.2, 21.0],
             [-15.5, -2.6, 11.5],
@@ -2719,17 +2759,21 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
           ],
           rollAmp: 0.24,
           acts: [
-            ['SEQUENCE 01 // GRAVITATIONAL LENS', 'Where Sound Bends Light', 'orbiting the relativistic photon ring'],
+            ['SEQUENCE 01 // GRAVITATIONAL LENS', 'Where Sound Bends Light', 'orbiting the relativistic photon horizon'],
             ['ACT II // PERIHELION SKIM', '558 Ray-Traced Worlds', 'driven locally by four neural audio stems'],
-            ['ACT III // HORIZON SLINGSHOT', 'Breaching the Singularity', 'entering the unobstructed spectrogram canyon']
+            ['ACT III // HORIZON SLINGSHOT', 'Breaching the Threshold', 'entering the unobstructed spectrogram canyon']
           ]
         },
         {
           id: 1,
+          rigKey: 'tesseract',
+          holiday: null,
           code: '02/05',
           name: 'Tesseract Hypercube',
           tag: '4D Folding Quantum Monolith',
           palette: 1.0,
+          lightA: 0xf5b256,
+          lightB: 0xc084fc,
           dur: 11.2,
           camPts: [
             [-2.5, -12.5, 24.0],
@@ -2752,10 +2796,14 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         },
         {
           id: 2,
+          rigKey: 'helix',
+          holiday: null,
           code: '03/05',
           name: 'Bio-Acoustic Helix',
           tag: 'Twin Counter-Spiraling Harmonic Strands',
           palette: 2.0,
+          lightA: 0x34d399,
+          lightB: 0xf5b256,
           dur: 11.4,
           camPts: [
             [22.0, 3.0, 22.0],
@@ -2778,10 +2826,14 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         },
         {
           id: 3,
+          rigKey: 'obelisks',
+          holiday: null,
           code: '04/05',
-          name: 'Celestial Astrolabe',
-          tag: 'Six-Axis Dyson Armillary Engine',
+          name: 'Split Obsidian Monoliths',
+          tag: 'Tectonic Cantilevered Light Cathedral',
           palette: 3.0,
+          lightA: 0xf5b256,
+          lightB: 0x38bdf8,
           dur: 11.2,
           camPts: [
             [3.5, 19.5, 19.0],
@@ -2797,17 +2849,21 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
           ],
           rollAmp: -0.22,
           acts: [
-            ['SEQUENCE 04 // CELESTIAL ASTROLABE', 'Clockwork Across Star Systems', 'descending from the polar laser zenith'],
-            ['ACT II // GIMBAL PRECESSION', 'Real-Time 60fps Choreography', 'six interlocking polygonal Dyson rings'],
-            ['ACT III // EQUATORIAL CATAPULT', 'Horizon Vector Acquired', 'descending to the flight corridor']
+            ['SEQUENCE 04 // TECTONIC MONOLITHS', 'Sheared Obsidian & Plasma Mist', 'counter-sliding brutalist sky pillars'],
+            ['ACT II // CANTILEVER PASS', 'Real-Time 60fps Choreography', 'scrub ray-traced stages in under 2.5 seconds'],
+            ['ACT III // HORIZON CATAPULT', 'Corridor Vector Acquired', 'descending to the flight deck']
           ]
         },
         {
           id: 4,
+          rigKey: 'accelerator',
+          holiday: null,
           code: '05/05',
           name: 'Monolith Accelerator',
           tag: 'Seven-Gate Railgun Stargate Corridor',
           palette: 4.0,
+          lightA: 0xf97316,
+          lightB: 0x38bdf8,
           dur: 11.0,
           camPts: [
             [0.0, -3.0, 31.0],
@@ -2827,15 +2883,118 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
             ['ACT II // SUPERSONIC SLALOM', '128-Bin GPU Vertex Waves', 'banking through seven pulsing railgun gates'],
             ['ACT III // FULL AFTERBURNER', 'Accelerator Sequence Complete', 'entering Alan Musselman studio']
           ]
+        },
+
+        // ---------------- 5..7: AUTOMATIC HOLIDAY 3D SCULPTURES ----------------
+        {
+          id: 5,
+          rigKey: 'christmas',
+          holiday: 'christmas',
+          code: 'HOLIDAY',
+          name: 'Merry Christmas',
+          tag: 'Merry Christmas • Crystalline Solstice Pine & Star',
+          palette: 5.0,
+          lightA: 0xffd166,
+          lightB: 0x10b981,
+          dur: 11.6,
+          camPts: [
+            [-16.5, -1.8, 23.0],
+            [17.5, 3.2, 13.5],
+            [-6.5, 7.6, 4.5],
+            [0.0, 1.8, 9.8]
+          ],
+          lookPts: [
+            [0.0, 3.6, -3.0],
+            [0.0, 4.8, -3.0],
+            [0.0, 7.6, -3.2],
+            [0.0, 0.9, -15.5]
+          ],
+          rollAmp: 0.20,
+          acts: [
+            ['HOLIDAY EDITION // WINTER SOLSTICE', 'Merry Christmas', 'spiraling up the crystalline emerald pine & falling snow'],
+            ['ACT II // BETHLEHEM STARZENITH', 'Light Across the Winter Dark', 'ruby & gold diamond ornaments in ray-traced bloom'],
+            ['ACT III // SOLSTICE SLINGSHOT', 'Peace, Wonder & New Worlds', 'gliding into the holiday soundstage']
+          ]
+        },
+        {
+          id: 6,
+          rigKey: 'newyear',
+          holiday: 'newyear',
+          code: 'NEW YEAR',
+          name: 'Happy New Year ' + nyTargetYear,
+          tag: 'Happy New Year ' + nyTargetYear + ' • 3D Monolith & Sky Fireworks',
+          palette: 6.0,
+          lightA: 0xffe082,
+          lightB: 0x38bdf8,
+          dur: 11.6,
+          camPts: [
+            [-19.0, 2.0, 24.0],
+            [18.0, 7.5, 14.0],
+            [-5.0, 4.8, 4.8],
+            [0.0, 1.6, 9.5]
+          ],
+          lookPts: [
+            [0.0, 3.6, -3.0],
+            [0.0, 4.5, -3.0],
+            [0.0, 3.8, -4.5],
+            [0.0, 0.9, -15.5]
+          ],
+          rollAmp: -0.24,
+          acts: [
+            ['MIDNIGHT EDITION // IGNITION ' + nyTargetYear, 'Happy New Year ' + nyTargetYear, 'chrysanthemum starburst fireworks over the 3D year monolith'],
+            ['ACT II // CHAMPAGNE SUPERNOVA', 'New Horizons & Bold Machines', '365 days of ray-traced sound, books & flight'],
+            ['ACT III // FULL THRUST INTO ' + nyTargetYear, 'Welcome to the New Year', 'launching straight into the open spline']
+          ]
+        },
+        {
+          id: 7,
+          rigKey: 'halloween',
+          holiday: 'halloween',
+          code: 'HALLOWEEN',
+          name: 'Happy Halloween',
+          tag: 'Happy Halloween • Carved 3D Jack-O’-Lantern & Bat Vortex',
+          palette: 7.0,
+          lightA: 0xff6b1a,
+          lightB: 0xa855f7,
+          dur: 11.5,
+          camPts: [
+            [-15.0, -2.8, 22.5],
+            [17.0, 4.8, 12.5],
+            [-7.5, 3.4, 3.8],
+            [0.0, 1.6, 9.5]
+          ],
+          lookPts: [
+            [0.0, 3.5, -3.0],
+            [0.0, 3.8, -3.0],
+            [0.0, 3.4, -4.2],
+            [0.0, 0.8, -15.5]
+          ],
+          rollAmp: 0.27,
+          acts: [
+            ['OCTOBER EDITION // PHANTOM VEIL', 'Happy Halloween', 'prowling beneath the blazing 3D carved Jack-O’-Lantern'],
+            ['ACT II // ORIGAMI BAT VORTEX', 'Ember Fire & Ultraviolet Mist', 'fourteen geometric bats spiraling through dark space'],
+            ['ACT III // MIDNIGHT BREACH', 'Crossing the Haunted Horizon', 'entering the nocturnal canyon']
+          ]
         }
       ];
 
-      // Randomize intro on every page load (guaranteed different from previous load!)
-      var prevIntroIdx = -1;
-      try { prevIntroIdx = parseInt(sessionStorage.getItem('am_prev_intro') || '-1', 10); } catch (e) {}
-      var introCandidates = [0, 1, 2, 3, 4].filter(function (i) { return i !== prevIntroIdx; });
-      var activeIntroIdx = introCandidates[Math.floor(Math.random() * introCandidates.length)];
-      try { sessionStorage.setItem('am_prev_intro', String(activeIntroIdx)); } catch (e) {}
+      // Select active intro on load:
+      // - If today is a Holiday (or ?holiday=... is passed), transform immediately into that Holiday's 3D Sculpture!
+      // - Otherwise, randomize across the 5 year-round 3D Intros (0..4) without back-to-back repeats.
+      var activeIntroIdx = 0;
+      if (activeHolidayKey === 'christmas') {
+        activeIntroIdx = 5;
+      } else if (activeHolidayKey === 'newyear') {
+        activeIntroIdx = 6;
+      } else if (activeHolidayKey === 'halloween') {
+        activeIntroIdx = 7;
+      } else {
+        var prevIntroIdx = -1;
+        try { prevIntroIdx = parseInt(sessionStorage.getItem('am_prev_intro') || '-1', 10); } catch (e) {}
+        var introCandidates = [0, 1, 2, 3, 4].filter(function (i) { return i !== prevIntroIdx; });
+        activeIntroIdx = introCandidates[Math.floor(Math.random() * introCandidates.length)];
+        try { sessionStorage.setItem('am_prev_intro', String(activeIntroIdx)); } catch (e) {}
+      }
 
       var expState = 'PROLOGUE';
       var ovStart = 0;
@@ -2905,8 +3064,11 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
 
       if (prologueIntroBtn) {
         prologueIntroBtn.addEventListener('click', function () {
+          // Cycle across all 8 sculptures (5 standard + Christmas + New Year + Halloween) so any sculpture can be previewed live!
           activeIntroIdx = (activeIntroIdx + 1) % INTRO_PRESETS.length;
-          try { sessionStorage.setItem('am_prev_intro', String(activeIntroIdx)); } catch (e) {}
+          if (activeIntroIdx < 5) {
+            try { sessionStorage.setItem('am_prev_intro', String(activeIntroIdx)); } catch (e) {}
+          }
           supernovaShock = 0.65;
           syncIntroPresetUI();
         });
@@ -3213,13 +3375,14 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
       scene.add(keyCyanLight);
 
       // =====================================================================
-      // 5. FIVE RANDOMIZED 3D INTRO SCULPTURES (LIFTED ABOVE TEXT + CLEAN DISSOLVE)
-      //    Rig 0: Chronos Singularity   | Rig 1: 4D Tesseract Hypercube
-      //    Rig 2: Bio-Acoustic Helix    | Rig 3: Celestial Dyson Astrolabe
-      //    Rig 4: 7-Gate Monolith Railgun
+      // 5. FIVE STANDARD 3D SCULPTURES + THREE HOLIDAY 3D SCULPTURES
+      //    0: Chronos Horizon          | 1: 4D Tesseract Hypercube
+      //    2: Bio-Acoustic Helix       | 3: Split Obsidian Monoliths
+      //    4: 7-Gate Monolith Railgun  | 5: MERRY CHRISTMAS (3D Pine Tree, Bethlehem Star, Ornaments, Gifts & Snow)
+      //    6: HAPPY NEW YEAR (3D Year Monolith, 4-Shell 3D Starburst Fireworks & Champagne Sparks)
+      //    7: HAPPY HALLOWEEN (3D Faceted Carved Jack-O'-Lantern, Inner Hellfire & 14 Flapping Origami Bats)
       // =====================================================================
       var singularityGroup = new THREE.Group();
-      // Lifted to y = 2.2 so Prologue & Lower-Third Overture titles have 100% clear dark sky below!
       singularityGroup.position.set(0, 2.2, -3.0);
       scene.add(singularityGroup);
 
@@ -3282,7 +3445,10 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         '  if (uPalette > 0.5 && uPalette < 1.5) { cA = vec3(1.55, 0.52, 2.05); cB = vec3(1.95, 1.48, 0.62); }',
         '  else if (uPalette >= 1.5 && uPalette < 2.5) { cA = vec3(0.26, 1.85, 1.42); cB = vec3(1.85, 1.24, 0.44); }',
         '  else if (uPalette >= 2.5 && uPalette < 3.5) { cA = vec3(2.05, 1.28, 0.34); cB = vec3(0.52, 1.65, 2.20); }',
-        '  else if (uPalette >= 3.5) { cA = vec3(1.95, 0.58, 0.36); cB = vec3(0.34, 1.62, 2.15); }',
+        '  else if (uPalette >= 3.5 && uPalette < 4.5) { cA = vec3(1.95, 0.58, 0.36); cB = vec3(0.34, 1.62, 2.15); }',
+        '  else if (uPalette >= 4.5 && uPalette < 5.5) { cA = vec3(2.15, 1.55, 0.42); cB = vec3(0.18, 1.85, 1.05); }',
+        '  else if (uPalette >= 5.5 && uPalette < 6.5) { cA = vec3(2.20, 1.75, 0.68); cB = vec3(0.45, 1.75, 2.25); }',
+        '  else if (uPalette >= 6.5) { cA = vec3(2.35, 0.78, 0.14); cB = vec3(1.45, 0.35, 2.15); }',
         '  float band = smoothstep(-0.28, 0.46, vEnergy);',
         '  vec3 plasma = mix(cB, cA, band);',
         '  vec3 col = mix(obsidian, plasma, clamp(fresnel * 1.12 + band * 0.32, 0.0, 1.0));',
@@ -3302,16 +3468,36 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
       var introRigs = [];
       var dynamicFadeMats = [];
 
-      function makeEdgeMat(hex, baseOp) {
-        var m = new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: baseOp });
+      function regFadeMat(m, baseOp) {
+        m.transparent = true;
         m.userData = { baseOp: baseOp };
         dynamicFadeMats.push(m);
         return m;
       }
 
-      // ---------------- RIG 0: CHRONOS SINGULARITY ----------------
+      function makeEdgeMat(hex, baseOp) {
+        return regFadeMat(new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: baseOp }), baseOp);
+      }
+
+      function makeSolidMat(opts, baseOp) {
+        opts.transparent = true;
+        opts.opacity = baseOp;
+        return regFadeMat(new THREE.MeshStandardMaterial(opts), baseOp);
+      }
+
+      function makeEmissiveBasic(hex, baseOp, additive) {
+        return regFadeMat(new THREE.MeshBasicMaterial({
+          color: hex,
+          transparent: true,
+          opacity: baseOp,
+          blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+          depthWrite: !additive
+        }), baseOp);
+      }
+
+      // ---------------- RIG 0: CHRONOS HORIZON (Tectonic Shear Plates + Plasma Disk) ----------------
       var rig0 = new THREE.Group();
-      var coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(2.3, 40), coreMatShared);
+      var coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(2.25, 40), coreMatShared);
       rig0.add(coreMesh);
 
       var diskMat = new THREE.ShaderMaterial({
@@ -3352,19 +3538,20 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         ].join('\n')
       });
       var accretionDisk = new THREE.Mesh(new THREE.PlaneGeometry(14.2, 14.2), diskMat);
-      accretionDisk.rotation.x = 1.22;
-      accretionDisk.rotation.y = -0.24;
+      accretionDisk.rotation.x = 1.24;
+      accretionDisk.rotation.y = -0.22;
       rig0.add(accretionDisk);
 
-      var gyroFrames = [];
-      [5.1, 6.4, 7.8].forEach(function (sz, idx) {
-        var seg = new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.BoxGeometry(sz, sz, 0.08)),
-          makeEdgeMat(idx % 2 === 0 ? 0xffc670 : 0x4cc9f0, 0.68 - idx * 0.13)
+      // Cantilevered horizontal shear horizon wings (zero spinning rings around orb!)
+      var shearWings = [];
+      [-1, 1].forEach(function (side, idx) {
+        var wing = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(4.6, 0.14, 1.8)),
+          makeEdgeMat(idx === 0 ? 0xffc670 : 0x4cc9f0, 0.66)
         );
-        seg.rotation.z = idx * (Math.PI / 8);
-        rig0.add(seg);
-        gyroFrames.push(seg);
+        wing.position.set(side * 5.6, side * 0.35, 0);
+        rig0.add(wing);
+        shearWings.push({ mesh: wing, side: side });
       });
       singularityGroup.add(rig0);
       introRigs.push(rig0);
@@ -3383,7 +3570,6 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         rig1.add(cubeSeg);
         tessCubes.push(cubeSeg);
       });
-      // 8 4D diagonal hypercube struts linking inner & outer vertices
       var strutVerts = [];
       [-1, 1].forEach(function (sx) {
         [-1, 1].forEach(function (sy) {
@@ -3421,9 +3607,7 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
           strandAVerts.push(ax0, ay0, hz0, Math.cos(ha1) * hr1, Math.sin(ha1) * hr1, hz1);
           strandBVerts.push(bx0, by0, hz0, Math.cos(ha1 + Math.PI) * hr1, Math.sin(ha1 + Math.PI) * hr1, hz1);
         }
-        if (hs % 2 === 0) {
-          rungVerts.push(ax0, ay0, hz0, bx0, by0, hz0);
-        }
+        if (hs % 2 === 0) rungVerts.push(ax0, ay0, hz0, bx0, by0, hz0);
       }
       var sAGeo = new THREE.BufferGeometry();
       sAGeo.setAttribute('position', new THREE.Float32BufferAttribute(strandAVerts, 3));
@@ -3440,26 +3624,26 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
       singularityGroup.add(rig2);
       introRigs.push(rig2);
 
-      // ---------------- RIG 3: CELESTIAL DYSON ASTROLABE ----------------
+      // ---------------- RIG 3: SPLIT OBSIDIAN MONOLITHS (Tectonic Cantilevered Slabs) ----------------
       var rig3 = new THREE.Group();
-      var astroCore = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 24), coreMatShared);
-      rig3.add(astroCore);
-      var astroGimbals = [];
-      [3.3, 4.4, 5.6, 6.9, 8.3, 9.8].forEach(function (rad, idx) {
-        // Sharp 12-sided architectural gimbal ring (zero smooth rounded circles!)
-        var cylEdges = new THREE.EdgesGeometry(new THREE.CylinderGeometry(rad, rad, 0.16 + (idx % 2) * 0.14, 12, 1, true));
-        var gSeg = new THREE.LineSegments(
-          cylEdges,
-          makeEdgeMat(idx % 2 === 0 ? 0xf5b256 : 0x38bdf8, 0.78 - idx * 0.08)
-        );
-        gSeg.rotation.x = 0.35 * idx;
-        gSeg.rotation.z = 0.52 * idx;
-        rig3.add(gSeg);
-        astroGimbals.push(gSeg);
+      var obeliskSlabs = [];
+      var slabMatDark = makeSolidMat({ color: 0x070b14, emissive: 0x0f172a, roughness: 0.22, metalness: 0.88, flatShading: true }, 0.94);
+      [-3.8, -1.6, 1.6, 3.8].forEach(function (xPos, idx) {
+        var hSlab = idx === 1 || idx === 2 ? 9.2 : 6.4;
+        var wSlab = idx === 1 || idx === 2 ? 1.55 : 1.15;
+        var slabWrap = new THREE.Group();
+        slabWrap.position.set(xPos, 0, (idx % 2 === 0 ? -0.8 : 0.8));
+        slabWrap.add(new THREE.Mesh(new THREE.BoxGeometry(wSlab, hSlab, 1.35), slabMatDark));
+        slabWrap.add(new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(wSlab + 0.06, hSlab + 0.06, 1.41)),
+          makeEdgeMat(idx % 2 === 0 ? 0xf5b256 : 0x38bdf8, 0.82)
+        ));
+        rig3.add(slabWrap);
+        obeliskSlabs.push({ group: slabWrap, baseX: xPos, idx: idx });
       });
-      var spireGeo = new THREE.BufferGeometry();
-      spireGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, -11.5, 0, 0, 11.5, 0, -10.5, 0, 0, 10.5, 0, 0], 3));
-      rig3.add(new THREE.LineSegments(spireGeo, makeEdgeMat(0xf7f3eb, 0.42)));
+      // Vertical central plasma ribbon curtain between the twin inner monoliths (zero central sphere!)
+      var curtainMesh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 8.6, 2.2), coreMatShared);
+      rig3.add(curtainMesh);
       singularityGroup.add(rig3);
       introRigs.push(rig3);
 
@@ -3485,8 +3669,456 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
       singularityGroup.add(rig4);
       introRigs.push(rig4);
 
+      // =====================================================================
+      // HOLIDAY RIG 5: MERRY CHRISTMAS
+      // 7-Tier Crystalline Emerald Pine Tree + 8-Point HDR Bethlehem Star +
+      // Spiral Gold Garland + 28 Ruby/Gold/Ice Diamond Ornaments + Gift Cubes + Falling Snow
+      // =====================================================================
+      var rigXmas = new THREE.Group();
+      rigXmas.position.set(0, 1.85, 0);
+      rigXmas.scale.setScalar(0.92);
+      var xmasTreeSpin = new THREE.Group();
+      rigXmas.add(xmasTreeSpin);
+
+      var pineSolidMat = makeSolidMat({
+        color: 0x053b28,
+        emissive: 0x065f46,
+        emissiveIntensity: 0.65,
+        roughness: 0.28,
+        metalness: 0.55,
+        flatShading: true
+      }, 0.94);
+
+      var trunkMat = makeSolidMat({
+        color: 0x2b180a,
+        emissive: 0x451a03,
+        roughness: 0.55,
+        metalness: 0.35,
+        flatShading: true
+      }, 0.95);
+
+      var trunkMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.68, 1.7, 6), trunkMat);
+      trunkMesh.position.y = -4.15;
+      xmasTreeSpin.add(trunkMesh);
+      var trunkWire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(0.50, 0.70, 1.7, 6)), makeEdgeMat(0xf5b256, 0.55));
+      trunkWire.position.y = -4.15;
+      xmasTreeSpin.add(trunkWire);
+
+      var xmasTiers = [];
+      var TIER_COUNT = 7;
+      for (var ti = 0; ti < TIER_COUNT; ti++) {
+        var frac = ti / (TIER_COUNT - 1);
+        var bRad = 4.35 * (1.0 - frac * 0.78);
+        var bHeight = 2.05 * (1.0 - frac * 0.38);
+        var bY = -2.85 + ti * 1.12;
+        var coneGeo = new THREE.ConeGeometry(bRad, bHeight, 8, 1);
+        var tierGrp = new THREE.Group();
+        tierGrp.position.y = bY;
+        tierGrp.rotation.y = ti * (Math.PI / 8);
+        tierGrp.add(new THREE.Mesh(coneGeo, pineSolidMat));
+        tierGrp.add(new THREE.LineSegments(
+          new THREE.EdgesGeometry(coneGeo),
+          makeEdgeMat(ti % 2 === 0 ? 0x34d399 : 0xfcd34d, 0.80)
+        ));
+        xmasTreeSpin.add(tierGrp);
+        xmasTiers.push(tierGrp);
+      }
+
+      // Continuous Golden Spiral Garland Winding Up the 7 Pine Tiers
+      var garlandVerts = [];
+      var GARLAND_PTS = 110;
+      for (var gp = 0; gp < GARLAND_PTS - 1; gp++) {
+        var gu0 = gp / (GARLAND_PTS - 1);
+        var gu1 = (gp + 1) / (GARLAND_PTS - 1);
+        var gr0 = 4.35 * (1.0 - gu0 * 0.82) + 0.14;
+        var gr1 = 4.35 * (1.0 - gu1 * 0.82) + 0.14;
+        var ga0 = gu0 * Math.PI * 9.5;
+        var ga1 = gu1 * Math.PI * 9.5;
+        var gy0 = -3.45 + gu0 * 7.85;
+        var gy1 = -3.45 + gu1 * 7.85;
+        garlandVerts.push(
+          Math.cos(ga0) * gr0, gy0, Math.sin(ga0) * gr0,
+          Math.cos(ga1) * gr1, gy1, Math.sin(ga1) * gr1
+        );
+      }
+      var garlandGeo = new THREE.BufferGeometry();
+      garlandGeo.setAttribute('position', new THREE.Float32BufferAttribute(garlandVerts, 3));
+      xmasTreeSpin.add(new THREE.LineSegments(garlandGeo, makeEdgeMat(0xffe082, 0.92)));
+
+      // 28 Glowing Faceted Diamond Ornaments (Ruby Red, Warm Gold, Ice Cyan)
+      var ornMats = [
+        makeEmissiveBasic(0xff2e54, 0.96, true),
+        makeEmissiveBasic(0xffd166, 0.96, true),
+        makeEmissiveBasic(0x38bdf8, 0.96, true)
+      ];
+      var ornGeo = new THREE.OctahedronGeometry(0.25, 0);
+      var xmasOrnaments = [];
+      for (var oi = 0; oi < 28; oi++) {
+        var ou = (oi + 0.5) / 28;
+        var orad = 4.25 * (1.0 - ou * 0.80) + 0.16;
+        var oang = oi * 2.39996; // golden-angle spiral distribution around boughs
+        var oy = -3.35 + ou * 7.55;
+        var om = new THREE.Mesh(ornGeo, ornMats[oi % 3]);
+        om.position.set(Math.cos(oang) * orad, oy, Math.sin(oang) * orad);
+        xmasTreeSpin.add(om);
+        xmasOrnaments.push({ mesh: om, phase: oi * 0.7 });
+      }
+
+      // Blazing 8-Pointed HDR Bethlehem Crown Star at Tree Apex (y = +5.15)
+      var xmasStarGroup = new THREE.Group();
+      xmasStarGroup.position.y = 5.25;
+      var starMatHDR = makeEmissiveBasic(0xfff0b3, 1.0, true);
+      var starGoldMat = makeEmissiveBasic(0xffb703, 0.95, true);
+      var spikeLongGeo = new THREE.ConeGeometry(0.24, 1.65, 4);
+      spikeLongGeo.translate(0, 0.825, 0);
+      var spikeDiagGeo = new THREE.ConeGeometry(0.16, 1.05, 4);
+      spikeDiagGeo.translate(0, 0.525, 0);
+
+      for (var si = 0; si < 4; si++) {
+        var spMain = new THREE.Mesh(spikeLongGeo, starMatHDR);
+        spMain.rotation.z = si * (Math.PI * 0.5);
+        xmasStarGroup.add(spMain);
+
+        var spDiag = new THREE.Mesh(spikeDiagGeo, starGoldMat);
+        spDiag.rotation.z = si * (Math.PI * 0.5) + Math.PI * 0.25;
+        xmasStarGroup.add(spDiag);
+      }
+      var starZ1 = new THREE.Mesh(spikeDiagGeo, starGoldMat);
+      starZ1.rotation.x = Math.PI * 0.5;
+      xmasStarGroup.add(starZ1);
+      var starZ2 = new THREE.Mesh(spikeDiagGeo, starGoldMat);
+      starZ2.rotation.x = -Math.PI * 0.5;
+      xmasStarGroup.add(starZ2);
+      xmasTreeSpin.add(xmasStarGroup);
+
+      // 3 Floating Sharp Gift Monolith Cubes With Crossed Gold/Crimson Ribbons Around Tree Base
+      var xmasGifts = [];
+      [
+        { pos: [-2.8, -4.15, 1.9], sz: 1.05, boxHex: 0x7f1d1d, ribHex: 0xffd166 },
+        { pos: [2.7, -4.25, 1.6], sz: 0.92, boxHex: 0x064e3b, ribHex: 0xff4d6d },
+        { pos: [0.4, -4.30, 3.1], sz: 0.78, boxHex: 0x1e1b4b, ribHex: 0x38bdf8 }
+      ].forEach(function (gf, idx) {
+        var gBox = new THREE.Group();
+        gBox.position.set(gf.pos[0], gf.pos[1], gf.pos[2]);
+        gBox.add(new THREE.Mesh(
+          new THREE.BoxGeometry(gf.sz, gf.sz, gf.sz),
+          makeSolidMat({ color: gf.boxHex, emissive: gf.boxHex, emissiveIntensity: 0.45, roughness: 0.3, metalness: 0.5, flatShading: true }, 0.94)
+        ));
+        gBox.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(gf.sz + 0.04, gf.sz + 0.04, gf.sz + 0.04)), makeEdgeMat(gf.ribHex, 0.92)));
+        // Crossed ribbon bands + top bow diamond
+        gBox.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(gf.sz + 0.06, gf.sz + 0.06, gf.sz * 0.22)), makeEdgeMat(gf.ribHex, 0.95)));
+        gBox.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(gf.sz * 0.22, gf.sz + 0.06, gf.sz + 0.06)), makeEdgeMat(gf.ribHex, 0.95)));
+        var bow = new THREE.Mesh(new THREE.OctahedronGeometry(gf.sz * 0.22, 0), makeEmissiveBasic(gf.ribHex, 0.92, true));
+        bow.position.y = gf.sz * 0.58;
+        gBox.add(bow);
+        rigXmas.add(gBox);
+        xmasGifts.push({ group: gBox, baseY: gf.pos[1], phase: idx * 2.1 });
+      });
+
+      // 160 Gently Falling Sharp Snow Crystals Around the Christmas Tree
+      var SNOW_COUNT = 160;
+      var snowPosArr = new Float32Array(SNOW_COUNT * 3);
+      var snowVelArr = new Float32Array(SNOW_COUNT);
+      for (var sni = 0; sni < SNOW_COUNT; sni++) {
+        var sAng = Math.random() * Math.PI * 2;
+        var sRad = 1.6 + Math.random() * 9.5;
+        snowPosArr[sni * 3] = Math.cos(sAng) * sRad;
+        snowPosArr[sni * 3 + 1] = -6.0 + Math.random() * 14.0;
+        snowPosArr[sni * 3 + 2] = Math.sin(sAng) * sRad;
+        snowVelArr[sni] = 0.85 + Math.random() * 1.25;
+      }
+      var snowGeo = new THREE.BufferGeometry();
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPosArr, 3));
+      var snowMat = regFadeMat(new THREE.PointsMaterial({
+        color: 0xf8fafc,
+        size: 0.16,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }), 0.85);
+      var xmasSnowPoints = new THREE.Points(snowGeo, snowMat);
+      rigXmas.add(xmasSnowPoints);
+
+      singularityGroup.add(rigXmas);
+      introRigs.push(rigXmas);
+
+      // =====================================================================
+      // HOLIDAY RIG 6: HAPPY NEW YEAR (True-3D Volumetric Year Monolith e.g. 2027 +
+      // 4 Live Detonating 3D Chrysanthemum Starburst Fireworks + Champagne Sparks)
+      // =====================================================================
+      var rigNewYear = new THREE.Group();
+      rigNewYear.position.set(0, 1.35, 0);
+      var nyMonolithGroup = new THREE.Group();
+      rigNewYear.add(nyMonolithGroup);
+
+      // 7-Segment True-3D Architectural Digit Builder (Sharp 0px Gold/Platinum Beams)
+      var DIGIT_SEGS = {
+        '0': [1, 1, 1, 0, 1, 1, 1],
+        '1': [0, 0, 1, 0, 0, 1, 0],
+        '2': [1, 0, 1, 1, 1, 0, 1],
+        '3': [1, 0, 1, 1, 0, 1, 1],
+        '4': [0, 1, 1, 1, 0, 1, 0],
+        '5': [1, 1, 0, 1, 0, 1, 1],
+        '6': [1, 1, 0, 1, 1, 1, 1],
+        '7': [1, 0, 1, 0, 0, 1, 0],
+        '8': [1, 1, 1, 1, 1, 1, 1],
+        '9': [1, 1, 1, 1, 0, 1, 1]
+      };
+      var nyBeamSolid = makeSolidMat({
+        color: 0x241909,
+        emissive: 0xd97706,
+        emissiveIntensity: 0.55,
+        roughness: 0.18,
+        metalness: 0.90,
+        flatShading: true
+      }, 0.95);
+      var nyBeamEdgeGold = makeEdgeMat(0xffe082, 0.95);
+      var nyBeamEdgeCyan = makeEdgeMat(0x38bdf8, 0.72);
+
+      function build3DDigitGroup(ch, cx) {
+        var mask = DIGIT_SEGS[ch] || DIGIT_SEGS['0'];
+        var dg = new THREE.Group();
+        dg.position.x = cx;
+        // [x, y, w, h] for 7 segments: top, top-left, top-right, mid, bot-left, bot-right, bot
+        var defs = [
+          [0.0,  1.85, 1.95, 0.34],
+          [-0.82, 0.95, 0.34, 1.55],
+          [0.82,  0.95, 0.34, 1.55],
+          [0.0,  0.00, 1.85, 0.34],
+          [-0.82, -0.95, 0.34, 1.55],
+          [0.82,  -0.95, 0.34, 1.55],
+          [0.0, -1.85, 1.95, 0.34]
+        ];
+        for (var s = 0; s < 7; s++) {
+          if (!mask[s]) continue;
+          var df = defs[s];
+          var bGeo = new THREE.BoxGeometry(df[2], df[3], 0.78);
+          var bm = new THREE.Mesh(bGeo, nyBeamSolid);
+          bm.position.set(df[0], df[1], 0);
+          dg.add(bm);
+          var bw = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(df[2] + 0.05, df[3] + 0.05, 0.84)), nyBeamEdgeGold);
+          bw.position.set(df[0], df[1], 0);
+          dg.add(bw);
+        }
+        return dg;
+      }
+
+      var yrStr = String(nyTargetYear);
+      for (var di = 0; di < yrStr.length; di++) {
+        var dx = (di - (yrStr.length - 1) * 0.5) * 2.65;
+        nyMonolithGroup.add(build3DDigitGroup(yrStr.charAt(di), dx));
+      }
+      // Architectural pedestal laser frame beneath the 3D year monolith
+      var nyPedestal = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(11.8, 0.16, 2.4)), nyBeamEdgeCyan);
+      nyPedestal.position.y = -2.45;
+      nyMonolithGroup.add(nyPedestal);
+
+      // 4 Live Detonating 3D Chrysanthemum Starburst Firework Shells!
+      var FIREWORK_RAYS = 46;
+      var fireworkBursts = [];
+      var fwSpecs = [
+        { origin: [-4.6, 3.8, -2.5], hex: 0xffd166, period: 2.6, offset: 0.0 },
+        { origin: [4.8, 4.2, -2.0],  hex: 0x38bdf8, period: 2.8, offset: 0.75 },
+        { origin: [0.0, 5.4, -3.5],  hex: 0xf472b6, period: 3.0, offset: 1.50 },
+        { origin: [-1.8, 3.1, 1.5],  hex: 0xfff3b0, period: 2.5, offset: 2.05 }
+      ];
+
+      fwSpecs.forEach(function (spec) {
+        var dirs = [];
+        for (var ri = 0; ri < FIREWORK_RAYS; ri++) {
+          // Golden-spiral spherical distribution for symmetric 3D chrysanthemum burst
+          var ySph = 1 - (ri / (FIREWORK_RAYS - 1)) * 2;
+          var rSph = Math.sqrt(Math.max(0, 1 - ySph * ySph));
+          var theta = ri * 2.39996;
+          dirs.push([Math.cos(theta) * rSph, ySph, Math.sin(theta) * rSph]);
+        }
+        var fArr = new Float32Array(FIREWORK_RAYS * 6);
+        var fGeo = new THREE.BufferGeometry();
+        fGeo.setAttribute('position', new THREE.BufferAttribute(fArr, 3));
+        var fMat = makeEdgeMat(spec.hex, 0.95);
+        fMat.blending = THREE.AdditiveBlending;
+        var fLines = new THREE.LineSegments(fGeo, fMat);
+        fLines.position.set(spec.origin[0], spec.origin[1], spec.origin[2]);
+        rigNewYear.add(fLines);
+        fireworkBursts.push({ lines: fLines, geo: fGeo, arr: fArr, mat: fMat, dirs: dirs, spec: spec });
+      });
+
+      // Rising Golden Champagne Effervescence Sparks
+      var CHAMP_COUNT = 140;
+      var champPos = new Float32Array(CHAMP_COUNT * 3);
+      var champSpd = new Float32Array(CHAMP_COUNT);
+      for (var ci = 0; ci < CHAMP_COUNT; ci++) {
+        champPos[ci * 3] = (Math.random() - 0.5) * 14.0;
+        champPos[ci * 3 + 1] = -5.5 + Math.random() * 12.0;
+        champPos[ci * 3 + 2] = (Math.random() - 0.5) * 7.0;
+        champSpd[ci] = 1.2 + Math.random() * 1.8;
+      }
+      var champGeo = new THREE.BufferGeometry();
+      champGeo.setAttribute('position', new THREE.BufferAttribute(champPos, 3));
+      var champPoints = new THREE.Points(champGeo, regFadeMat(new THREE.PointsMaterial({
+        color: 0xffe082,
+        size: 0.15,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }), 0.85));
+      rigNewYear.add(champPoints);
+
+      singularityGroup.add(rigNewYear);
+      introRigs.push(rigNewYear);
+
+      // =====================================================================
+      // HOLIDAY RIG 7: HAPPY HALLOWEEN
+      // Colossal Faceted 3D Carved Jack-O'-Lantern Pumpkin + Blazing Inner Hellfire +
+      // HDR Glowing Triangular Eyes, Nose & 7-Tooth Jagged Grin + 14 Flapping Origami Bats
+      // =====================================================================
+      var rigHalloween = new THREE.Group();
+      rigHalloween.position.set(0, 1.45, 0);
+      var pumpkinSpin = new THREE.Group();
+      rigHalloween.add(pumpkinSpin);
+
+      // Sculpted 10-Rib Faceted 3D Gourd Geometry
+      var gourdGeo = new THREE.SphereGeometry(3.45, 30, 18);
+      var gPosAttr = gourdGeo.attributes.position;
+      for (var vi = 0; vi < gPosAttr.count; vi++) {
+        var vx = gPosAttr.getX(vi);
+        var vy = gPosAttr.getY(vi);
+        var vz = gPosAttr.getZ(vi);
+        var vAng = Math.atan2(vz, vx);
+        var horizR = Math.sqrt(vx * vx + vz * vz);
+        // Deep pumpkin vertical ribs + squat gourd squash + crown/base dimple
+        var rib = 1.0 + 0.11 * Math.cos(vAng * 10.0);
+        var polarPinch = 1.0 - 0.22 * Math.exp(-horizR * 0.85);
+        gPosAttr.setXYZ(vi, vx * rib, vy * 0.80 * polarPinch, vz * rib);
+      }
+      gourdGeo.computeVertexNormals();
+
+      var pumpkinShellMat = makeSolidMat({
+        color: 0x2a0e02,
+        emissive: 0x9a3412,
+        emissiveIntensity: 0.48,
+        roughness: 0.36,
+        metalness: 0.35,
+        flatShading: true
+      }, 0.96);
+      pumpkinSpin.add(new THREE.Mesh(gourdGeo, pumpkinShellMat));
+      pumpkinSpin.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(gourdGeo, 14),
+        makeEdgeMat(0xf97316, 0.52)
+      ));
+
+      // Angular Twisted Pumpkin Stem on Crown
+      var stemGeo = new THREE.CylinderGeometry(0.22, 0.58, 1.45, 6);
+      var stAttr = stemGeo.attributes.position;
+      for (var sti = 0; sti < stAttr.count; sti++) {
+        var sy = stAttr.getY(sti);
+        var bend = Math.max(0, (sy + 0.72) / 1.45);
+        stAttr.setX(sti, stAttr.getX(sti) + bend * bend * 0.55);
+        stAttr.setZ(sti, stAttr.getZ(sti) - bend * bend * 0.28);
+      }
+      stemGeo.computeVertexNormals();
+      var stemMesh = new THREE.Mesh(stemGeo, makeSolidMat({ color: 0x1a2e05, emissive: 0x365314, roughness: 0.6, flatShading: true }, 0.96));
+      stemMesh.position.y = 2.65;
+      pumpkinSpin.add(stemMesh);
+      var stemWire = new THREE.LineSegments(new THREE.EdgesGeometry(stemGeo), makeEdgeMat(0x84cc16, 0.55));
+      stemWire.position.y = 2.65;
+      pumpkinSpin.add(stemWire);
+
+      // Blazing HDR Carved Jack-O'-Lantern Face (Extruded on Front +Z Surface of Gourd!)
+      var jackFireMat = makeEmissiveBasic(0xff9e00, 1.0, true);
+      var jackHotCoreMat = makeEmissiveBasic(0xfff3b0, 0.95, true);
+
+      function makeCarvedTri(p1, p2, p3, mat) {
+        var tg = new THREE.BufferGeometry();
+        tg.setAttribute('position', new THREE.Float32BufferAttribute([
+          p1[0], p1[1], p1[2],
+          p2[0], p2[1], p2[2],
+          p3[0], p3[1], p3[2]
+        ], 3));
+        tg.computeVertexNormals();
+        var m = new THREE.Mesh(tg, mat);
+        m.material.side = THREE.DoubleSide;
+        return m;
+      }
+
+      // Fierce Angled Left & Right Triangular Eyes + Triangular Nose Cavity
+      pumpkinSpin.add(makeCarvedTri([-1.85, 0.55, 3.22], [-0.55, 0.35, 3.56], [-1.25, 1.52, 3.16], jackFireMat));
+      pumpkinSpin.add(makeCarvedTri([-1.62, 0.66, 3.28], [-0.78, 0.50, 3.58], [-1.24, 1.30, 3.24], jackHotCoreMat));
+
+      pumpkinSpin.add(makeCarvedTri([0.55, 0.35, 3.56], [1.85, 0.55, 3.22], [1.25, 1.52, 3.16], jackFireMat));
+      pumpkinSpin.add(makeCarvedTri([0.78, 0.50, 3.58], [1.62, 0.66, 3.28], [1.24, 1.30, 3.24], jackHotCoreMat));
+
+      pumpkinSpin.add(makeCarvedTri([-0.42, -0.22, 3.68], [0.42, -0.22, 3.68], [0.0, 0.42, 3.66], jackFireMat));
+
+      // Menacing 7-Segment Jagged Zig-Zag Jack-O'-Lantern Grin Wrapping Across the Front Arc!
+      var grinAngles = [-0.66, -0.44, -0.22, 0.0, 0.22, 0.44, 0.66];
+      for (var gi2 = 0; gi2 < grinAngles.length - 1; gi2++) {
+        var a0 = grinAngles[gi2];
+        var a1 = grinAngles[gi2 + 1];
+        var aMid = (a0 + a1) * 0.5;
+        var rSurf = 3.62;
+        var yTop0 = -0.78 + Math.abs(a0) * 0.72;
+        var yTop1 = -0.78 + Math.abs(a1) * 0.72;
+        var yPeak = (gi2 % 2 === 0) ? (-1.58 + Math.abs(aMid) * 0.55) : (-0.52 + Math.abs(aMid) * 0.65);
+        var ptA = [Math.sin(a0) * rSurf, yTop0, Math.cos(a0) * rSurf];
+        var ptB = [Math.sin(a1) * rSurf, yTop1, Math.cos(a1) * rSurf];
+        var ptC = [Math.sin(aMid) * (rSurf - 0.04), yPeak, Math.cos(aMid) * (rSurf - 0.04)];
+        pumpkinSpin.add(makeCarvedTri(ptA, ptB, ptC, jackFireMat));
+      }
+
+      // Swarm of 14 Articulated Flapping 3D Origami Bats Orbiting the Jack-O'-Lantern!
+      var batWingGeoL = new THREE.BufferGeometry();
+      batWingGeoL.setAttribute('position', new THREE.Float32BufferAttribute([
+        0.0, 0.0, 0.18,   -0.75, 0.14, -0.05,  -0.28, 0.0, -0.24,
+        -0.75, 0.14, -0.05, -1.18, -0.05, -0.32, -0.52, 0.0, -0.28
+      ], 3));
+      batWingGeoL.computeVertexNormals();
+
+      var batWingGeoR = new THREE.BufferGeometry();
+      batWingGeoR.setAttribute('position', new THREE.Float32BufferAttribute([
+        0.0, 0.0, 0.18,    0.28, 0.0, -0.24,    0.75, 0.14, -0.05,
+        0.75, 0.14, -0.05,  0.52, 0.0, -0.28,   1.18, -0.05, -0.32
+      ], 3));
+      batWingGeoR.computeVertexNormals();
+
+      var batBodyMat = makeSolidMat({ color: 0x090514, emissive: 0x581c87, emissiveIntensity: 0.55, side: THREE.DoubleSide, flatShading: true }, 0.95);
+      var batRimMat = makeEdgeMat(0xc084fc, 0.85);
+      var halloweenBats = [];
+
+      for (var bi = 0; bi < 14; bi++) {
+        var batRoot = new THREE.Group();
+        var wingL = new THREE.Group();
+        wingL.add(new THREE.Mesh(batWingGeoL, batBodyMat));
+        wingL.add(new THREE.LineSegments(new THREE.EdgesGeometry(batWingGeoL), batRimMat));
+        var wingR = new THREE.Group();
+        wingR.add(new THREE.Mesh(batWingGeoR, batBodyMat));
+        wingR.add(new THREE.LineSegments(new THREE.EdgesGeometry(batWingGeoR), batRimMat));
+        batRoot.add(wingL);
+        batRoot.add(wingR);
+        var bScale = 0.45 + (bi % 4) * 0.12;
+        batRoot.scale.setScalar(bScale);
+        rigHalloween.add(batRoot);
+        halloweenBats.push({
+          root: batRoot,
+          wingL: wingL,
+          wingR: wingR,
+          radius: 5.2 + (bi % 5) * 0.95,
+          yOff: -2.6 + (bi / 13) * 6.2,
+          speed: 0.55 + (bi % 3) * 0.18,
+          phase: bi * 0.92
+        });
+      }
+
+      singularityGroup.add(rigHalloween);
+      introRigs.push(rigHalloween);
+
       applyIntroRigVisibility = function () {
-        coreUniforms.uPalette.value = INTRO_PRESETS[activeIntroIdx].palette;
+        var preset = INTRO_PRESETS[activeIntroIdx];
+        coreUniforms.uPalette.value = preset.palette;
+        if (keyGoldLight && preset.lightA) keyGoldLight.color.setHex(preset.lightA);
+        if (keyCyanLight && preset.lightB) keyCyanLight.color.setHex(preset.lightB);
         for (var ri = 0; ri < introRigs.length; ri++) {
           introRigs[ri].visible = (ri === activeIntroIdx);
         }
@@ -4066,7 +4698,7 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
         keyGoldLight.position.set(camera.position.x + 6.5, camera.position.y + 3.5, camera.position.z - 6.0);
         keyCyanLight.position.set(camera.position.x - 6.5, camera.position.y - 2.5, camera.position.z - 8.0);
 
-        // 3. Animate Active Randomized 3D Intro Sculpture & Dissolve Cleanly Before World Text
+        // 3. Animate Active Standard or Holiday 3D Sculpture & Dissolve Cleanly Before World Text
         var singDz = camera.position.z - singularityGroup.position.z;
         var nearSafe = smoothstepJS(1.8, 7.5, singDz);
         var singVis = introVis * (activeIntroIdx === 4 ? 1.0 : nearSafe);
@@ -4091,12 +4723,11 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
             coreMesh.rotation.y = t * 0.22 + smoothNX * 0.35;
             coreMesh.rotation.x = t * 0.13 - smoothNY * 0.25;
             accretionDisk.rotation.z = -t * 0.24;
-            gyroFrames.forEach(function (g, idx) {
-              var dir = idx % 2 === 0 ? 1 : -1;
-              g.rotation.z += dt * 0.24 * dir * (1 + high * 0.8 + supernovaShock * 1.6);
-              g.rotation.x = Math.sin(t * 0.42 + idx) * 0.30;
-              g.rotation.y = Math.cos(t * 0.36 + idx) * 0.30;
-            });
+            for (var swi = 0; swi < shearWings.length; swi++) {
+              var sw = shearWings[swi];
+              sw.mesh.position.z = Math.sin(t * 0.8 + sw.side) * 1.4;
+              sw.mesh.position.y = sw.side * (0.35 + Math.cos(t * 0.65) * 0.28);
+            }
           } else if (activeIntroIdx === 1) {
             tessCore.rotation.y = -t * 0.45;
             tessCore.rotation.x = t * 0.32;
@@ -4113,12 +4744,14 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
             helixSubGroup.rotation.z = t * 0.48;
             helixSubGroup.rotation.y = 0.38 + Math.sin(t * 0.32) * 0.22 + smoothNX * 0.25;
           } else if (activeIntroIdx === 3) {
-            astroCore.rotation.y = t * 0.30;
-            astroGimbals.forEach(function (ag, idx) {
-              var sp = (idx % 2 === 0 ? 1 : -1) * (0.20 + idx * 0.045);
-              ag.rotation.y += dt * sp * (1 + bass * 0.7);
-              ag.rotation.x = 0.35 * idx + Math.sin(t * 0.38 + idx) * 0.32;
-            });
+            // Tectonic counter-sliding obsidian monolith slabs
+            for (var osi = 0; osi < obeliskSlabs.length; osi++) {
+              var ob = obeliskSlabs[osi];
+              var slideDir = ob.idx % 2 === 0 ? 1 : -1;
+              ob.group.position.y = Math.sin(t * 0.75 + ob.idx * 0.9) * 0.95 * slideDir;
+              ob.group.rotation.y = smoothNX * 0.18 + Math.sin(t * 0.3 + ob.idx) * 0.08;
+            }
+            curtainMesh.scale.y = 0.92 + bass * 0.25;
           } else if (activeIntroIdx === 4) {
             accelCore.rotation.y = t * 0.65;
             accelCore.rotation.z = t * 0.40;
@@ -4127,6 +4760,87 @@ var YT_CATALOG = [["TcHopoXygaM", "OPAL SHALLOWS | 18 Bioluminescent Lagoon & Ce
               var pulse = 0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * 3.4 - gItem.idx * 0.65), 2.0);
               gItem.matA.opacity = 0.88 * pulse * singVis;
               gItem.group.rotation.z = Math.sin(t * 0.4 + gItem.idx * 0.5) * 0.08;
+            }
+          } else if (activeIntroIdx === 5) {
+            // HOLIDAY: MERRY CHRISTMAS — Rotating Crystalline Pine Tree, Twinkling Ornaments, Blazing Star, Floating Gifts & Falling Snow
+            xmasTreeSpin.rotation.y = t * 0.28 + smoothNX * 0.32;
+            xmasStarGroup.rotation.y = -t * 0.85;
+            xmasStarGroup.scale.setScalar(1.0 + Math.sin(t * 4.2) * 0.08 + bass * 0.18);
+
+            for (var xoi = 0; xoi < xmasOrnaments.length; xoi++) {
+              var xo = xmasOrnaments[xoi];
+              var tw = 0.82 + 0.38 * Math.sin(t * 3.6 + xo.phase);
+              xo.mesh.scale.setScalar(tw);
+              xo.mesh.rotation.y = t * 1.4 + xo.phase;
+            }
+            for (var xgi = 0; xgi < xmasGifts.length; xgi++) {
+              var xg = xmasGifts[xgi];
+              xg.group.position.y = xg.baseY + Math.sin(t * 1.5 + xg.phase) * 0.22;
+              xg.group.rotation.y = t * 0.35 + xg.phase;
+            }
+            var snAttr = snowGeo.attributes.position;
+            for (var sni2 = 0; sni2 < SNOW_COUNT; sni2++) {
+              var nySnow = snAttr.getY(sni2) - dt * snowVelArr[sni2];
+              var nxSnow = snAttr.getX(sni2) + Math.sin(t * 0.9 + sni2) * dt * 0.35;
+              if (nySnow < -6.0) nySnow = 8.0;
+              snAttr.setXY(sni2, nxSnow, nySnow);
+            }
+            snAttr.needsUpdate = true;
+          } else if (activeIntroIdx === 6) {
+            // HOLIDAY: HAPPY NEW YEAR — Gleaming 3D Year Monolith, Live Detonating 3D Fireworks & Rising Champagne Sparks
+            nyMonolithGroup.rotation.y = Math.sin(t * 0.42) * 0.22 + smoothNX * 0.32;
+            nyMonolithGroup.rotation.x = -smoothNY * 0.15;
+
+            for (var fwi = 0; fwi < fireworkBursts.length; fwi++) {
+              var fb = fireworkBursts[fwi];
+              var cycle = ((t + fb.spec.offset) % fb.spec.period) / fb.spec.period; // 0..1
+              var expand = Math.pow(cycle, 0.52) * 4.6;
+              var tail = Math.max(0, expand - 0.85 - cycle * 0.7);
+              var grav = cycle * cycle * 1.35;
+              var fade = (1.0 - smoothstepJS(0.52, 0.98, cycle)) * smoothstepJS(0.0, 0.08, cycle);
+              fb.mat.opacity = 0.95 * fade * singVis;
+
+              for (var fri = 0; fri < FIREWORK_RAYS; fri++) {
+                var dVec = fb.dirs[fri];
+                var i6 = fri * 6;
+                fb.arr[i6]     = dVec[0] * tail;
+                fb.arr[i6 + 1] = dVec[1] * tail - grav * 0.65;
+                fb.arr[i6 + 2] = dVec[2] * tail;
+                fb.arr[i6 + 3] = dVec[0] * expand;
+                fb.arr[i6 + 4] = dVec[1] * expand - grav;
+                fb.arr[i6 + 5] = dVec[2] * expand;
+              }
+              fb.geo.attributes.position.needsUpdate = true;
+            }
+
+            var chAttr = champGeo.attributes.position;
+            for (var chi = 0; chi < CHAMP_COUNT; chi++) {
+              var cyUp = chAttr.getY(chi) + dt * champSpd[chi];
+              if (cyUp > 6.8) cyUp = -5.5;
+              chAttr.setY(chi, cyUp);
+            }
+            chAttr.needsUpdate = true;
+          } else if (activeIntroIdx === 7) {
+            // HOLIDAY: HAPPY HALLOWEEN — Carved 3D Jack-O'-Lantern Flickering Hellfire + 14 Flapping Origami Bats
+            pumpkinSpin.rotation.y = Math.sin(t * 0.52) * 0.36 + smoothNX * 0.38;
+            pumpkinSpin.rotation.z = Math.sin(t * 0.75) * 0.05;
+            pumpkinSpin.position.y = Math.sin(t * 1.25) * 0.24;
+            var flicker = 0.84 + 0.16 * Math.sin(t * 17.0) * Math.cos(t * 11.3) + bass * 0.15;
+            jackFireMat.opacity = Math.min(1.0, flicker) * singVis;
+            jackHotCoreMat.opacity = Math.min(1.0, flicker * 1.05) * singVis;
+
+            for (var hbi = 0; hbi < halloweenBats.length; hbi++) {
+              var bat = halloweenBats[hbi];
+              var bTheta = t * bat.speed + bat.phase;
+              var bx = Math.cos(bTheta) * bat.radius;
+              var bz = Math.sin(bTheta) * bat.radius;
+              var by = bat.yOff + Math.sin(t * 1.8 + bat.phase) * 0.55;
+              bat.root.position.set(bx, by, bz);
+              // Orient bat strictly forward along its circular tangent velocity vector!
+              bat.root.rotation.set(0, -bTheta, Math.sin(t * 2.0 + bat.phase) * 0.18);
+              var flap = Math.sin(t * 11.5 + bat.phase * 2.3) * 0.62;
+              bat.wingL.rotation.z = -flap;
+              bat.wingR.rotation.z = flap;
             }
           }
         }
