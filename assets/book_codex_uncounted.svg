@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191d24"/>
+      <stop offset="52%" stop-color="#12151b"/>
+      <stop offset="100%" stop-color="#0b0d11"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7d08a"/>
+      <stop offset="50%" stop-color="#e0a64c"/>
+      <stop offset="100%" stop-color="#b57a28"/>
+    </linearGradient>
+    <pattern id="linen" width="6" height="6" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="6" y2="0" stroke="#e8dcc6" stroke-opacity="0.03" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#e8dcc6" stroke-opacity="0.02" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Hardcover Cloth Background -->
+  <rect width="600" height="900" fill="url(#cloth)"/>
+  <rect width="600" height="900" fill="url(#linen)"/>
+  <!-- Subtle Spine Crease -->
+  <rect x="0" y="0" width="26" height="900" fill="#000" fill-opacity="0.34"/>
+  <line x1="30" y1="0" x2="30" y2="900" stroke="#e0a64c" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Double Gold Rules -->
+  <rect x="44" y="40" width="516" height="820" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.78"/>
+  <rect x="56" y="52" width="492" height="796" fill="none" stroke="url(#gold)" stroke-width="0.9" stroke-opacity="0.45"/>
+
+  <!-- Corner Flourishes -->
+  <path d="M 56 80 L 84 80 L 84 52" fill="none" stroke="url(#gold)" stroke-width="1"/>
+  <path d="M 548 80 L 520 80 L 520 52" fill="none" stroke="url(#gold)" stroke-width="1"/>
+  <path d="M 56 820 L 84 820 L 84 848" fill="none" stroke="url(#gold)" stroke-width="1"/>
+  <path d="M 548 820 L 520 820 L 520 848" fill="none" stroke="url(#gold)" stroke-width="1"/>
+
+  <!-- Top Eyebrow -->
+  <text x="302" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="4" fill="#d9a554">A LIVING NOVEL · 1894 / 1916</text>
+
+  <!-- Title -->
+  <text x="302" y="198" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" letter-spacing="6" fill="#f6efe2">THE CODEX</text>
+  <text x="302" y="236" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-style="italic" letter-spacing="3" fill="#cfc3ae">of the</text>
+  <text x="302" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" letter-spacing="4" fill="#f6efe2">UNCOUNTED</text>
+  <text x="302" y="346" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" letter-spacing="6" fill="url(#gold)">CENTURY</text>
+
+  <!-- Center Twin-Slab Vertical Slit Seal (No concentric orb-rings, no tuning forks) -->
+  <line x1="120" y1="386" x2="484" y2="386" stroke="url(#gold)" stroke-width="1" stroke-opacity="0.55"/>
+
+  <g transform="translate(0, 12)">
+    <!-- Subtle Horizontal Laid Lines Behind Emblem -->
+    <line x1="168" y1="436" x2="436" y2="436" stroke="#f5cb78" stroke-opacity="0.08" stroke-width="1"/>
+    <line x1="168" y1="464" x2="436" y2="464" stroke="#f5cb78" stroke-opacity="0.08" stroke-width="1"/>
+    <line x1="168" y1="492" x2="436" y2="492" stroke="#f5cb78" stroke-opacity="0.08" stroke-width="1"/>
+    <line x1="168" y1="520" x2="436" y2="520" stroke="#f5cb78" stroke-opacity="0.08" stroke-width="1"/>
+    <line x1="168" y1="548" x2="436" y2="548" stroke="#f5cb78" stroke-opacity="0.08" stroke-width="1"/>
+    <line x1="168" y1="576" x2="436" y2="576" stroke="#f5cb78" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- Twin Sheared Basalt Monolith Slabs -->
+    <polygon points="222,424 270,418 270,618 212,626" fill="#232934" stroke="url(#gold)" stroke-width="2"/>
+    <polygon points="334,418 382,426 392,626 334,618" fill="#232934" stroke="url(#gold)" stroke-width="2"/>
+    <!-- Vertical Crimson Capillary Slit -->
+    <line x1="302" y1="406" x2="302" y2="636" stroke="#c84445" stroke-width="2.4" stroke-dasharray="10,6"/>
+    <rect x="296" y="486" width="12" height="132" fill="#9e2a2b" fill-opacity="0.72" stroke="#e0a64c" stroke-width="0.9"/>
+    <!-- Depth Graduation Ticks -->
+    <line x1="270" y1="452" x2="281" y2="452" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="270" y1="484" x2="281" y2="484" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="270" y1="516" x2="281" y2="516" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="270" y1="548" x2="281" y2="548" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="270" y1="580" x2="281" y2="580" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="323" y1="452" x2="334" y2="452" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="323" y1="484" x2="334" y2="484" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="323" y1="516" x2="334" y2="516" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="323" y1="548" x2="334" y2="548" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="323" y1="580" x2="334" y2="580" stroke="#e0a64c" stroke-opacity="0.7" stroke-width="1"/>
+
+    <!-- Watermark Date Whisper -->
+    <text x="302" y="672" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="5" fill="#d9a554" fill-opacity="0.75">OCT 5 — OCT 14 · RETAINED</text>
+  </g>
+
+  <line x1="120" y1="712" x2="484" y2="712" stroke="url(#gold)" stroke-width="1" stroke-opacity="0.55"/>
+
+  <!-- Bottom Subtitle & Author -->
+  <text x="302" y="756" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-style="italic" fill="#cfc3ae">1.35 trillion interwoven chapters</text>
+  <text x="302" y="778" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-style="italic" fill="#cfc3ae">and uncut leaves between every page</text>
+  <text x="302" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="4" fill="#f6efe2">ALAN MUSSELMAN</text>
+</svg>

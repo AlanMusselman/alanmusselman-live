@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Codex of the Uncounted Century</title>
+  <meta name="description" content="A living novel of the ten lost days of October: 1.35 trillion interwoven chapters, backlit wire watermarks, flippable ephemera, five hidden seals, and infinite uncut leaves between every page." />
+  <meta property="og:title" content="The Codex of the Uncounted Century" />
+  <meta property="og:description" content="An interactive living novel built so vast and intricate that no human could finish reading it in a lifetime." />
+  <meta property="og:type" content="book" />
+  <meta property="og:url" content="https://alanmusselman.com/codex/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Minimal Top Book Header (Hidden on Cover) -->
+  <header id="bookHeader" class="book-header hidden">
+    <div class="header-left">
+      <button type="button" id="btnShowCover" class="header-brand" title="Return to book cover">
+        <span class="brand-crest" aria-hidden="true">❖</span>
+        <span class="brand-title">The Codex of the Uncounted Century</span>
+      </button>
+      <span id="headerBreadcrumb" class="header-crumb"></span>
+      <button type="button" id="btnReturnMainTop" class="crumb-return hidden">Return to Main Story</button>
+    </div>
+
+    <nav class="header-actions" aria-label="Reading tools">
+      <button type="button" id="btnToggleLamp" class="hdr-btn hdr-lamp" title="Hold this page up to the lamp to reveal its hidden watermark (shortcut: L)" aria-pressed="false">
+        <span aria-hidden="true">◐</span> Lamp
+      </button>
+      <button type="button" id="btnOpenContents" class="hdr-btn">Contents</button>
+      <button type="button" id="btnOpenMargins" class="hdr-btn">Margins <span id="hdrMarginCount" class="hdr-badge hidden"></span></button>
+      <button type="button" id="btnOpenMysteries" class="hdr-btn">Mysteries <span id="hdrSealCount" class="hdr-badge">0/5</span></button>
+      <button type="button" id="btnToggleAa" class="hdr-btn hdr-aa" title="Paper, text size & options" aria-haspopup="true" aria-expanded="false">Aa</button>
+    </nav>
+
+    <!-- Compact Reading Appearance Popover -->
+    <div id="aaPopover" class="aa-popover hidden" role="dialog" aria-label="Reading appearance">
+      <div class="pop-row">
+        <span class="pop-lbl">Paper</span>
+        <div class="pop-pills">
+          <button type="button" class="pop-pill" data-theme="paper">Paper</button>
+          <button type="button" class="pop-pill" data-theme="cream">Warm Cream</button>
+          <button type="button" class="pop-pill" data-theme="night">Night</button>
+        </div>
+      </div>
+      <div class="pop-row">
+        <span class="pop-lbl">Text Size</span>
+        <div class="pop-pills">
+          <button type="button" class="pop-pill" data-size="sm">S</button>
+          <button type="button" class="pop-pill" data-size="md">M</button>
+          <button type="button" class="pop-pill" data-size="lg">L</button>
+        </div>
+      </div>
+      <div class="pop-divider"></div>
+      <label class="pop-toggle">
+        <input type="checkbox" id="chkPlates" checked />
+        <span>Show chapter illustrations</span>
+      </label>
+      <label class="pop-toggle">
+        <input type="checkbox" id="chkSandMode" />
+        <span>Living Book mode (remembers revisits)</span>
+      </label>
+      <label class="pop-toggle">
+        <input type="checkbox" id="chkSound" />
+        <span>Soft page-turn sound</span>
+      </label>
+      <div class="pop-divider"></div>
+      <div class="pop-links">
+        <button type="button" id="btnOpenIndexPop" class="pop-link">Back-of-the-Book Index (A–Z)</button>
+        <button type="button" id="btnOpenMap" class="pop-link">Map of Your Journey</button>
+        <button type="button" id="btnOpenAbout" class="pop-link">How Big Is This Book?</button>
+        <button type="button" id="btnPrintChapter" class="pop-link">Print This Chapter</button>
+        <button type="button" id="btnExportMD" class="pop-link">Save This Chapter (.md)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Welcoming Hardcover Book Cover -->
+  <main id="coverView" class="cover-view">
+    <div class="cover-card">
+      <div class="cover-border-inner">
+        <div class="cover-ornament" aria-hidden="true">
+          <svg viewBox="0 0 64 28" width="64" height="28">
+            <line x1="2" y1="14" x2="22" y2="14" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.6"/>
+            <rect x="27" y="4" width="10" height="20" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="32" y1="2" x2="32" y2="26" stroke="var(--accent-crimson)" stroke-width="1.1"/>
+            <line x1="42" y1="14" x2="62" y2="14" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.6"/>
+          </svg>
+        </div>
+
+        <p class="cover-eyebrow">A Living Novel of the Ten Lost Days of October</p>
+        <h1 class="cover-title">The Codex of the<br/>Uncounted Century</h1>
+        <div class="cover-rule"></div>
+
+        <p class="cover-lead">
+          In 1894, a salvage crew hauled a dry tin chest up from the floor of the North Sea.
+          Inside lay a printed book stamped with a watermark dated <strong>1916</strong> — and
+          handwritten notes in green ink signed by a nun writing in <strong>1741</strong>.
+        </p>
+        <p class="cover-blurb">
+          Read straight through across seven volumes, hold any page to the lamp to see its
+          hidden watermark, pull out slipped-in receipts, or pry open uncut leaves tucked
+          <em>between</em> chapters. More than a trillion interwoven stories wait inside.
+        </p>
+
+        <div class="cover-actions">
+          <button type="button" id="btnStartReading" class="btn-cover-primary">Start Reading — Chapter 1</button>
+          <button type="button" id="btnContinueReading" class="btn-cover-primary hidden">Continue Reading</button>
+          <button type="button" id="btnCoverContents" class="btn-cover-secondary">Browse Contents</button>
+          <div class="cover-sub-links">
+            <button type="button" id="btnCoverPrologue" class="link-subtle">Front Board Note</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" id="btnToggleLending" class="link-subtle">Inspect Inside Front Cover</button>
+          </div>
+        </div>
+
+        <!-- Discreet Vintage Lending Card & Ex Libris Flap -->
+        <section id="lendingSlipWrap" class="lending-slip hidden" aria-label="Inside front cover lending slip">
+          <div class="ex-libris-head">
+            <span class="ex-libris-title">Ex Libris · Unfixed Copy</span>
+            <span class="ex-libris-sub">Pasted inside oak board · Whitaker &amp; Sons, Cecil Court</span>
+          </div>
+          <table class="lending-table">
+            <thead>
+              <tr><th>Date Stamped</th><th>Reader</th><th>Harbor / Room</th><th>Condition</th></tr>
+            </thead>
+            <tbody id="lendingTableBody"></tbody>
+          </table>
+          <p class="lending-note">Notice the dates on lines one and two. Nobody at Cecil Court could explain why the lending stamps run out of order — or why the bottom line updates itself.</p>
+        </section>
+
+        <div id="coverProgressNote" class="cover-progress-note hidden"></div>
+        <div style="margin-top: 18px;">
+          <a href="../" class="link-subtle" style="text-decoration: none; opacity: 0.72;">← alanmusselman.com</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Serene Single-Column Open Book Page -->
+  <main id="readerView" class="reader-view hidden">
+    <article id="bookPage" class="book-page">
+      <!-- Translucent Backlit Watermark Layer (revealed by Lamp button or 'L') -->
+      <div id="watermarkLayer" class="watermark-layer" aria-hidden="true"></div>
+      <button type="button" id="lampPill" class="lamp-floating-pill hidden">Holding page to the lamp — Click to lower (L)</button>
+
+      <div class="page-eyebrow-row">
+        <span id="pageVolume" class="page-volume"></span>
+        <span id="pageEditionNote" class="page-edition-note"></span>
+      </div>
+
+      <header class="page-header">
+        <div id="pageChapterLabel" class="page-chapter-label"></div>
+        <h1 id="pageTitle" class="page-title"></h1>
+        <p id="pageSubtitle" class="page-subtitle"></p>
+        <div id="pageDateline" class="page-dateline"></div>
+      </header>
+
+      <!-- Subtle Tucked Physical Ephemera Tab -->
+      <div id="ephemeraTabWrap" class="ephemera-tab-wrap">
+        <button type="button" id="btnOpenEphemera" class="ephemera-tab">
+          <span class="eph-clip" aria-hidden="true">❧</span>
+          <span>Tucked inside this leaf: <strong id="ephemeraTabLabel"></strong></span>
+          <span class="eph-action">Pull out</span>
+        </button>
+      </div>
+
+      <!-- Alternate Edition Comparison Banner -->
+      <div id="compareBanner" class="compare-banner hidden">
+        <div>
+          <strong>Comparing Editions:</strong>
+          <span id="compareBannerText"></span>
+        </div>
+        <button type="button" id="btnStopCompare" class="link-subtle">Stop comparing</button>
+      </div>
+
+      <!-- Optional Tasteful Chapter Illustration -->
+      <figure id="pagePlateWrap" class="page-plate">
+        <div id="pagePlateSvg"></div>
+        <figcaption id="pagePlateCaption" class="page-plate-caption"></figcaption>
+      </figure>
+
+      <!-- Wax-Sealed Chapter Gate -->
+      <section id="sealedPanel" class="sealed-panel hidden">
+        <div class="sealed-emblem" aria-hidden="true">⊗</div>
+        <h2 id="sealedTitle">This Chapter Is Still Sealed</h2>
+        <p id="sealedDesc">Find its secret word hidden in the main story and enter it inside the Mysteries drawer to break the seal.</p>
+        <div class="sealed-actions">
+          <button type="button" id="btnGoToClueChapter" class="btn-primary">Go to the Clue Chapter</button>
+          <button type="button" id="btnOpenMysteriesFromSeal" class="btn-secondary">Open Mysteries</button>
+        </div>
+      </section>
+
+      <!-- Pure, Uncluttered Novel Prose -->
+      <section id="pageProse" class="page-prose"></section>
+
+      <!-- Authentic Fine-Press Signature Mark, Catchword & Uncut Leaf Crease -->
+      <div id="folioTrimRow" class="folio-trim-row">
+        <span id="sigMarkLabel" class="sig-mark">Sig. A1r</span>
+        <div id="creaseButtonsWrap" class="crease-wrap"></div>
+        <span id="catchwordLabel" class="catchword-mark" title=""></span>
+      </div>
+
+      <!-- Primary Chapter Navigation -->
+      <nav class="chapter-nav" aria-label="Chapter navigation">
+        <button type="button" id="btnPrevPage" class="nav-btn">← Previous Chapter</button>
+        <button type="button" id="btnReturnMainMid" class="nav-btn-quiet hidden">Return to Main Story</button>
+        <button type="button" id="btnNextPage" class="nav-btn nav-btn-next">Next Chapter →</button>
+      </nav>
+
+      <!-- Follow a Story Thread -->
+      <section id="threadsSection" class="threads-section">
+        <div class="ornament-divider" aria-hidden="true">❖</div>
+        <h2 class="threads-heading">Follow a Thread From This Chapter</h2>
+        <p class="threads-sub">Curious about a ship, person, relic, or harbor mentioned above? Step straight into their own chapter.</p>
+        <div id="threadsGrid" class="threads-grid"></div>
+      </section>
+
+      <!-- Quiet Poetic Reader Footer -->
+      <footer class="quiet-footer">
+        <button type="button" id="btnQuietStats" class="quiet-stats-btn"></button>
+        <div class="footer-mini-links">
+          <button type="button" id="btnFooterIndex" class="link-subtle">Back-of-the-Book Index (A–Z)</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" id="btnFooterLamp" class="link-subtle">Hold Page to the Lamp</button>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Flippable Physical Ephemera Modal -->
+  <div id="ephemeraModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ephTitleFront">
+    <div class="eph-modal-wrap">
+      <div id="ephCard" class="eph-card">
+        <div class="eph-face eph-front">
+          <div class="eph-top-strip">
+            <span id="ephBadge" class="eph-badge"></span>
+            <button type="button" class="drawer-close" data-close-modal="ephemeraModal" aria-label="Slip back inside">×</button>
+          </div>
+          <h3 id="ephTitleFront" class="eph-title"></h3>
+          <div id="ephMetaFront" class="eph-meta"></div>
+          <p id="ephBodyFront" class="eph-body"></p>
+          <div class="eph-stamp-row">
+            <span id="ephStampFront" class="eph-stamp"></span>
+            <button type="button" id="btnFlipEphemera" class="btn-secondary btn-sm">Flip Card Over ↻</button>
+          </div>
+        </div>
+        <div class="eph-face eph-back hidden">
+          <div class="eph-top-strip">
+            <span class="eph-badge">Reverse Side · Penciled Note</span>
+            <button type="button" class="drawer-close" data-close-modal="ephemeraModal" aria-label="Slip back inside">×</button>
+          </div>
+          <div id="ephBackHeading" class="eph-meta"></div>
+          <blockquote id="ephBackText" class="eph-handwriting"></blockquote>
+          <div id="ephBackSig" class="eph-sig"></div>
+          <div class="eph-stamp-row">
+            <button type="button" id="btnUnflipEphemera" class="btn-secondary btn-sm">↺ Turn Back to Front</button>
+            <button type="button" class="btn-primary btn-sm" data-close-modal="ephemeraModal">Tuck Back Inside</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer Backdrop -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+
+  <!-- Slide-Over 1: Contents & Reading Path -->
+  <aside id="drawerContents" class="drawer drawer-left hidden" aria-label="Table of Contents">
+    <div class="drawer-head">
+      <h2>Contents</h2>
+      <button type="button" class="drawer-close" data-close-drawers aria-label="Close Contents">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <button type="button" id="btnOpenIndexDrawer" class="btn-primary full-w" style="margin-bottom:7px;">Back-of-the-Book Index (A–Z)</button>
+        <button type="button" id="btnRandomSideStory" class="btn-secondary full-w">Open a Random Side Story</button>
+        <button type="button" id="btnBookmarkPage" class="btn-quiet full-w">+ Bookmark This Chapter</button>
+      </div>
+
+      <div id="bookmarksSection" class="drawer-section hidden">
+        <h3 class="drawer-subhead">Your Bookmarks</h3>
+        <div id="bookmarksList" class="drawer-list"></div>
+      </div>
+
+      <div id="readingPathSection" class="drawer-section">
+        <div class="drawer-subhead-row">
+          <h3 class="drawer-subhead">Your Reading Path</h3>
+          <button type="button" id="btnClearPath" class="link-subtle">Clear</button>
+        </div>
+        <div id="readingPathList" class="drawer-list"></div>
+      </div>
+
+      <div class="drawer-section">
+        <h3 class="drawer-subhead">The Main Novel &amp; Sealed Days</h3>
+        <nav id="tocList" class="toc-list"></nav>
+      </div>
+
+      <details class="advanced-fold">
+        <summary>Advanced: Jump by Page Code</summary>
+        <form id="jumpCodeForm" class="adv-form">
+          <input type="text" id="jumpCodeInput" placeholder="e.g. IV.1968.00A4F2.B.0" aria-label="Page code" />
+          <button type="submit" class="btn-primary btn-sm">Go</button>
+        </form>
+        <div id="activeCodeDisplay" class="adv-code-line"></div>
+      </details>
+    </div>
+  </aside>
+
+  <!-- Slide-Over 2: Rival Handwritten Margins -->
+  <aside id="drawerMargins" class="drawer drawer-right hidden" aria-label="Margin Notes">
+    <div class="drawer-head">
+      <h2>Margin Notes</h2>
+      <button type="button" class="drawer-close" data-close-drawers aria-label="Close Margins">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">Four readers from different centuries scribbled across this copy before it reached you. Add your own note below.</p>
+      <div id="inkFilterRow" class="filter-pills">
+        <button type="button" class="filter-pill active" data-ink="all">All</button>
+        <button type="button" class="filter-pill" data-ink="vane">Vane</button>
+        <button type="button" class="filter-pill" data-ink="kovacs">Kovács</button>
+        <button type="button" class="filter-pill" data-ink="lucia">Lucía</button>
+        <button type="button" class="filter-pill" data-ink="omega">Ω</button>
+        <button type="button" class="filter-pill" data-ink="reader">Yours</button>
+      </div>
+      <div id="marginsList" class="margins-list"></div>
+
+      <div class="note-composer">
+        <h3 class="drawer-subhead">Write Your Own Note</h3>
+        <textarea id="readerNoteInput" rows="3" placeholder="Jot down a thought, clue, or memory for this chapter..."></textarea>
+        <div class="composer-foot">
+          <span id="noteSaveHint" class="save-hint">Saved automatically on this device</span>
+          <button type="button" id="btnSaveNote" class="btn-primary btn-sm">Save Note</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-Over 3: Mysteries, Editions & Secret Keys -->
+  <aside id="drawerMysteries" class="drawer drawer-right hidden" aria-label="Mysteries and Editions">
+    <div class="drawer-head">
+      <h2>Mysteries &amp; Editions</h2>
+      <button type="button" class="drawer-close" data-close-drawers aria-label="Close Mysteries">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h3 class="drawer-subhead">Unlock a Sealed Chapter</h3>
+        <p class="drawer-intro">Five hidden words appear inside the main story. Each word opens one of the lost October chapters.</p>
+        <form id="keyForm" class="adv-form">
+          <input type="text" id="keyInput" placeholder="Enter a secret word..." aria-label="Secret word" autocomplete="off" />
+          <button type="submit" class="btn-primary btn-sm">Unseal</button>
+        </form>
+        <div id="keyFeedback" class="key-feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="drawer-section">
+        <h3 class="drawer-subhead">The Five Lost Days</h3>
+        <div id="sealSlotsList" class="seal-slots"></div>
+      </div>
+
+      <div class="drawer-section">
+        <h3 class="drawer-subhead">Which Edition Are You Reading?</h3>
+        <select id="editionSelect" class="full-w" aria-label="Choose edition">
+          <option value="A">1894 Dogger Edition (Main Copy)</option>
+          <option value="B">1611 Venetian Quarto</option>
+          <option value="C">1919 Admiralty Redacted Copy</option>
+          <option value="D">1741 Cádiz Convent Copy</option>
+          <option value="E">1968 Borealis Transcript</option>
+          <option value="F">1927 Oxford Burned Proof</option>
+          <option value="G">Mirror Edition (Restored)</option>
+        </select>
+        <div class="compare-row">
+          <button type="button" id="btnToggleCompare" class="btn-secondary full-w">Compare With Another Edition</button>
+          <select id="compareTargetSelect" class="full-w hidden" aria-label="Compare against edition">
+            <option value="B">Compare against 1611 Venetian Quarto</option>
+            <option value="A">Compare against 1894 Dogger Edition</option>
+            <option value="C">Compare against 1919 Admiralty Copy</option>
+            <option value="D">Compare against 1741 Cádiz Copy</option>
+            <option value="E">Compare against 1968 Borealis Transcript</option>
+            <option value="F">Compare against 1927 Burned Proof</option>
+            <option value="G">Compare against Mirror Edition</option>
+          </select>
+        </div>
+      </div>
+
+      <details class="advanced-fold">
+        <summary>Letter-Shift Scratchpad (For Coded Messages)</summary>
+        <div class="scratch-box">
+          <label class="scratch-field">
+            <span>Coded Text</span>
+            <input type="text" id="cipherInput" value="ZHSATHYR" />
+          </label>
+          <div class="scratch-grid">
+            <label class="scratch-field">
+              <span>Method</span>
+              <select id="cipherMode">
+                <option value="caesar">Letter Shift</option>
+                <option value="vigenere">Keyword Decode</option>
+              </select>
+            </label>
+            <label class="scratch-field" id="caesarShiftWrap">
+              <span>Shift: <strong id="caesarShiftVal">-7</strong></span>
+              <input type="range" id="caesarShiftRange" min="-13" max="13" value="-7" />
+            </label>
+            <label class="scratch-field hidden" id="vigKeyWrap">
+              <span>Keyword</span>
+              <input type="text" id="vigKeyInput" value="MERIDIAN" />
+            </label>
+          </div>
+          <div class="scratch-result">
+            <span>Decoded:</span>
+            <strong id="cipherOutput">SALTMARK</strong>
+          </div>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <!-- Modal: Back-of-the-Book A–Z Master Index -->
+  <div id="indexModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="indexModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="drawer-head">
+        <h2 id="indexModalTitle">Back-of-the-Book Index (A–Z)</h2>
+        <button type="button" class="drawer-close" data-close-modal="indexModal" aria-label="Close">×</button>
+      </div>
+      <p class="drawer-intro">Select any entry to turn straight to its chapter, ship, relic, or quiet bookseller’s note.</p>
+      <input type="text" id="indexSearchInput" placeholder="Filter index (e.g. Cecil Court, Chronometer, watermark, October)..." aria-label="Filter index" style="margin-bottom:14px;" />
+      <div id="indexColumns" class="index-columns"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Map of Your Journey (Constellation) -->
+  <div id="mapModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+    <div class="modal-card modal-wide">
+      <div class="drawer-head">
+        <h2 id="mapTitle">Map of Your Journey</h2>
+        <button type="button" class="drawer-close" data-close-modal="mapModal" aria-label="Close">×</button>
+      </div>
+      <p class="drawer-intro">Every chapter, ship, relic, family, and harbor you have encountered so far. Click any circle to open its story.</p>
+      <div class="map-legend">
+        <span><i class="dot dot-crimson"></i> Main Story</span>
+        <span><i class="dot dot-blue"></i> Side Story</span>
+        <span><i class="dot dot-gold"></i> Relic</span>
+        <span><i class="dot dot-green"></i> Place</span>
+        <span><i class="dot dot-violet"></i> Family</span>
+      </div>
+      <div id="mapSvgWrap" class="map-svg-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Modal: How Big Is This Book? -->
+  <div id="aboutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card">
+      <div class="drawer-head">
+        <h2 id="aboutTitle">How Big Is This Book?</h2>
+        <button type="button" class="drawer-close" data-close-modal="aboutModal" aria-label="Close">×</button>
+      </div>
+      <div class="about-body">
+        <p><strong>The Codex of the Uncounted Century</strong> combines a hand-written mystery novel (20 core chapters plus 5 sealed chapters) with <strong>1,351,505,412,096</strong> front-level side stories spanning nearly a thousand years, seven alternate editions — and an infinite supply of uncut leaves tucked <em>between</em> any two chapters (Page 1½, 1¼, 1⅛…).</p>
+        <table class="about-table">
+          <tbody>
+            <tr><th>Distinct front-level chapters</th><td>1.35 trillion (1,351,505,412,096)</td></tr>
+            <tr><th>Reading nonstop, 24 hours a day</th><td>~6.37 million years (~79,712 lifetimes)</td></tr>
+            <tr><th>Reading 4 hours a day</th><td>~38.2 million years (~478,272 lifetimes)</td></tr>
+            <tr><th>Hidden uncut leaves between pages</th><td>Infinite (halves without bottom)</td></tr>
+            <tr><th>Chapters you have read so far</th><td id="aboutReadCount">0</td></tr>
+          </tbody>
+        </table>
+        <p class="about-foot">Want to bind a printable Markdown slice? Run <code>node codex_compiler.js --mode core</code> from the project folder.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Classic Deferred Scripts for Direct file:// and http:// Compatibility -->
+  <script defer src="src/prng.js"></script>
+  <script defer src="src/world_sim.js"></script>
+  <script defer src="src/ciphers.js"></script>
+  <script defer src="src/svg_plates.js"></script>
+  <script defer src="src/ephemera.js"></script>
+  <script defer src="src/core_chapters_part1.js"></script>
+  <script defer src="src/core_chapters_part2.js"></script>
+  <script defer src="src/archive_generator.js"></script>
+  <script defer src="src/app.js"></script>
+</body>
+</html>
